@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183629">
+    <title>@yield('page-title', 'Furniture Store') | FurnitureStore</title>
+    @include('partials.favicons')
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --fs-ink: #17221b;
+            --fs-muted: #5c6860;
+            --fs-forest: #1e4433;
+            --fs-forest-hover: #163527;
+            --fs-forest-dark: #11261c;
+            --fs-cream: #e9d6ab;
+            --fs-cream-tile: #f4eee3;
+            --fs-canvas: #f5f1e8;
+            --fs-card-bg: #fdfbf8;
+            --fs-amber: #d9881e;
+            --fs-amber-hover: #c37612;
+            --fs-emerald: #1c9c5a;
+            --fs-border: #e8e1d5;
+            --fs-card-radius: 16px;
+            --fs-shadow: 0 3px 14px rgb(24 36 28 / 5%);
+        }
+
+        body {
+            background: var(--fs-canvas);
+            color: var(--fs-ink);
+            font-family: "Inter", "Kantumruy Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-shell {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Mockup Dark Forest-Green Sidebar */
+        .sidebar {
+            width: 242px;
+            flex: 0 0 242px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, #1f4534 0%, #163326 55%, #11271d 100%);
+            padding: 22px 14px;
+            z-index: 1030;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 4px 10px 22px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .sidebar-brand-mark {
+            display: inline-flex;
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            align-items: center;
+            justify-content: center;
+            background: var(--fs-cream);
+            color: #1c362a;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .sidebar-brand-title {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -.01em;
+        }
+
+        .sidebar .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgb(255 255 255 / 80%);
+            padding: 11px 14px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color .15s ease, color .15s ease;
+        }
+
+        .sidebar .nav-link i {
+            width: 18px;
+            text-align: center;
+            font-size: 14px;
+            opacity: .9;
+        }
+
+        .sidebar .nav-link:hover {
+            background: rgb(255 255 255 / 9%);
+            color: #fff;
+        }
+
+        .sidebar .nav-link.active {
+            background: var(--fs-cream);
+            color: #172a20;
+            font-weight: 600;
+        }
+
+        .sidebar .nav-link.active i {
+            color: #1b3d2e;
+            opacity: 1;
+        }
+
+        .sidebar .nav-sublink {
+            padding-left: 44px;
+            font-size: 13.5px;
+        }
+
+        /* Main Workspace & Warm Header */
+        .main-content {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            background: rgb(242 237 227 / 96%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid #e6dfd2;
+            padding: 14px 28px;
+            box-shadow: 0 2px 10px rgb(24 36 28 / 4%);
+        }
+
+        .workspace-body {
+            padding: 22px 28px 36px;
+            flex: 1;
+        }
+
+        .lang-box {
+            display: inline-flex;
+            align-items: center;
+            background: #fdfbf8;
+            border: 1px solid #dfd7c8;
+            border-radius: 8px;
+            padding: 3px 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .lang-box a {
+            color: #6b746d;
+            text-decoration: none;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+
+        .lang-box a.active {
+            color: var(--fs-ink);
+            font-weight: 700;
+            background: #ede6d8;
+        }
+
+        .lang-divider {
+            color: #c8bfb0;
+            font-weight: 400;
+            user-select: none;
+        }
+
+        .topbar-profile {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+            padding: 4px 8px 4px 4px;
+            border-radius: 999px;
+            transition: background-color 0.15s ease;
+        }
+
+        .topbar-profile:hover {
+            background: rgb(30 68 51 / 7%);
+            color: inherit;
+        }
+
+        .profile-avatar-wrap {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            flex: 0 0 38px;
+        }
+
+        .profile-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2d5c46, #183528);
+            color: var(--fs-cream);
+            font-size: 13px;
+            font-weight: 700;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 6px rgb(0 0 0 / 12%);
+        }
+
+        .profile-online-dot {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #22c55e;
+            border: 2px solid #f2ede3;
+        }
+
+        .role-pill-badge {
+            background: #8a8377;
+            color: #fff;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+
+        /* Shared Mockup Card & Button System */
+        .card {
+            background: var(--fs-card-bg);
+            border: 1px solid var(--fs-border) !important;
+            border-radius: var(--fs-card-radius);
+            box-shadow: var(--fs-shadow) !important;
+        }
+
+        .card-header {
+            background: transparent !important;
+            border-bottom: 0;
+        }
+
+        .btn-shift-dark {
+            background: var(--fs-forest);
+            color: #fff;
+            border: 1.5px solid var(--fs-forest);
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .btn-shift-dark:hover {
+            background: var(--fs-forest-hover);
+            border-color: var(--fs-forest-hover);
+            color: #fff;
+        }
+
+        .btn-history-outline {
+            background: #fbf8f2;
+            color: var(--fs-ink);
+            border: 1.5px solid #35473d;
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .btn-history-outline:hover {
+            background: #efe9dd;
+            color: var(--fs-ink);
+        }
+
+        .btn-new-sale-amber {
+            background: linear-gradient(180deg, #e5992b 0%, #cf7d15 100%);
+            color: #fff;
+            border: 1px solid #c57612;
+            border-radius: 10px;
+            padding: 9px 18px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .02em;
+            box-shadow: 0 4px 12px rgb(212 128 22 / 28%);
+        }
+
+        .btn-new-sale-amber:hover {
+            background: linear-gradient(180deg, #d88c1f 0%, #be700e 100%);
+            color: #fff;
+        }
+
+        .scanner-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2f5c44;
+        }
+
+        .scanner-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 3px rgb(34 197 94 / 20%);
+        }
+
+        /* Circular KPI Cards */
+        .stat-card {
+            background: var(--fs-cream-tile);
+            border: 1px solid #e6dfd2;
+            border-radius: 16px;
+            padding: 18px 20px;
+            height: 100%;
+            box-shadow: var(--fs-shadow);
+        }
+
+        .stat-card-white {
+            background: var(--fs-card-bg);
+            border: 1px solid var(--fs-border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            height: 100%;
+            box-shadow: var(--fs-shadow);
+        }
+
+        .stat-circle {
+            width: 52px;
+            height: 52px;
+            flex: 0 0 52px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+        }
+
+        .stat-circle-purple {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 55%, #ec9f3c 100%);
+        }
+
+        .stat-circle-green {
+            background: linear-gradient(135deg, #22b567 0%, #158046 100%);
+        }
+
+        .stat-circle-amber {
+            background: linear-gradient(135deg, #e59426 0%, #c97310 100%);
+        }
+
+        .stat-circle-forest {
+            background: linear-gradient(135deg, #2b5e47 0%, #183829 100%);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2e3831;
+            margin-bottom: 2px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -.025em;
+            line-height: 1.15;
+            color: #111914;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .trend-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #dcf5e6;
+            color: #157f46;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .summary-strip {
+            background: #f3ede2;
+            border-radius: 12px;
+            padding: 16px 20px;
+        }
+
+        .low-stock-banner {
+            background: #f6ead8;
+            border: 1px solid #ebd7b8;
+            border-radius: 15px;
+            padding: 14px 18px;
+            box-shadow: var(--fs-shadow);
+        }
+
+        .table > thead > tr > th {
+            background: #f3eee4;
+            color: #2b362f;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e6dfd2;
+            white-space: nowrap;
+        }
+
+        .table > tbody > tr > td {
+            padding: 11px 12px;
+            border-bottom-color: #efeae0;
+            font-size: 13px;
+            background: transparent;
+        }
+
+        .pill-completed {
+            background: #1d8356;
+            color: #fff;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 11.5px;
+        }
+
+        .pill-pending {
+            background: #d89022;
+            color: #fff;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 11.5px;
+        }
+
+        .pill-unpaid {
+            background: #c53939;
+            color: #fff;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 11.5px;
+        }
+
+        .customer-mini-avatar {
+            display: inline-flex;
+            width: 24px;
+            height: 24px;
+            flex: 0 0 24px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            background: #e5dccb;
+            color: #263d30;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        .btn-sell-outline {
+            background: #faf7f1;
+            color: #1f4433;
+            border: 1px solid #c5cbbd;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 5px 11px;
+        }
+
+        .btn-sell-outline:hover {
+            background: #1f4433;
+            border-color: #1f4433;
+            color: #fff;
+        }
+
+        .empty-state {
+            padding: 24px 14px;
+            text-align: center;
+        }
+
+        .empty-state-icon {
+            display: inline-flex;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f2ece0;
+            color: #7b7467;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                position: fixed;
+                left: -260px;
+                transition: left .24s ease;
+            }
+            .sidebar.show-mobile {
+                left: 0;
+                box-shadow: 0 20px 60px rgb(0 0 0 / 35%);
+            }
+            .sidebar-backdrop {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgb(15 25 20 / 45%);
+                z-index: 1025;
+            }
+            .sidebar-backdrop.show {
+                display: block;
+            }
+            .topbar { padding: 12px 16px; }
+            .workspace-body { padding: 18px 16px 32px; }
+        }
+    </style>
+    @stack('styles')
+</head>
+<body>
+    @php
+        $currentUser = auth()->user();
+    @endphp
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-shell">
+        <aside id="appSidebar" class="sidebar text-white">
+            <a href="{{ route('showroom.index') }}" class="sidebar-brand">
+                <span class="sidebar-brand-mark" aria-hidden="true"><i class="fa-solid fa-couch"></i></span>
+                <span class="sidebar-brand-title">FurnitureStore</span>
+            </a>
+
+            <nav class="nav nav-pills flex-column gap-1">
+                <a href="{{ route('showroom.index') }}" class="nav-link {{ request()->routeIs('showroom.index') || request()->routeIs('showroom.show') ? 'active' : '' }}">
+                    <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                    <span>{{ __('dashboard.nav_dashboard') }}</span>
+                </a>
+                <a href="{{ route('sales.index') }}" class="nav-link {{ request()->routeIs('sales.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
+                    <span>{{ __('dashboard.nav_sales') }}</span>
+                </a>
+                <a href="{{ route('customers.index') }}" class="nav-link {{ request()->routeIs('customers.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+                    <span>{{ __('dashboard.nav_customers') }}</span>
+                </a>
+                <a href="{{ route('showroom.inventory') }}" class="nav-link {{ request()->routeIs('showroom.inventory') ? 'active' : '' }}">
+                    <i class="fa-solid fa-warehouse" aria-hidden="true"></i>
+                    <span>{{ __('dashboard.nav_inventory') }}</span>
+                </a>
+                @if ($currentUser->hasRole('admin', 'cashier'))
+                    <a href="{{ route('stock-movements.index') }}" class="nav-link {{ request()->routeIs('stock-movements.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i>
+                        <span>{{ __('dashboard.nav_stock_movements') }}</span>
+                    </a>
+                @endif
+                @if ($currentUser->hasRole('cashier'))
+                    <a href="{{ route('cashier.shifts.index') }}" class="nav-link {{ request()->routeIs('cashier.shifts.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+                        <span>{{ __('dashboard.nav_cashier_shift') }}</span>
+                    </a>
+                @endif
+                @if ($currentUser->hasRole('admin'))
+                    <a href="{{ route('categories.index') }}" class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                        <span>{{ __('dashboard.nav_categories') }}</span>
+                    </a>
+                    <a href="{{ route('suppliers.index') }}" class="nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-truck-field" aria-hidden="true"></i>
+                        <span>{{ __('dashboard.nav_suppliers') }}</span>
+                    </a>
+                    <a href="{{ route('purchases.index') }}" class="nav-link {{ request()->routeIs('purchases.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-dolly" aria-hidden="true"></i>
+                        <span>{{ __('dashboard.nav_purchases') }}</span>
+                    </a>
+                    <a href="{{ route('staff.index') }}" class="nav-link {{ request()->routeIs('staff.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                        <span>{{ __('dashboard.nav_staff_2fa') }}</span>
+                    </a>
+                @endif
+                @if ($currentUser->hasRole('admin', 'cashier'))
+                    <a href="{{ route('reports.index') }}" class="nav-link {{ request()->routeIs('reports.index') ? 'active' : '' }}">
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        <span>{{ __('dashboard.nav_reports') }}</span>
+                    </a>
+                    <a href="{{ route('reports.sales') }}" class="nav-link nav-sublink {{ request()->routeIs('reports.sales') ? 'active' : '' }}">
+                        <span>{{ __('dashboard.nav_sales_report') }}</span>
+                    </a>
+                @endif
+                <a href="{{ route('account.edit') }}" class="nav-link {{ request()->routeIs('account.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+                    <span>{{ __('dashboard.nav_account') }}</span>
+                </a>
+
+                <form action="{{ route('logout') }}" method="POST" class="m-0 mt-2">
+                    @csrf
+                    <button type="submit" class="nav-link w-100 text-start border-0 bg-transparent">
+                        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                        <span>{{ __('dashboard.nav_logout') }}</span>
+                    </button>
+                </form>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <button id="mobileMenuBtn"
+                            type="button"
+                            class="btn btn-sm btn-outline-secondary d-lg-none"
+                            aria-label="Toggle navigation">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <h1 class="h5 mb-0 fw-bold" style="font-size: 19px;">@yield('page-title', __('dashboard.nav_dashboard'))</h1>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="small text-secondary fw-medium">{{ __('dashboard.language') }}</span>
+                        <nav class="lang-box" aria-label="{{ __('auth_ui.language_switcher_label') }}">
+                            <a href="{{ route('locale.switch', 'en') }}" lang="en" class="{{ app()->getLocale() === 'en' ? 'active' : '' }}">EN</a>
+                            <span class="lang-divider">|</span>
+                            <a href="{{ route('locale.switch', 'km') }}" lang="km" class="{{ app()->getLocale() === 'km' ? 'active' : '' }}">KH</a>
+                        </nav>
+                    </div>
+
+                    @php($localizedRole = $currentUser->isAdmin() ? __('dashboard.role_admin') : __('dashboard.role_cashier'))
+                    <a href="{{ route('account.edit') }}" class="topbar-profile" title="{{ __('dashboard.title_account') }}">
+                        <div class="profile-avatar-wrap">
+                            @include('partials.user-avatar', ['user' => $currentUser, 'size' => 38])
+                            <span class="profile-online-dot" aria-hidden="true"></span>
+                        </div>
+                        <div class="lh-sm d-none d-sm-block">
+                            <div class="fw-bold" style="font-size: 13.5px;">{{ $currentUser->name }}</div>
+                            <div class="text-muted" style="font-size: 11.5px;">
+                                <i class="fa-solid fa-user me-1" style="font-size: 10px;" aria-hidden="true"></i>{{ $localizedRole }}
+                            </div>
+                        </div>
+                        <span class="role-pill-badge">{{ $localizedRole }}</span>
+                    </a>
+                </div>
+            </header>
+
+            <div class="workspace-body">
+                @if (session('success'))
+                    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 border-0 shadow-sm mb-4" role="alert">
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        <div>{{ session('success') }}</div>
+                        <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 border-0 shadow-sm mb-4" role="alert">
+                        <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                        <div>{{ session('error') }}</div>
+                        <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+
+                @if ($errors->any())
+                    <div class="alert alert-danger border-0 shadow-sm mb-4" role="alert">
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                @yield('content')
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (() => {
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            const sidebar = document.getElementById('appSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const closeMenu = () => {
+                sidebar?.classList.remove('show-mobile');
+                backdrop?.classList.remove('show');
+            };
+            menuBtn?.addEventListener('click', () => {
+                sidebar?.classList.toggle('show-mobile');
+                backdrop?.classList.toggle('show');
+            });
+            backdrop?.addEventListener('click', closeMenu);
+        })();
+    </script>
+    @stack('scripts')
+</body>
+</html>
