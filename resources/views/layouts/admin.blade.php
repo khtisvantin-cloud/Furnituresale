@@ -8,7 +8,7 @@
     @include('partials.favicons')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -33,7 +33,7 @@
         body {
             background: var(--fs-canvas);
             color: var(--fs-ink);
-            font-family: "Inter", "Kantumruy Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-family: "Plus Jakarta Sans", "Noto Sans Khmer", ui-sans-serif, system-ui, -apple-system, sans-serif;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -44,8 +44,8 @@
 
         /* Mockup Dark Forest-Green Sidebar */
         .sidebar {
-            width: 242px;
-            flex: 0 0 242px;
+            width: 270px;
+            flex: 0 0 270px;
             position: sticky;
             top: 0;
             height: 100vh;
@@ -60,6 +60,8 @@
         .sidebar-brand {
             display: flex;
             align-items: center;
+            flex: 1;
+            min-width: 0;
             gap: 11px;
             padding: 4px 10px 22px;
             text-decoration: none;
@@ -80,9 +82,33 @@
         }
 
         .sidebar-brand-title {
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 700;
             letter-spacing: -.01em;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .sidebar-collapse-btn {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            place-items: center;
+            color: rgb(255 255 255 / 78%);
+            background: rgb(255 255 255 / 8%);
+            border: 1px solid rgb(255 255 255 / 12%);
+            border-radius: 9px;
+        }
+
+        .sidebar-collapse-btn:hover,
+        .sidebar-collapse-btn:focus-visible {
+            color: #fff;
+            background: rgb(255 255 255 / 16%);
         }
 
         .sidebar .nav-link {
@@ -90,9 +116,9 @@
             align-items: center;
             gap: 12px;
             color: rgb(255 255 255 / 80%);
-            padding: 11px 14px;
+            padding: 12px 14px;
             border-radius: 11px;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 500;
             transition: background-color .15s ease, color .15s ease;
         }
@@ -100,7 +126,7 @@
         .sidebar .nav-link i {
             width: 18px;
             text-align: center;
-            font-size: 14px;
+            font-size: 18px;
             opacity: .9;
         }
 
@@ -122,7 +148,86 @@
 
         .sidebar .nav-sublink {
             padding-left: 44px;
-            font-size: 13.5px;
+            font-size: 14.5px;
+        }
+
+        .sidebar-showcase {
+            position: relative;
+            display: block;
+            min-height: 132px;
+            flex: 0 0 auto;
+            overflow: hidden;
+            margin-top: auto;
+            border: 1px solid rgb(232 217 188 / 35%);
+            border-radius: 14px;
+            background: #244b3a;
+            box-shadow: 0 8px 22px rgb(0 0 0 / 18%);
+        }
+
+        .sidebar-showcase img {
+            display: block;
+            width: 100%;
+            height: 132px;
+            object-fit: cover;
+            object-position: center 55%;
+            opacity: .92;
+            transition: transform .35s ease, opacity .35s ease;
+        }
+
+        .sidebar-showcase:hover img {
+            transform: scale(1.045);
+            opacity: 1;
+        }
+
+        @media (min-width: 992px) {
+        .app-shell.sidebar-collapsed .sidebar {
+            width: 82px;
+            flex-basis: 82px;
+            padding-right: 10px;
+            padding-left: 10px;
+        }
+
+        .app-shell.sidebar-collapsed .sidebar-header {
+            align-items: center;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .app-shell.sidebar-collapsed .sidebar-brand {
+            flex: 0 0 auto;
+            justify-content: center;
+            padding: 4px 0 6px;
+        }
+
+        .app-shell.sidebar-collapsed .sidebar-brand-title,
+        .app-shell.sidebar-collapsed .sidebar .nav-link span {
+            display: none;
+        }
+
+        .app-shell.sidebar-collapsed .sidebar .nav-link {
+            justify-content: center;
+            gap: 0;
+            padding: 12px 0;
+        }
+
+        .app-shell.sidebar-collapsed .sidebar .nav-link i {
+            width: auto;
+            font-size: 20px;
+        }
+
+        .app-shell.sidebar-collapsed .sidebar .nav-sublink {
+            padding-left: 0;
+        }
+
+        .app-shell.sidebar-collapsed .sidebar-showcase {
+            min-height: 72px;
+            border-radius: 12px;
+        }
+
+        .app-shell.sidebar-collapsed .sidebar-showcase img {
+            height: 72px;
+            object-position: 48% center;
+        }
         }
 
         /* Main Workspace & Warm Header */
@@ -500,9 +605,13 @@
         }
 
         @media (max-width: 991.98px) {
+            .sidebar-collapse-btn {
+                display: none;
+            }
+
             .sidebar {
                 position: fixed;
-                left: -260px;
+                left: -288px;
                 transition: left .24s ease;
             }
             .sidebar.show-mobile {
@@ -522,6 +631,87 @@
             .topbar { padding: 12px 16px; }
             .workspace-body { padding: 18px 16px 32px; }
         }
+
+        .toast-stack {
+            position: fixed;
+            top: 78px;
+            right: 20px;
+            z-index: 1080;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: min(360px, calc(100vw - 32px));
+            pointer-events: none;
+        }
+
+        .flash-toast {
+            pointer-events: auto;
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: #ffffff;
+            border: 1px solid #e6dfd2;
+            border-left: 4px solid var(--fs-emerald);
+            box-shadow: 0 12px 30px rgb(20 34 26 / 14%);
+            color: var(--fs-ink);
+            font-size: 13.5px;
+            line-height: 1.45;
+            animation: toastSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .flash-toast.flash-toast-error {
+            border-left-color: #dc3545;
+        }
+
+        .flash-toast.is-hiding {
+            opacity: 0;
+            transform: translateX(20px);
+        }
+
+        .flash-toast-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            flex: 0 0 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            background: #e7f6ee;
+            color: #166534;
+            margin-top: 1px;
+        }
+
+        .flash-toast.flash-toast-error .flash-toast-icon {
+            background: #fdecec;
+            color: #b91c1c;
+        }
+
+        .flash-toast-close {
+            margin-left: auto;
+            padding: 4px;
+            font-size: 11px;
+            opacity: 0.55;
+            flex-shrink: 0;
+        }
+
+        .flash-toast-close:hover {
+            opacity: 1;
+        }
+
+        @keyframes toastSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
     </style>
     @stack('styles')
 </head>
@@ -533,10 +723,15 @@
 
     <div class="app-shell">
         <aside id="appSidebar" class="sidebar text-white">
-            <a href="{{ route('showroom.index') }}" class="sidebar-brand">
-                <span class="sidebar-brand-mark" aria-hidden="true"><i class="fa-solid fa-couch"></i></span>
-                <span class="sidebar-brand-title">FurnitureStore</span>
-            </a>
+            <div class="sidebar-header">
+                <a href="{{ route('showroom.index') }}" class="sidebar-brand" title="FurnitureStore">
+                    <span class="sidebar-brand-mark" aria-hidden="true"><i class="fa-solid fa-couch"></i></span>
+                    <span class="sidebar-brand-title">FurnitureStore</span>
+                </a>
+                <button id="sidebarCollapseBtn" type="button" class="sidebar-collapse-btn" aria-label="Collapse navigation" aria-expanded="true" title="Collapse navigation">
+                    <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+                </button>
+            </div>
 
             <nav class="nav nav-pills flex-column gap-1">
                 <a href="{{ route('showroom.index') }}" class="nav-link {{ request()->routeIs('showroom.index') || request()->routeIs('showroom.show') ? 'active' : '' }}">
@@ -591,6 +786,7 @@
                         <span>{{ __('dashboard.nav_reports') }}</span>
                     </a>
                     <a href="{{ route('reports.sales') }}" class="nav-link nav-sublink {{ request()->routeIs('reports.sales') ? 'active' : '' }}">
+                        <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
                         <span>{{ __('dashboard.nav_sales_report') }}</span>
                     </a>
                 @endif
@@ -607,6 +803,10 @@
                     </button>
                 </form>
             </nav>
+
+            <div class="sidebar-showcase" aria-hidden="true">
+                <img src="{{ asset('images/1794729342_images (6).jpg') }}" alt="" loading="lazy">
+            </div>
         </aside>
 
         <main class="main-content">
@@ -649,19 +849,27 @@
             </header>
 
             <div class="workspace-body">
-                @if (session('success'))
-                    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 border-0 shadow-sm mb-4" role="alert">
-                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                        <div>{{ session('success') }}</div>
-                        <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
+                @if (session('success') || session('error'))
+                    <div class="toast-stack no-print" aria-live="polite" aria-atomic="true">
+                        @if (session('success'))
+                            <div class="flash-toast" role="alert" data-auto-dismiss="4500">
+                                <span class="flash-toast-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                                <div class="fw-medium">{{ session('success') }}</div>
+                                <button type="button" class="btn-close flash-toast-close" aria-label="Close"></button>
+                            </div>
+                        @endif
 
-                @if (session('error'))
-                    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 border-0 shadow-sm mb-4" role="alert">
-                        <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                        <div>{{ session('error') }}</div>
-                        <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+                        @if (session('error'))
+                            <div class="flash-toast flash-toast-error" role="alert" data-auto-dismiss="6000">
+                                <span class="flash-toast-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-exclamation"></i>
+                                </span>
+                                <div class="fw-medium">{{ session('error') }}</div>
+                                <button type="button" class="btn-close flash-toast-close" aria-label="Close"></button>
+                            </div>
+                        @endif
                     </div>
                 @endif
 
@@ -685,7 +893,38 @@
         (() => {
             const menuBtn = document.getElementById('mobileMenuBtn');
             const sidebar = document.getElementById('appSidebar');
+            const appShell = document.querySelector('.app-shell');
+            const collapseBtn = document.getElementById('sidebarCollapseBtn');
             const backdrop = document.getElementById('sidebarBackdrop');
+            const updateCollapseButton = (collapsed) => {
+                if (!collapseBtn) return;
+                const label = collapsed ? 'Expand navigation' : 'Collapse navigation';
+                collapseBtn.setAttribute('aria-label', label);
+                collapseBtn.setAttribute('title', label);
+                collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+                collapseBtn.innerHTML = `<i class="fa-solid ${collapsed ? 'fa-angles-right' : 'fa-angles-left'}" aria-hidden="true"></i>`;
+            };
+            const desktopLayout = window.matchMedia('(min-width: 992px)');
+            sidebar?.querySelectorAll('.nav-link').forEach((link) => {
+                const label = link.querySelector('span')?.textContent.trim();
+                if (label) {
+                    link.setAttribute('aria-label', label);
+                    link.setAttribute('title', label);
+                }
+            });
+            const syncCollapsedState = () => {
+                const collapsed = desktopLayout.matches && localStorage.getItem('furniture-sidebar-collapsed') === 'true';
+                appShell?.classList.toggle('sidebar-collapsed', collapsed);
+                updateCollapseButton(collapsed);
+            };
+            syncCollapsedState();
+            desktopLayout.addEventListener('change', syncCollapsedState);
+            collapseBtn?.addEventListener('click', () => {
+                if (!desktopLayout.matches) return;
+                const collapsed = appShell?.classList.toggle('sidebar-collapsed') ?? false;
+                localStorage.setItem('furniture-sidebar-collapsed', String(collapsed));
+                updateCollapseButton(collapsed);
+            });
             const closeMenu = () => {
                 sidebar?.classList.remove('show-mobile');
                 backdrop?.classList.remove('show');
@@ -695,6 +934,56 @@
                 backdrop?.classList.toggle('show');
             });
             backdrop?.addEventListener('click', closeMenu);
+
+            document.querySelectorAll('.flash-toast').forEach((toast) => {
+                const dismiss = () => {
+                    if (toast.classList.contains('is-hiding')) return;
+                    toast.classList.add('is-hiding');
+                    window.setTimeout(() => toast.remove(), 260);
+                };
+
+                toast.querySelector('.flash-toast-close')?.addEventListener('click', dismiss);
+
+                const delay = Number(toast.getAttribute('data-auto-dismiss') || 4500);
+                let timer = window.setTimeout(dismiss, delay);
+                toast.addEventListener('mouseenter', () => window.clearTimeout(timer));
+                toast.addEventListener('mouseleave', () => {
+                    timer = window.setTimeout(dismiss, 2000);
+                });
+            });
+
+            const paginationScrollKey = 'furniture-pagination-scroll';
+            try {
+                const savedPosition = JSON.parse(sessionStorage.getItem(paginationScrollKey) || 'null');
+                if (savedPosition?.url === window.location.href && Number.isFinite(savedPosition.scrollY)) {
+                    sessionStorage.removeItem(paginationScrollKey);
+                    window.addEventListener('load', () => {
+                        requestAnimationFrame(() => window.scrollTo(0, savedPosition.scrollY));
+                    }, { once: true });
+                }
+            } catch (error) {
+                // Continue without scroll restoration when session storage is unavailable.
+            }
+
+            document.addEventListener('click', (event) => {
+                const link = event.target.closest('.pagination a, .customer-pagination-links a.page-link');
+                if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+                const destination = new URL(link.href, window.location.href);
+                if (destination.origin !== window.location.origin) return;
+
+                window.setTimeout(() => {
+                    if (event.defaultPrevented) return;
+                    try {
+                        sessionStorage.setItem(paginationScrollKey, JSON.stringify({
+                            url: destination.href,
+                            scrollY: window.scrollY,
+                        }));
+                    } catch (error) {
+                        // Keep pagination usable when session storage is unavailable.
+                    }
+                }, 0);
+            });
         })();
     </script>
     @stack('scripts')

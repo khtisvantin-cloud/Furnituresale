@@ -381,7 +381,7 @@ class ShowroomController extends Controller
             $this->deleteStoredImage($oldImage);
         }
 
-        return redirect()->route('showroom.index')->with('success', 'បានកែប្រែទំនិញដោយជោគជ័យ!');
+        return redirect()->route('showroom.show', $product->id)->with('success', 'បានកែប្រែទំនិញដោយជោគជ័យ!');
     }
 
     public function inventory(Request $request): View

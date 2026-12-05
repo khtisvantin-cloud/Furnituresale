@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\CashierShift;
 use App\Models\Order;
 use App\Models\OrderPayment;
+use App\Models\OrderReturn;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -266,6 +268,66 @@ class CashierShiftTest extends TestCase
             ->assertSee('នៅជំពាក់')
             ->assertSee('ការលក់')
             ->assertSee('តម្លៃសរុប');
+    }
+
+    public function test_sales_payments_and_returns_are_linked_to_active_cashier_shift(): void
+    {
+        $cashier = User::factory()->create(['role' => User::ROLE_CASHIER]);
+        $product = Product::create([
+            'name' => 'Teak Lounge Chair',
+            'price' => '100.00',
+            'stock' => 10,
+        ]);
+
+        $this->actingAs($cashier)
+            ->post(route('cashier.shifts.store'), ['opening_cash' => '50.00'])
+            ->assertRedirect(route('cashier.shifts.index'));
+
+        $shift = CashierShift::query()->where('user_id', $cashier->id)->firstOrFail();
+
+        // 1. Partial cash sale ($60 paid of $100)
+        $this->post(route('sales.store'), [
+            'customer_name' => 'Shift Client',
+            'payment_method' => 'cash',
+            'amount_paid' => '60.00',
+            'items' => [
+                ['product_id' => $product->id, 'quantity' => 1],
+            ],
+        ])->assertRedirect();
+
+        $order = Order::query()->latest('id')->firstOrFail();
+        $this->assertSame($shift->id, $order->cashier_shift_id);
+        $this->assertTrue($order->cashierShift->is($shift));
+
+        // 2. Remaining payment ($40 cash)
+        $this->post(route('sales.payments.store', $order), [
+            'amount' => '40.00',
+            'payment_method' => 'cash',
+        ])->assertRedirect(route('sales.show', $order));
+
+        // 3. Return item with cash refund ($100)
+        $orderItem = $order->items()->firstOrFail();
+        $this->post(route('sales.returns.store', $order), [
+            'reason' => 'Customer changed mind',
+            'refund_method' => 'cash',
+            'items' => [
+                [
+                    'order_item_id' => $orderItem->id,
+                    'quantity' => 1,
+                    'restock_quantity' => 1,
+                ],
+            ],
+        ])->assertRedirect(route('sales.show', $order));
+
+        $orderReturn = OrderReturn::query()->latest('id')->firstOrFail();
+        $this->assertSame($shift->id, $orderReturn->cashier_shift_id);
+        $this->assertTrue($orderReturn->cashierShift->is($shift));
+
+        $shift->load(['orders', 'payments', 'returns']);
+        $this->assertCount(1, $shift->orders);
+        $this->assertCount(3, $shift->payments); // $60 + $40 - $100
+        $this->assertCount(1, $shift->returns);
+        $this->assertTrue($shift->payments->every(fn (OrderPayment $p): bool => $p->cashier_shift_id === $shift->id));
     }
 
     private function createOrder(User $cashier): Order

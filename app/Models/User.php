@@ -11,9 +11,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Schema;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password', 'role', 'avatar', 'two_factor_enabled'])]
+#[Fillable(['name', 'email', 'password', 'role', 'avatar', 'two_factor_enabled', 'created_at'])]
 #[Hidden(['password', 'remember_token', 'two_factor_code', 'two_factor_secret', 'two_factor_recovery_codes'])]
 class User extends Authenticatable
 {
@@ -25,6 +26,15 @@ class User extends Authenticatable
     public const ROLE_CASHIER = 'cashier';
 
     public $timestamps = false;
+
+    protected static function booted(): void
+    {
+        static::creating(function (self $user): void {
+            if (blank($user->created_at) && Schema::hasColumn($user->getTable(), 'created_at')) {
+                $user->created_at = now()->toDateTimeString();
+            }
+        });
+    }
 
     /**
      * Get the attributes that should be cast.

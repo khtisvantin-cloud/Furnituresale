@@ -123,10 +123,16 @@ class CashierShiftController extends Controller
     private function cashReceivedCents(CashierShift $shift, int $throughPaymentId): int
     {
         $cashReceived = OrderPayment::query()
-            ->where('received_by', $shift->user_id)
             ->where('payment_method', 'cash')
-            ->where('id', '>', $shift->payment_id_from)
-            ->where('id', '<=', $throughPaymentId)
+            ->where(function ($query) use ($shift, $throughPaymentId): void {
+                $query->where('cashier_shift_id', $shift->id)
+                    ->orWhere(function ($legacyQuery) use ($shift, $throughPaymentId): void {
+                        $legacyQuery->whereNull('cashier_shift_id')
+                            ->where('received_by', $shift->user_id)
+                            ->where('id', '>', $shift->payment_id_from)
+                            ->where('id', '<=', $throughPaymentId);
+                    });
+            })
             ->sum('amount');
 
         return Money::toSignedCents((string) $cashReceived);

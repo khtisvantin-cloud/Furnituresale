@@ -150,9 +150,15 @@ class ProcessOrderReturn
 
             if ($refundMethod === 'cash' && $refundAmountCents > 0 && $activeShift !== null) {
                 $cashPayments = OrderPayment::query()
-                    ->where('received_by', $processor->id)
                     ->where('payment_method', 'cash')
-                    ->where('id', '>', $activeShift->payment_id_from)
+                    ->where(function ($query) use ($activeShift, $processor): void {
+                        $query->where('cashier_shift_id', $activeShift->id)
+                            ->orWhere(function ($legacyQuery) use ($activeShift, $processor): void {
+                                $legacyQuery->whereNull('cashier_shift_id')
+                                    ->where('received_by', $processor->id)
+                                    ->where('id', '>', $activeShift->payment_id_from);
+                            });
+                    })
                     ->sum('amount');
                 $availableCashCents = Money::toCents($activeShift->opening_cash)
                     + Money::toSignedCents((string) $cashPayments);
@@ -167,6 +173,7 @@ class ProcessOrderReturn
             $returnedAt = now();
             $orderReturn = OrderReturn::create([
                 'order_id' => $lockedOrder->id,
+                'cashier_shift_id' => $activeShift?->id,
                 'processed_by' => $processor->id,
                 'returned_amount' => Money::fromCents($returnedAmountCents),
                 'refund_amount' => Money::fromCents($refundAmountCents),
@@ -205,6 +212,7 @@ class ProcessOrderReturn
             if ($refundAmountCents > 0) {
                 OrderPayment::create([
                     'order_id' => $lockedOrder->id,
+                    'cashier_shift_id' => $activeShift?->id,
                     'received_by' => $processor->id,
                     'amount' => Money::fromSignedCents(-$refundAmountCents),
                     'payment_method' => $refundMethod,

@@ -31,6 +31,7 @@ class CreateSale
     public function handle(User $cashier, array $data): Order
     {
         return DB::transaction(function () use ($cashier, $data): Order {
+            $activeShift = null;
             if ($cashier->hasRole(User::ROLE_CASHIER)) {
                 $activeShift = CashierShift::query()
                     ->where('user_id', $cashier->id)
@@ -93,6 +94,7 @@ class CreateSale
 
             $order = Order::create([
                 'user_id' => $cashier->id,
+                'cashier_shift_id' => $activeShift?->id,
                 'customer_id' => $customer?->id,
                 'customer_name' => $customerName,
                 'total_amount' => Money::fromCents($totalCents),
@@ -131,6 +133,7 @@ class CreateSale
             if ($paidCents > 0) {
                 OrderPayment::create([
                     'order_id' => $order->id,
+                    'cashier_shift_id' => $activeShift?->id,
                     'received_by' => $cashier->id,
                     'amount' => Money::fromCents($paidCents),
                     'payment_method' => $data['payment_method'],

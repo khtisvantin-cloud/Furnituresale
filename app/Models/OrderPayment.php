@@ -9,7 +9,7 @@ class OrderPayment extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['order_id', 'received_by', 'amount', 'payment_method', 'reference', 'paid_at'];
+    protected $fillable = ['order_id', 'cashier_shift_id', 'received_by', 'amount', 'payment_method', 'reference', 'paid_at'];
 
     protected function casts(): array
     {
@@ -27,5 +27,10 @@ class OrderPayment extends Model
     public function receiver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'received_by');
+    }
+
+    public function cashierShift(): BelongsTo
+    {
+        return $this->belongsTo(CashierShift::class, 'cashier_shift_id');
     }
 }

@@ -8,7 +8,7 @@
     @include('partials.favicons')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -30,7 +30,7 @@
             min-height: 100vh;
             color: var(--ink);
             background: var(--paper);
-            font-family: "Inter", "Kantumruy Pro", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-family: "Plus Jakarta Sans", "Noto Sans Khmer", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             line-height: 1.5;
         }
 
@@ -40,42 +40,47 @@
 
         .login-shell {
             min-height: 100vh;
-            padding: 24px;
+            padding: 0;
         }
 
         .login-frame {
-            width: min(1160px, 100%);
-            min-height: min(760px, calc(100vh - 48px));
+            width: 100%;
+            min-height: 100vh;
             overflow: hidden;
             background: #fff;
-            border: 1px solid #e5eae4;
-            border-radius: 24px;
-            box-shadow: 0 24px 70px rgb(23 39 32 / 10%);
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
         }
 
         .brand-panel {
             position: relative;
             overflow: hidden;
             color: #fff;
-            background:
-                radial-gradient(ellipse at 92% 10%, rgb(232 217 188 / 26%), transparent 38%),
-                linear-gradient(145deg, #294a39 0%, #1d362b 55%, #172720 100%);
+            isolation: isolate;
+            background: #172720;
         }
 
-        .brand-panel::before,
         .brand-panel::after {
             position: absolute;
             content: "";
             border: 1px solid rgb(232 217 188 / 12%);
             border-radius: 50%;
             pointer-events: none;
+            z-index: 0;
         }
 
         .brand-panel::before {
-            width: 430px;
-            height: 430px;
-            right: -210px;
-            top: 110px;
+            position: absolute;
+            z-index: -1;
+            inset: -4%;
+            content: "";
+            background-image:
+                linear-gradient(145deg, rgb(21 43 33 / 75%), rgb(13 31 24 / 84%)),
+                url("{{ asset('images/1794729342_images (6).jpg') }}");
+            background-position: center;
+            background-size: cover;
+            animation: room-photo-drift 28s ease-in-out infinite alternate;
         }
 
         .brand-panel::after {
@@ -85,12 +90,17 @@
             top: 160px;
         }
 
+        @keyframes room-photo-drift {
+            from { transform: scale(1); }
+            to { transform: scale(1.09) translate3d(-1.2%, 1%, 0); }
+        }
+
         .brand-content {
             position: relative;
             z-index: 1;
             display: flex;
             height: 100%;
-            min-height: 680px;
+            min-height: 100vh;
             flex-direction: column;
             justify-content: space-between;
             padding: 48px;
@@ -111,7 +121,7 @@
         }
 
         .brand-name {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 650;
             letter-spacing: .02em;
         }
@@ -119,11 +129,17 @@
         .brand-copy {
             max-width: 430px;
             padding: 56px 0 44px;
+            animation: brand-copy-arrive .8s cubic-bezier(.2, .75, .25, 1) both;
+        }
+
+        @keyframes brand-copy-arrive {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .brand-eyebrow {
             color: var(--cream-accent);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 700;
             letter-spacing: .16em;
             text-transform: uppercase;
@@ -132,7 +148,7 @@
         .brand-copy h2 {
             max-width: 410px;
             margin: 18px 0;
-            font-family: Georgia, "Times New Roman", "Kantumruy Pro", serif;
+            font-family: Georgia, "Times New Roman", "Noto Sans Khmer", serif;
             font-size: clamp(36px, 3.6vw, 54px);
             font-weight: 400;
             letter-spacing: -.03em;
@@ -141,8 +157,8 @@
         }
 
         html[lang="km"] .brand-copy h2 {
-            font-family: "Kantumruy Pro", sans-serif;
-            font-size: clamp(28px, 3vw, 40px);
+            font-family: "Noto Sans Khmer", sans-serif;
+            font-size: clamp(30px, 3.2vw, 42px);
             font-weight: 600;
             letter-spacing: 0;
             line-height: 1.38;
@@ -151,7 +167,7 @@
         .brand-copy p {
             max-width: 375px;
             color: rgb(255 255 255 / 76%);
-            font-size: 15px;
+            font-size: 16px;
             line-height: 1.75;
         }
 
@@ -182,24 +198,24 @@
             display: block;
             margin-bottom: 3px;
             color: rgb(255 255 255 / 64%);
-            font-size: 11px;
+            font-size: 12px;
         }
 
         .showroom-card strong {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             color: #f9f3e7;
         }
 
         .brand-footnote {
             color: rgb(232 217 188 / 65%);
-            font-size: 11px;
+            font-size: 12px;
             letter-spacing: .04em;
         }
 
         .form-panel {
             display: flex;
-            min-height: 680px;
+            min-height: 100vh;
             flex-direction: column;
             justify-content: center;
             padding: 44px 56px;
@@ -262,7 +278,7 @@
 
         .form-heading {
             margin-bottom: 8px;
-            font-family: Georgia, "Times New Roman", "Kantumruy Pro", serif;
+            font-family: Georgia, "Times New Roman", "Noto Sans Khmer", serif;
             font-size: 36px;
             font-weight: 400;
             letter-spacing: -.03em;
@@ -270,7 +286,7 @@
         }
 
         html[lang="km"] .form-heading {
-            font-family: "Kantumruy Pro", sans-serif;
+            font-family: "Noto Sans Khmer", sans-serif;
             font-size: 28px;
             font-weight: 700;
             letter-spacing: 0;
@@ -541,12 +557,12 @@
         /* Tablet layout (768px - 991.98px) */
         @media (max-width: 991.98px) {
             .login-shell {
-                padding: 20px;
+                padding: 0;
             }
 
             .login-frame {
-                max-width: 720px;
-                min-height: auto;
+                max-width: none;
+                min-height: 100vh;
             }
 
             .brand-content {
@@ -569,7 +585,7 @@
             .brand-copy p {
                 max-width: 540px;
                 margin-bottom: 16px;
-                font-size: 14px;
+                font-size: 15px;
             }
 
             .brand-footnote {
@@ -608,7 +624,7 @@
             }
 
             .brand-copy h2 {
-                font-size: 26px;
+                font-size: 28px;
                 margin: 8px 0 6px;
             }
 
@@ -646,6 +662,8 @@
             *::after {
                 scroll-behavior: auto !important;
                 transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
             }
         }
     </style>

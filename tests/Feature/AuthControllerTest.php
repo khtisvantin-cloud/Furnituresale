@@ -793,4 +793,24 @@ class AuthControllerTest extends TestCase
             ->assertSee('favicon.ico', false)
             ->assertSee('apple-touch-icon.png', false);
     }
+
+    public function test_user_update_or_create_automatically_populates_created_at(): void
+    {
+        $user = User::updateOrCreate(
+            ['email' => 'cashier@furniture.com'],
+            [
+                'name' => 'Cashier Test',
+                'password' => Hash::make('password123'),
+                'role' => User::ROLE_CASHIER,
+            ]
+        );
+
+        $this->assertNotEmpty($user->created_at);
+        $this->assertTrue(Hash::check('password123', $user->password));
+        $this->assertDatabaseHas('users', [
+            'email' => 'cashier@furniture.com',
+            'name' => 'Cashier Test',
+            'role' => User::ROLE_CASHIER,
+        ]);
+    }
 }

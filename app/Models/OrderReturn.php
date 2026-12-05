@@ -10,6 +10,7 @@ class OrderReturn extends Model
 {
     protected $fillable = [
         'order_id',
+        'cashier_shift_id',
         'processed_by',
         'returned_amount',
         'refund_amount',
@@ -35,6 +36,11 @@ class OrderReturn extends Model
     public function processor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'processed_by');
+    }
+
+    public function cashierShift(): BelongsTo
+    {
+        return $this->belongsTo(CashierShift::class, 'cashier_shift_id');
     }
 
     public function items(): HasMany

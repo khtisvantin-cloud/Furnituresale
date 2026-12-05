@@ -18,6 +18,7 @@ class RecordOrderPayment
     public function handle(int $orderId, User $receiver, array $data): Order
     {
         return DB::transaction(function () use ($orderId, $receiver, $data): Order {
+            $activeShift = null;
             if ($receiver->hasRole(User::ROLE_CASHIER)) {
                 $activeShift = CashierShift::query()
                     ->where('user_id', $receiver->id)
@@ -51,6 +52,7 @@ class RecordOrderPayment
 
             OrderPayment::create([
                 'order_id' => $order->id,
+                'cashier_shift_id' => $activeShift?->id,
                 'received_by' => $receiver->id,
                 'amount' => Money::fromCents($paymentCents),
                 'payment_method' => $data['payment_method'],
