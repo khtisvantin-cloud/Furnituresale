@@ -275,4 +275,12 @@ return [
     'account_two_factor_protected' => 'Two-factor authentication enabled',
     'account_password_protected' => 'Password protected account',
     'account_avatar_migration_required' => 'Profile photo storage is not migrated yet. Please run database migrations.',
+
+    // Sale Notifications
+    'notifications_title' => 'Notifications',
+    'notifications_mark_all_read' => 'Mark all read',
+    'notifications_empty' => 'No new cashier sale notifications yet.',
+    'notifications_marked_read' => 'All notifications marked as read.',
+    'notification_cashier_sold' => ':cashier sold :amount (:invoice)',
+    'notification_new_sale_badge' => 'New sale',
 ];

@@ -571,11 +571,11 @@
     </div>
 </div>
 
-<!-- Row 3: 3-Column Workspace (Recent Sales | Payments to Process | Products Search & Catalog) -->
-<div class="row g-3 align-items-stretch">
-    <!-- Column 1: My Recent Sales -->
-    <div class="col-xxl-4 col-xl-4">
-        <section class="card border-0 h-100">
+<!-- Row 3: Full-Width Horizontal Cards (Recent Sales, Payments to Process, Products Search & Catalog) -->
+<div class="row g-3">
+    <!-- Card 1: My Recent Sales -->
+    <div class="col-12">
+        <section class="card border-0">
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h2 class="h6 mb-0 fw-bold" style="font-size: 16px;">{{ __('dashboard.my_recent_sales') }}</h2>
@@ -587,9 +587,11 @@
                         <thead>
                             <tr>
                                 <th>{{ __('dashboard.invoice') }}</th>
+                                <th>{{ __('dashboard.date') }}</th>
                                 <th>{{ __('dashboard.customer') }}</th>
-                                <th>{{ __('dashboard.total') }}</th>
-                                <th>{{ __('dashboard.status') }}</th>
+                                <th class="text-end">{{ __('dashboard.total') }}</th>
+                                <th class="text-end">{{ __('dashboard.paid') }}</th>
+                                <th class="text-end">{{ __('dashboard.status') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -614,14 +616,16 @@
                                             #{{ $order->id }}
                                         </a>
                                     </td>
+                                    <td class="text-muted small text-nowrap">{{ $order->created_at?->format('Y-m-d H:i') ?? '—' }}</td>
                                     <td>
                                         <div class="d-flex align-items-center gap-2">
                                             <span class="customer-mini-avatar" aria-hidden="true">{{ $custInitial }}</span>
-                                            <span class="text-truncate" style="max-width: 115px;">{{ $order->customer_name }}</span>
+                                            <span class="text-truncate" style="max-width: 260px;">{{ $order->customer_name }}</span>
                                         </div>
                                     </td>
-                                    <td class="fw-semibold">${{ number_format((float) $order->netTotal(), 2) }}</td>
-                                    <td>
+                                    <td class="text-end fw-semibold text-nowrap">${{ number_format((float) $order->netTotal(), 2) }}</td>
+                                    <td class="text-end text-muted text-nowrap">${{ number_format((float) ($order->amount_paid ?? 0), 2) }}</td>
+                                    <td class="text-end">
                                         <a href="{{ route('sales.show', $order) }}" class="text-decoration-none">
                                             <span class="{{ $statusClass }}">{{ $statusText }}</span>
                                         </a>
@@ -629,8 +633,8 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4">
-                                        <div class="empty-state">
+                                    <td colspan="6">
+                                        <div class="empty-state py-3">
                                             <span class="empty-state-icon" aria-hidden="true"><i class="fa-solid fa-receipt"></i></span>
                                             <div class="text-muted small">{{ __('dashboard.no_sales_yet') }}</div>
                                         </div>
@@ -644,9 +648,9 @@
         </section>
     </div>
 
-    <!-- Column 2: Payments to Process -->
-    <div class="col-xxl-3 col-xl-3">
-        <section class="card border-0 h-100">
+    <!-- Card 2: Payments to Process -->
+    <div class="col-12">
+        <section class="card border-0">
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h2 class="h6 mb-0 fw-bold" style="font-size: 16px;">{{ __('dashboard.payments_to_process') }}</h2>
@@ -655,38 +659,46 @@
                     @endif
                 </div>
 
-                @forelse ($pendingPayments as $order)
-                    <div class="d-flex align-items-center justify-content-between gap-2 py-2 {{ $loop->last ? '' : 'border-bottom' }}">
-                        <div class="d-flex align-items-start gap-2 min-w-0">
-                            <span class="d-inline-flex align-items-center justify-content-center rounded mt-1"
-                                  style="width: 18px; height: 18px; flex: 0 0 18px; background: {{ $loop->first ? '#1e4433' : '#fff' }}; border: 1.5px solid #1e4433; color: #fff; font-size: 10px;"
-                                  aria-hidden="true">
-                                @if ($loop->first)
-                                    <i class="fa-solid fa-check"></i>
-                                @endif
-                            </span>
-                            <div class="min-w-0">
-                                <div class="fw-medium text-truncate" style="font-size: 13px;">{{ $order->customer_name }}</div>
-                                <a href="{{ route('sales.show', $order) }}" class="small text-decoration-none" style="color: #1e4433; font-size: 11.5px;">
-                                    INV-{{ str_pad((string) $order->id, 6, '0', STR_PAD_LEFT) }} · {{ __('dashboard.process_payment') }}
-                                </a>
+                @if ($pendingPayments->isNotEmpty())
+                    <div class="row g-3">
+                        @foreach ($pendingPayments as $order)
+                            <div class="col-md-6 col-xl-4">
+                                <div class="d-flex align-items-center justify-content-between gap-2 p-3 rounded-3 border bg-white h-100" style="border-color: #ece6da !important;">
+                                    <div class="d-flex align-items-start gap-2 min-w-0">
+                                        <span class="d-inline-flex align-items-center justify-content-center rounded mt-1"
+                                              style="width: 18px; height: 18px; flex: 0 0 18px; background: {{ $loop->first ? '#1e4433' : '#fff' }}; border: 1.5px solid #1e4433; color: #fff; font-size: 10px;"
+                                              aria-hidden="true">
+                                            @if ($loop->first)
+                                                <i class="fa-solid fa-check"></i>
+                                            @endif
+                                        </span>
+                                        <div class="min-w-0">
+                                            <div class="fw-semibold text-truncate" style="font-size: 13.5px;">{{ $order->customer_name }}</div>
+                                            <a href="{{ route('sales.show', $order) }}" class="small text-decoration-none" style="color: #1e4433; font-size: 12px;">
+                                                INV-{{ str_pad((string) $order->id, 6, '0', STR_PAD_LEFT) }} · {{ __('dashboard.process_payment') }}
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <strong class="text-nowrap" style="font-size: 14px;">${{ number_format((float) $order->balanceDue(), 2) }}</strong>
+                                </div>
                             </div>
-                        </div>
-                        <strong class="text-nowrap" style="font-size: 13.5px;">${{ number_format((float) $order->balanceDue(), 2) }}</strong>
+                        @endforeach
                     </div>
-                @empty
-                    <div class="empty-state">
-                        <span class="empty-state-icon" aria-hidden="true"><i class="fa-solid fa-circle-check text-success"></i></span>
+                @else
+                    <div class="d-flex align-items-center justify-content-center gap-2 py-2">
+                        <span class="empty-state-icon mb-0" style="width: 34px; height: 34px; font-size: 14px;" aria-hidden="true">
+                            <i class="fa-solid fa-circle-check text-success"></i>
+                        </span>
                         <div class="text-muted small">{{ __('dashboard.no_payments_due') }}</div>
                     </div>
-                @endforelse
+                @endif
             </div>
         </section>
     </div>
 
-    <!-- Column 3: Products Search & Catalog -->
-    <div class="col-xxl-5 col-xl-5">
-        <section class="card border-0 h-100" id="products">
+    <!-- Card 3: Products Search & Catalog -->
+    <div class="col-12">
+        <section class="card border-0" id="products">
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h2 class="h6 mb-0 fw-bold" style="font-size: 16px;">{{ __('dashboard.products_search_catalog') }}</h2>

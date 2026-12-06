@@ -330,6 +330,60 @@ class CashierShiftTest extends TestCase
         $this->assertTrue($shift->payments->every(fn (OrderPayment $p): bool => $p->cashier_shift_id === $shift->id));
     }
 
+    public function test_admin_and_cashier_dashboards_share_the_same_sales_trend_data(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $cashier = User::factory()->create(['role' => User::ROLE_CASHIER]);
+
+        $adminOrder = Order::create([
+            'user_id' => $admin->id,
+            'customer_name' => 'Admin Sale Client',
+            'total_amount' => '300.00',
+            'amount_paid' => '300.00',
+            'shipping_address' => 'Phnom Penh',
+            'payment_method' => 'cash',
+            'status' => 'paid',
+            'created_at' => now()->subDay(),
+        ]);
+        OrderPayment::create([
+            'order_id' => $adminOrder->id,
+            'received_by' => $admin->id,
+            'amount' => '300.00',
+            'payment_method' => 'cash',
+            'paid_at' => now()->subDay(),
+        ]);
+
+        $cashierOrder = Order::create([
+            'user_id' => $cashier->id,
+            'customer_name' => 'Cashier Sale Client',
+            'total_amount' => '150.00',
+            'amount_paid' => '150.00',
+            'shipping_address' => 'Phnom Penh',
+            'payment_method' => 'cash',
+            'status' => 'paid',
+            'created_at' => now(),
+        ]);
+        OrderPayment::create([
+            'order_id' => $cashierOrder->id,
+            'received_by' => $cashier->id,
+            'amount' => '150.00',
+            'payment_method' => 'cash',
+            'paid_at' => now(),
+        ]);
+
+        $adminTrend = $this->actingAs($admin)
+            ->get(route('showroom.index'))
+            ->assertOk()
+            ->viewData('salesTrend');
+
+        $cashierTrend = $this->actingAs($cashier)
+            ->get(route('showroom.index'))
+            ->assertOk()
+            ->viewData('salesTrend');
+
+        $this->assertSame($adminTrend, $cashierTrend);
+    }
+
     private function createOrder(User $cashier): Order
     {
         return Order::create([

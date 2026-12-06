@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CashierShiftController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SalesController;
@@ -102,6 +103,10 @@ Route::middleware(['auth', 'two_factor'])->group(function (): void {
     });
 
     Route::middleware('role:admin')->group(function (): void {
+        Route::get('/notifications/poll', [NotificationController::class, 'poll'])->name('notifications.poll');
+        Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
+        Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+
         Route::get('/staff', [AuthController::class, 'staffIndex'])->name('staff.index');
         Route::post('/staff', [AuthController::class, 'staffStore'])
             ->middleware('throttle:10,1')

@@ -275,4 +275,12 @@ return [
     'account_two_factor_protected' => 'បានបើកការផ្ទៀងផ្ទាត់ ២ ជំហាន (2FA)',
     'account_password_protected' => 'គណនីការពារដោយពាក្យសម្ងាត់',
     'account_avatar_migration_required' => 'តារាងទិន្នន័យមិនទាន់បានធ្វើបច្ចុប្បន្នភាពសម្រាប់រូបភាពប្រវត្តិរូបទេ។ សូមដំណើរការ migration ជាមុនសិន។',
+
+    // Sale Notifications
+    'notifications_title' => 'ការជូនដំណឹង',
+    'notifications_mark_all_read' => 'អានទាំងអស់',
+    'notifications_empty' => 'មិនទាន់មានការជូនដំណឹងការលក់ថ្មីពីបេឡាធិការទេ។',
+    'notifications_marked_read' => 'បានសម្គាល់ការជូនដំណឹងទាំងអស់ថាបានអាន។',
+    'notification_cashier_sold' => ':cashier បានលក់ :amount (:invoice)',
+    'notification_new_sale_badge' => 'ការលក់ថ្មី',
 ];

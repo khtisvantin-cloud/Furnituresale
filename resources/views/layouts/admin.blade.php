@@ -702,6 +702,121 @@
             opacity: 1;
         }
 
+        .notif-bell-btn {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid #dfd7c8;
+            background: #fdfbf8;
+            color: var(--fs-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .notif-bell-btn:hover {
+            background: #ede6d8;
+            border-color: #cfc5b3;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #dc3545;
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 700;
+            line-height: 19px;
+            text-align: center;
+            border: 2px solid #f2ede3;
+        }
+
+        .notif-dropdown-menu {
+            width: min(360px, calc(100vw - 24px));
+            border-radius: 14px;
+            border: 1px solid #e6dfd2;
+            box-shadow: 0 16px 36px rgb(20 34 26 / 14%);
+            overflow: hidden;
+            margin-top: 8px !important;
+        }
+
+        .notif-list-scroll {
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .notif-item {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 11px 14px;
+            border: 0;
+            border-bottom: 1px solid #f1ece3;
+            background: #ffffff;
+            color: var(--fs-ink);
+            transition: background-color 0.14s ease;
+        }
+
+        .notif-item:hover {
+            background: #f8f5ee;
+        }
+
+        .notif-item.is-unread {
+            background: #f4f8f5;
+        }
+
+        .notif-item.is-unread:hover {
+            background: #eaf3ed;
+        }
+
+        .notif-item-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            flex: 0 0 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #e6f4ec;
+            color: var(--fs-forest);
+            font-size: 13px;
+            margin-top: 1px;
+        }
+
+        .notif-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--fs-ink);
+        }
+
+        .notif-item-meta {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11.5px;
+            color: var(--fs-muted);
+            margin-top: 2px;
+        }
+
+        .notif-unread-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--fs-emerald);
+            flex: 0 0 8px;
+            margin-top: 6px;
+        }
+
         @keyframes toastSlideIn {
             from {
                 opacity: 0;
@@ -831,6 +946,10 @@
                         </nav>
                     </div>
 
+                    @if ($currentUser->isAdmin())
+                        @include('partials.notification-bell')
+                    @endif
+
                     @php($localizedRole = $currentUser->isAdmin() ? __('dashboard.role_admin') : __('dashboard.role_cashier'))
                     <a href="{{ route('account.edit') }}" class="topbar-profile" title="{{ __('dashboard.title_account') }}">
                         <div class="profile-avatar-wrap">
@@ -849,29 +968,27 @@
             </header>
 
             <div class="workspace-body">
-                @if (session('success') || session('error'))
-                    <div class="toast-stack no-print" aria-live="polite" aria-atomic="true">
-                        @if (session('success'))
-                            <div class="flash-toast" role="alert" data-auto-dismiss="4500">
-                                <span class="flash-toast-icon" aria-hidden="true">
-                                    <i class="fa-solid fa-check"></i>
-                                </span>
-                                <div class="fw-medium">{{ session('success') }}</div>
-                                <button type="button" class="btn-close flash-toast-close" aria-label="Close"></button>
-                            </div>
-                        @endif
+                <div class="toast-stack no-print" id="globalToastStack" aria-live="polite" aria-atomic="true">
+                    @if (session('success'))
+                        <div class="flash-toast" role="alert" data-auto-dismiss="4500">
+                            <span class="flash-toast-icon" aria-hidden="true">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                            <div class="fw-medium">{{ session('success') }}</div>
+                            <button type="button" class="btn-close flash-toast-close" aria-label="Close"></button>
+                        </div>
+                    @endif
 
-                        @if (session('error'))
-                            <div class="flash-toast flash-toast-error" role="alert" data-auto-dismiss="6000">
-                                <span class="flash-toast-icon" aria-hidden="true">
-                                    <i class="fa-solid fa-exclamation"></i>
-                                </span>
-                                <div class="fw-medium">{{ session('error') }}</div>
-                                <button type="button" class="btn-close flash-toast-close" aria-label="Close"></button>
-                            </div>
-                        @endif
-                    </div>
-                @endif
+                    @if (session('error'))
+                        <div class="flash-toast flash-toast-error" role="alert" data-auto-dismiss="6000">
+                            <span class="flash-toast-icon" aria-hidden="true">
+                                <i class="fa-solid fa-exclamation"></i>
+                            </span>
+                            <div class="fw-medium">{{ session('error') }}</div>
+                            <button type="button" class="btn-close flash-toast-close" aria-label="Close"></button>
+                        </div>
+                    @endif
+                </div>
 
                 @if ($errors->any())
                     <div class="alert alert-danger border-0 shadow-sm mb-4" role="alert">
@@ -951,6 +1068,171 @@
                     timer = window.setTimeout(dismiss, 2000);
                 });
             });
+
+            const notifRoot = document.getElementById('adminNotifDropdown');
+            if (notifRoot) {
+                const pollUrl = notifRoot.dataset.pollUrl;
+                const readAllUrl = notifRoot.dataset.readAllUrl;
+                const csrfToken = notifRoot.dataset.csrf || '';
+                const emptyText = notifRoot.dataset.emptyText || 'No notifications yet.';
+                const badgeEl = document.getElementById('notifUnreadBadge');
+                const markAllBtn = document.getElementById('notifMarkAllReadBtn');
+                const listEl = document.getElementById('notifListContainer');
+                const toastStack = document.getElementById('globalToastStack');
+
+                let seenIds = new Set();
+                try {
+                    const parsed = JSON.parse(notifRoot.dataset.initialIds || '[]');
+                    if (Array.isArray(parsed)) parsed.forEach((id) => seenIds.add(String(id)));
+                } catch (e) {}
+
+                const showLiveSaleToast = (item) => {
+                    if (!toastStack) return;
+                    const toast = document.createElement('div');
+                    toast.className = 'flash-toast';
+                    toast.setAttribute('role', 'alert');
+
+                    const iconWrap = document.createElement('span');
+                    iconWrap.className = 'flash-toast-icon';
+                    iconWrap.innerHTML = '<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>';
+
+                    const bodyWrap = document.createElement('div');
+                    bodyWrap.className = 'min-w-0 flex-grow-1';
+                    const link = document.createElement('a');
+                    link.href = item.url || '#';
+                    link.className = 'fw-semibold text-decoration-none text-dark d-block';
+                    link.textContent = item.message || '';
+                    const sub = document.createElement('div');
+                    sub.className = 'small text-muted';
+                    sub.textContent = item.customer_name || '';
+                    bodyWrap.appendChild(link);
+                    bodyWrap.appendChild(sub);
+
+                    const closeBtn = document.createElement('button');
+                    closeBtn.type = 'button';
+                    closeBtn.className = 'btn-close flash-toast-close';
+                    closeBtn.setAttribute('aria-label', 'Close');
+
+                    toast.appendChild(iconWrap);
+                    toast.appendChild(bodyWrap);
+                    toast.appendChild(closeBtn);
+                    toastStack.appendChild(toast);
+
+                    const dismiss = () => {
+                        if (toast.classList.contains('is-hiding')) return;
+                        toast.classList.add('is-hiding');
+                        window.setTimeout(() => toast.remove(), 260);
+                    };
+                    closeBtn.addEventListener('click', dismiss);
+                    window.setTimeout(dismiss, 6000);
+                };
+
+                const renderNotifications = (payload) => {
+                    const count = Number(payload.unread_count || 0);
+                    if (badgeEl) {
+                        badgeEl.textContent = count > 99 ? '99+' : String(count);
+                        badgeEl.classList.toggle('d-none', count <= 0);
+                    }
+                    if (markAllBtn) {
+                        markAllBtn.classList.toggle('d-none', count <= 0);
+                    }
+                    if (!listEl) return;
+
+                    const items = Array.isArray(payload.notifications) ? payload.notifications : [];
+                    listEl.innerHTML = '';
+
+                    if (items.length === 0) {
+                        const empty = document.createElement('div');
+                        empty.className = 'text-center text-muted small py-4 px-3';
+                        empty.textContent = emptyText;
+                        listEl.appendChild(empty);
+                        return;
+                    }
+
+                    items.forEach((item) => {
+                        const id = String(item.id);
+                        if (!seenIds.has(id)) {
+                            seenIds.add(id);
+                            if (!item.read) {
+                                showLiveSaleToast(item);
+                            }
+                        }
+
+                        const form = document.createElement('form');
+                        form.method = 'POST';
+                        form.action = item.read_url || '#';
+                        form.className = 'm-0';
+
+                        const csrfInput = document.createElement('input');
+                        csrfInput.type = 'hidden';
+                        csrfInput.name = '_token';
+                        csrfInput.value = csrfToken;
+                        form.appendChild(csrfInput);
+
+                        const btn = document.createElement('button');
+                        btn.type = 'submit';
+                        btn.className = 'notif-item' + (item.read ? '' : ' is-unread');
+
+                        const icon = document.createElement('span');
+                        icon.className = 'notif-item-icon';
+                        icon.innerHTML = '<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>';
+
+                        const textWrap = document.createElement('div');
+                        textWrap.className = 'min-w-0 flex-grow-1 text-start';
+                        const title = document.createElement('div');
+                        title.className = 'notif-item-title';
+                        title.textContent = item.message || '';
+                        const meta = document.createElement('div');
+                        meta.className = 'notif-item-meta';
+                        meta.textContent = `${item.customer_name || ''} · ${item.time_ago || ''}`;
+                        textWrap.appendChild(title);
+                        textWrap.appendChild(meta);
+
+                        btn.appendChild(icon);
+                        btn.appendChild(textWrap);
+
+                        if (!item.read) {
+                            const dot = document.createElement('span');
+                            dot.className = 'notif-unread-dot';
+                            btn.appendChild(dot);
+                        }
+
+                        form.appendChild(btn);
+                        listEl.appendChild(form);
+                    });
+                };
+
+                const pollNotifications = async () => {
+                    if (!pollUrl || document.hidden) return;
+                    try {
+                        const res = await fetch(pollUrl, {
+                            headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                        });
+                        if (res.ok) {
+                            renderNotifications(await res.json());
+                        }
+                    } catch (e) {}
+                };
+
+                markAllBtn?.addEventListener('click', async () => {
+                    if (!readAllUrl) return;
+                    try {
+                        const res = await fetch(readAllUrl, {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': csrfToken,
+                                'X-Requested-With': 'XMLHttpRequest',
+                            },
+                        });
+                        if (res.ok) {
+                            pollNotifications();
+                        }
+                    } catch (e) {}
+                });
+
+                window.setInterval(pollNotifications, 15000);
+            }
 
             const paginationScrollKey = 'furniture-pagination-scroll';
             try {

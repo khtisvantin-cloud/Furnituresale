@@ -208,7 +208,7 @@ class ShowroomController extends Controller
             'hasDiscountColumn' => $hasDiscountColumn,
             'lowStockCount' => Product::lowStock()->count(),
             'lowStockProducts' => Product::lowStock()->orderBy('stock')->limit(5)->get(),
-            'salesTrend' => $this->buildSevenDaySalesTrend($cashier->id),
+            'salesTrend' => $this->buildSevenDaySalesTrend(),
         ]);
     }
 
