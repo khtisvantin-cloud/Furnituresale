@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Luxury Forest Green Showroom Palette -->
+    <color name="forest_primary">#1C3B2C</color>
+    <color name="forest_dark">#12281E</color>
+    <color name="forest_active_text">#0F3D29</color>
+    <color name="mint_active_pill">#D6F3E3</color>
+    <color name="sage_container">#E2EFE8</color>
+    <color name="bg_cream">#F6F8F7</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="card_border">#E0E8E3</color>
+    <color name="text_dark">#14241C</color>
+    <color name="text_muted">#5F6E66</color>
+    <color name="nav_inactive">#5F6B7A</color>
+
+    <color name="success_green">#15803D</color>
+    <color name="success_bg">#DCFCE7</color>
+    <color name="warning_orange">#EA580C</color>
+    <color name="warning_bg">#FEF3C7</color>
+    <color name="danger_red">#C62828</color>
+    <color name="danger_bg">#FEE2E2</color>
+</resources>
