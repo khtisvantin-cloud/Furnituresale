@@ -1,86 +1,88 @@
-# Furniture Store Management
+<p align="center">
+  <img src="assets/logo.svg" alt="Furniture Sales System Logo" width="110" height="110" />
+</p>
 
-A Laravel and Bootstrap application for managing furniture products, sales, customers, suppliers, purchases, and inventory.
+<h1 align="center">🛋️ Furniture Sales & POS System</h1>
 
-## Features
+<p align="center">
+  <strong>Full-Stack Showroom Management Platform — Laravel Website & REST API + Android POS Mobile App</strong>
+</p>
 
-- Role-based admin and cashier accounts with session login
-- Product and category management, inventory dashboard, and configurable per-product low-stock alerts
-- Sales invoices with inventory deduction, partial payments, and printable receipts
-- Date-filtered sales reports with gross sales, payments, balances, print, and Excel-compatible CSV export
-- Customer records and supplier directory
-- Supplier purchase receipts that increase inventory
-- Printable inventory reports with Excel-compatible CSV export
-- Sanctum-protected product API with time-limited staff tokens
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel" />
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+</p>
 
-## Setup for a new database
+---
 
-1. Install dependencies:
+## 📦 Project Modules
 
-   ```powershell
-   composer install
-   ```
+This repository separates the **Android POS App** and the **Laravel Website & API** into two clean folders:
 
-2. Create `.env` if needed, set the database connection to a **new, empty database**, then generate the application key:
+| Icon | Folder | Description | Tech Stack |
+| :---: | :--- | :--- | :--- |
+| <img src="assets/android-icon.svg" width="42" /> | [`android-app/`](./android-app) | 📱 **Android POS & Inventory App** — Mobile cashier terminal, barcode/SKU lookup, full-screen product viewer, shifts, orders, and profile management | Kotlin, Jetpack Compose, Java, Retrofit, Room |
+| <img src="assets/website-icon.svg" width="42" /> | [`website/`](./website) | 🌐 **Laravel Showroom Website & REST API** — Admin dashboard, inventory, sales, purchases, reports, bilingual UI (EN/KM), and Sanctum API | Laravel, PHP, Blade, MySQL, Sanctum |
 
-   ```powershell
-   if (!(Test-Path .env)) { Copy-Item .env.example .env }
-   php artisan key:generate
-   ```
+---
 
-3. Run migrations against that empty database:
+## 🗂️ Repository Structure
 
-   ```powershell
-   php artisan migrate
-   ```
-
-4. Create the first admin account. The command asks for the name, email, role, and password without storing a default test credential:
-
-   ```powershell
-   php artisan staff:create-user
-   ```
-
-5. Optionally make uploaded product images publicly accessible:
-
-   ```powershell
-   php artisan storage:link
-   ```
-
-6. Start the local server:
-
-   ```powershell
-   php artisan serve
-   ```
-
-Open `http://127.0.0.1:8000/` to see the public welcome dashboard and select Admin or Cashier. The selection opens the login form for that role; sign in with the account's email and password. The selected role must match the role saved for the account. Bootstrap is loaded from a CDN; no frontend build is required.
-
-## Existing database warning
-
-This application has previously been used with tables created manually, outside Laravel migrations. Before using it with that database, back it up and reconcile its existing schema with Laravel's migration history. Do **not** run pending migrations on the existing database as-is. The safest way to try the new features is to configure a separate, empty test database and migrate that database. Until the reorder-level migration is applied, legacy databases continue to use a default alert level of 5.
-
-## Main routes
-
-- `/` — public welcome dashboard with Admin/Cashier selection
-- `/login?role=admin` or `/login?role=cashier` — staff login for the selected role
-- `/showroom` — dashboard and product list
-- `/showroom/categories` — admin category management
-- `/showroom/inventory` — inventory levels
-- `/sales` — sales and invoices
-- `/customers` — customer records
-- `/suppliers` and `/purchases` — admin supplier and stock-receipt management
-- `/showroom/reports` — printable inventory report and CSV export
-- `/showroom/reports/sales` — admin sales report with date filters, print, and CSV export
-
-## Product API
-
-Obtain a Sanctum bearer token with the staff credentials:
-
-```powershell
-$login = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/login `
-  -ContentType 'application/json' `
-  -Body '{"email":"admin@example.com","password":"your-password"}'
-$headers = @{ Authorization = "Bearer $($login.token)" }
-Invoke-RestMethod -Uri http://127.0.0.1:8000/api/products -Headers $headers
+```text
+Furnituresale/
+├── assets/                 # 🎨 Shared brand icons & logos (SVG)
+│   ├── logo.svg            # Main Furniture POS brand logo
+│   ├── android-icon.svg    # Android app icon preview
+│   └── website-icon.svg    # Website favicon preview
+├── android-app/            # 📱 Android Studio Project (Kotlin Compose + Java)
+│   ├── app/
+│   ├── gradle/
+│   ├── build.gradle
+│   └── README.md
+├── website/                # 🌐 Laravel Web Application & REST API
+│   ├── app/
+│   ├── database/
+│   ├── public/
+│   ├── resources/
+│   ├── routes/
+│   └── composer.json
+└── README.md
 ```
 
-Tokens expire after 12 hours. Admin tokens can create and delete products; cashier tokens are read-only. Revoke the current token with `POST /api/logout`.
+---
+
+## ✨ Key Features
+
+- 🛒 **Point of Sale (POS)** — Fast product grid, category filters, **Barcode & SKU lookup**, cart management, and shift-gated checkout.
+- 🖼️ **Product Showroom & Full-Screen Preview** — Real furniture photos with pinch-to-zoom full-screen viewer.
+- 📦 **Inventory & Stock Control** — Real-time stock levels, low-stock alerts, suppliers, purchases, and stock movement history.
+- 🧾 **Orders, Payments & Returns** — Full/partial payments, balance tracking, and item return processing.
+- 💼 **Cashier Shifts & Reports** — Shift opening/closing cash reconciliation, revenue analytics, and top-selling items.
+- 👤 **Accounts & Profile** — Role-based access (`Admin` / `Cashier`), profile avatar upload, password management, and staff CRUD.
+
+---
+
+## 🚀 Quick Start
+
+### 1. 🌐 Run the Website & API (`website/`)
+```bash
+cd website
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+### 2. 📱 Run the Android App (`android-app/`)
+1. Open the **`android-app/`** folder in **Android Studio**.
+2. Verify `BASE_URL` in `android-app/app/build.gradle`:
+   - **Android Emulator:** `http://10.0.2.2:8000/api/` (default)
+   - **Physical Phone (same Wi-Fi):** `http://<YOUR_PC_IP>:8000/api/`
+3. Click **Run ▶** to build and launch the app.
