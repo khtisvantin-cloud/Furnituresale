@@ -4,32 +4,36 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.ui.focus.FocusDirection
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Chair
+import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.PointOfSale
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.rounded.Weekend
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.salesfurniture.BuildConfig
 import com.example.salesfurniture.ui.components.ErrorBanner
 import com.example.salesfurniture.ui.theme.CardBorder
 import com.example.salesfurniture.ui.theme.DeepWalnut
@@ -75,9 +79,9 @@ fun LoginScreen(
         ) {
             Surface(
                 color = WarmBronze,
-                shape = RoundedCornerShape(22.dp),
-                shadowElevation = 8.dp,
-                modifier = Modifier.size(72.dp)
+                shape = CircleShape,
+                shadowElevation = 6.dp,
+                modifier = Modifier.size(78.dp)
             ) {
                 Box(
                     modifier = Modifier
@@ -86,10 +90,10 @@ fun LoginScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Chair,
+                        imageVector = Icons.Rounded.Weekend,
                         contentDescription = "App Logo",
-                        tint = Color.White,
-                        modifier = Modifier.size(36.dp)
+                        tint = Color(0xFFF2E3C6),
+                        modifier = Modifier.size(38.dp)
                     )
                 }
             }
@@ -165,8 +169,9 @@ fun LoginScreen(
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = WarmBronze,
                             unfocusedBorderColor = CardBorder,
-                            focusedContainerColor = Color(0xFFFCFBF9),
-                            unfocusedContainerColor = Color(0xFFFAF8F5)
+                            focusedLabelColor = WarmBronze,
+                            focusedContainerColor = Color.White,
+                            unfocusedContainerColor = Color.White
                         ),
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -205,8 +210,9 @@ fun LoginScreen(
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = WarmBronze,
                             unfocusedBorderColor = CardBorder,
-                            focusedContainerColor = Color(0xFFFCFBF9),
-                            unfocusedContainerColor = Color(0xFFFAF8F5)
+                            focusedLabelColor = WarmBronze,
+                            focusedContainerColor = Color.White,
+                            unfocusedContainerColor = Color.White
                         ),
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -238,23 +244,38 @@ fun LoginScreen(
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         OutlinedButton(
                             onClick = { viewModel.onEmailChanged("admin@gmail.com"); viewModel.onPasswordChanged("") },
-                            modifier = Modifier.weight(1f).height(40.dp),
+                            modifier = Modifier.weight(1f).height(42.dp),
                             shape = RoundedCornerShape(12.dp),
                             border = BorderStroke(1.dp, CardBorder)
                         ) {
+                            Icon(Icons.Default.AdminPanelSettings, contentDescription = null, tint = WarmBronze, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
                             Text("Admin", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = WalnutBrown)
                         }
                         OutlinedButton(
                             onClick = { viewModel.onEmailChanged("cashier@furniture.com"); viewModel.onPasswordChanged("") },
-                            modifier = Modifier.weight(1f).height(40.dp),
+                            modifier = Modifier.weight(1f).height(42.dp),
                             shape = RoundedCornerShape(12.dp),
                             border = BorderStroke(1.dp, CardBorder)
                         ) {
+                            Icon(Icons.Default.PointOfSale, contentDescription = null, tint = WarmBronze, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
                             Text("Cashier", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = WalnutBrown)
                         }
                     }
                 }
             }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Text(
+                text = "v${BuildConfig.VERSION_NAME} • Cashier Terminal",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                color = Color(0xFF94A3B8),
+                letterSpacing = 0.4.sp,
+                textAlign = TextAlign.Center
+            )
         }
     }
 }

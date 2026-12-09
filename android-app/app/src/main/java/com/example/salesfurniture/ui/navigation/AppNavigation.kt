@@ -1,5 +1,7 @@
 package com.example.salesfurniture.ui.navigation
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -44,6 +46,7 @@ import com.example.salesfurniture.ui.reports.SalesReportScreen
 import com.example.salesfurniture.ui.reports.SalesReportViewModel
 import com.example.salesfurniture.ui.shift.ShiftScreen
 import com.example.salesfurniture.ui.shift.ShiftViewModel
+import com.example.salesfurniture.ui.splash.SplashScreen
 import com.example.salesfurniture.ui.theme.CardBorder
 import com.example.salesfurniture.ui.theme.MutedText
 import com.example.salesfurniture.ui.theme.WarmBronze
@@ -53,14 +56,57 @@ fun MainAppNavigation() {
     val context = LocalContext.current
     val loginViewModel: LoginViewModel = viewModel(factory = LoginViewModel.Factory(context))
     val loginUiState by loginViewModel.uiState.collectAsState()
+    var showSplash by remember { mutableStateOf(true) }
 
-    if (!loginUiState.isLoggedIn) {
-        LoginScreen(
-            viewModel = loginViewModel,
-            onLoginSuccess = { loginViewModel.checkSession() }
-        )
-    } else {
-        val user = loginUiState.currentUser
+    val screenStage = when {
+        showSplash -> "splash"
+        !loginUiState.isLoggedIn -> "login"
+        else -> "main"
+    }
+
+    Crossfade(
+        targetState = screenStage,
+        animationSpec = tween(durationMillis = 350),
+        label = "AppRootTransition"
+    ) { stage ->
+        when (stage) {
+            "splash" -> {
+                SplashScreen(
+                    onFinished = { isAuthenticated ->
+                        if (isAuthenticated) {
+                            loginViewModel.checkSession()
+                        } else {
+                            loginViewModel.logout()
+                        }
+                        showSplash = false
+                    }
+                )
+            }
+
+            "login" -> {
+                LoginScreen(
+                    viewModel = loginViewModel,
+                    onLoginSuccess = { loginViewModel.checkSession() }
+                )
+            }
+
+            else -> {
+                MainAuthenticatedContent(
+                    loginViewModel = loginViewModel,
+                    loginUiState = loginUiState
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MainAuthenticatedContent(
+    loginViewModel: LoginViewModel,
+    loginUiState: com.example.salesfurniture.ui.login.LoginUiState
+) {
+    val context = LocalContext.current
+    val user = loginUiState.currentUser
         val isAdmin = user != null && user.isAdmin
         val navItems = Screen.navItems(isAdmin)
 
@@ -344,7 +390,6 @@ fun MainAppNavigation() {
             }
         }
     }
-}
 
 @Composable
 fun NavHostContent(
