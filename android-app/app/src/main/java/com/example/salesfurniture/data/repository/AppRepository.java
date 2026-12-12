@@ -248,7 +248,13 @@ public class AppRepository {
     }
 
     // --- Authentication ---
-    public void login(String email, String password, RepositoryCallback<User> callback) {
+    public interface LoginCallback {
+        void onSuccess(User user);
+        void onTwoFactorRequired(String challengeToken, String maskedEmail, String message, String debugCode, boolean hasTotp);
+        void onError(String message, Map<String, String> fieldErrors);
+    }
+
+    public void login(String email, String password, LoginCallback callback) {
         if (email == null || email.trim().isEmpty()) {
             Map<String, String> errors = new HashMap<>();
             errors.put("email", "The email field is required.");
@@ -270,8 +276,11 @@ public class AppRepository {
                 return;
             }
             String role = email.contains("admin") || email.contains("manager") ? "admin" : "cashier";
-            String name = role.equals("admin") ? "Alex Manager (Admin)" : "Sam Cashier";
-            User user = new User("usr_" + System.currentTimeMillis(), name, email, role);
+            if ("admin".equals(role)) {
+                callback.onTwoFactorRequired("mock_2fa_token", email, "Enter the 6-digit verification code.", "123456", false);
+                return;
+            }
+            User user = new User("usr_" + System.currentTimeMillis(), "Sam Cashier", email, role);
             sessionManager.saveAuthSession("mock_sanctum_token_" + UUID.randomUUID().toString(), user);
             callback.onSuccess(user);
             return;
@@ -280,21 +289,127 @@ public class AppRepository {
         apiService.login(new ApiService.LoginRequest(email.trim(), password)).enqueue(new Callback<ApiService.LoginResponse>() {
             @Override
             public void onResponse(Call<ApiService.LoginResponse> call, Response<ApiService.LoginResponse> response) {
-                if (response.isSuccessful() && response.body() != null && response.body().token != null && response.body().user != null) {
-                    User loggedIn = response.body().user;
-                    loggedIn.setAvatarUrl(LaravelMapper.resolveMediaUrl(loggedIn.getAvatarUrl()));
-                    sessionManager.saveAuthSession(response.body().token, loggedIn);
-                    callback.onSuccess(loggedIn);
+                if (response.isSuccessful() && response.body() != null) {
+                    ApiService.LoginResponse body = response.body();
+                    if (body.requiresTwoFactor && body.challengeToken != null) {
+                        callback.onTwoFactorRequired(
+                                body.challengeToken,
+                                body.maskedEmail != null ? body.maskedEmail : email.trim(),
+                                body.message != null ? body.message : "Enter the 6-digit verification code sent to your email.",
+                                body.debugCode != null ? body.debugCode : "",
+                                body.hasTotp
+                        );
+                    } else if (body.token != null && body.user != null) {
+                        User loggedIn = body.user;
+                        loggedIn.setAvatarUrl(LaravelMapper.resolveMediaUrl(loggedIn.getAvatarUrl()));
+                        sessionManager.saveAuthSession(body.token, loggedIn);
+                        callback.onSuccess(loggedIn);
+                    } else {
+                        callback.onError("Unexpected login response from server.", new HashMap<>());
+                    }
                 } else {
-                    handleRetrofitError(response, callback);
+                    handleRetrofitError(response, new RepositoryCallback<User>() {
+                        @Override public void onSuccess(User result) {}
+                        @Override public void onError(String message, Map<String, String> fieldErrors) {
+                            callback.onError(message, fieldErrors);
+                        }
+                    });
                 }
             }
 
             @Override
             public void onFailure(Call<ApiService.LoginResponse> call, Throwable t) {
-                handleNetworkFailure(t, callback);
+                handleNetworkFailure(t, new RepositoryCallback<User>() {
+                    @Override public void onSuccess(User result) {}
+                    @Override public void onError(String message, Map<String, String> fieldErrors) {
+                        callback.onError(message, fieldErrors);
+                    }
+                });
             }
         });
+    }
+
+    public void verifyTwoFactor(String challengeToken, String code, RepositoryCallback<User> callback) {
+        if (code == null || code.trim().isEmpty()) {
+            Map<String, String> errors = new HashMap<>();
+            errors.put("code", "Please enter the 6-digit verification code.");
+            callback.onError("Validation Failed", errors);
+            return;
+        }
+
+        if (useMock) {
+            if (!"123456".equals(code.trim())) {
+                Map<String, String> errors = new HashMap<>();
+                errors.put("code", "Invalid verification code (mock: 123456).");
+                callback.onError("Invalid verification code.", errors);
+                return;
+            }
+            User admin = new User("usr_" + System.currentTimeMillis(), "Alex Manager (Admin)", "admin@gmail.com", "admin");
+            sessionManager.saveAuthSession("mock_sanctum_token_" + UUID.randomUUID().toString(), admin);
+            callback.onSuccess(admin);
+            return;
+        }
+
+        apiService.verifyTwoFactor(new ApiService.TwoFactorVerifyRequest(challengeToken, code.trim()))
+                .enqueue(new Callback<ApiService.LoginResponse>() {
+                    @Override
+                    public void onResponse(Call<ApiService.LoginResponse> call, Response<ApiService.LoginResponse> response) {
+                        if (response.isSuccessful() && response.body() != null && response.body().token != null && response.body().user != null) {
+                            User loggedIn = response.body().user;
+                            loggedIn.setAvatarUrl(LaravelMapper.resolveMediaUrl(loggedIn.getAvatarUrl()));
+                            sessionManager.saveAuthSession(response.body().token, loggedIn);
+                            callback.onSuccess(loggedIn);
+                        } else {
+                            handleRetrofitError(response, callback);
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<ApiService.LoginResponse> call, Throwable t) {
+                        handleNetworkFailure(t, callback);
+                    }
+                });
+    }
+
+    public void resendTwoFactor(String challengeToken, LoginCallback callback) {
+        if (useMock) {
+            callback.onTwoFactorRequired(challengeToken, "ad***n@gmail.com", "A new verification code has been sent.", "123456", false);
+            return;
+        }
+
+        apiService.resendTwoFactor(new ApiService.TwoFactorResendRequest(challengeToken))
+                .enqueue(new Callback<ApiService.LoginResponse>() {
+                    @Override
+                    public void onResponse(Call<ApiService.LoginResponse> call, Response<ApiService.LoginResponse> response) {
+                        if (response.isSuccessful() && response.body() != null) {
+                            ApiService.LoginResponse body = response.body();
+                            callback.onTwoFactorRequired(
+                                    body.challengeToken != null ? body.challengeToken : challengeToken,
+                                    body.maskedEmail != null ? body.maskedEmail : "",
+                                    body.message != null ? body.message : "A new verification code has been sent.",
+                                    body.debugCode != null ? body.debugCode : "",
+                                    body.hasTotp
+                            );
+                        } else {
+                            handleRetrofitError(response, new RepositoryCallback<User>() {
+                                @Override public void onSuccess(User result) {}
+                                @Override public void onError(String message, Map<String, String> fieldErrors) {
+                                    callback.onError(message, fieldErrors);
+                                }
+                            });
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<ApiService.LoginResponse> call, Throwable t) {
+                        handleNetworkFailure(t, new RepositoryCallback<User>() {
+                            @Override public void onSuccess(User result) {}
+                            @Override public void onError(String message, Map<String, String> fieldErrors) {
+                                callback.onError(message, fieldErrors);
+                            }
+                        });
+                    }
+                });
     }
 
     public void logout() {

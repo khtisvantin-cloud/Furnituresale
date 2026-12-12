@@ -98,6 +98,24 @@ class PurchasesViewModel(private val repository: AppRepository) : ViewModel() {
         _uiState.value = _uiState.value.copy(purchaseItems = current, showProductPicker = false)
     }
 
+    fun updatePurchaseItemQuantity(productId: String, delta: Int) {
+        val current = _uiState.value.purchaseItems.toMutableList()
+        val index = current.indexOfFirst { it.product.id == productId }
+        if (index >= 0) {
+            val nextQty = current[index].quantity + delta
+            if (nextQty <= 0) {
+                current.removeAt(index)
+            } else {
+                current[index] = current[index].copy(quantity = nextQty)
+            }
+            _uiState.value = _uiState.value.copy(purchaseItems = current)
+        }
+    }
+
+    fun dismissSuccessMessage() {
+        _uiState.value = _uiState.value.copy(successMessage = "")
+    }
+
     fun submitPurchase() {
         val sup = _uiState.value.selectedSupplier ?: return
         val items = _uiState.value.purchaseItems

@@ -5,13 +5,9 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Weekend
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,12 +17,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.salesfurniture.BuildConfig
+import com.example.salesfurniture.R
 import com.example.salesfurniture.data.model.User
 import com.example.salesfurniture.data.repository.AppRepository
 import kotlinx.coroutines.async
@@ -116,40 +115,24 @@ fun SplashScreen(
                     alpha = alphaAnim.value.coerceIn(0f, 1f)
                 }
             ) {
-                // 120x120 Deep Forest Green Circular Badge with Warm Cream Sofa Icon
-                Box(
+                // Brand Logo Image
+                Image(
+                    painter = painterResource(id = R.drawable.brand_logo),
+                    contentDescription = "Furniture Store Logo",
+                    contentScale = ContentScale.Fit,
                     modifier = Modifier
-                        .size(120.dp)
-                        .background(color = SplashForestGreen, shape = CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Weekend,
-                        contentDescription = "Furniture POS Logo",
-                        tint = SplashWarmCream,
-                        modifier = Modifier.size(54.dp)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(20.dp))
-
-                Text(
-                    text = "FURNITURE POS",
-                    color = SplashForestGreen,
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = 1.2.sp,
-                    textAlign = TextAlign.Center
+                        .width(240.dp)
+                        .height(104.dp)
                 )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
                     text = "Cashier Management System",
                     color = SplashSlateMuted,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
-                    letterSpacing = 0.3.sp,
+                    letterSpacing = 0.4.sp,
                     textAlign = TextAlign.Center
                 )
             }
@@ -214,6 +197,7 @@ private suspend fun verifySanctumSession(repository: AppRepository): Boolean {
                         if (continuation.isActive) continuation.resume(true)
                     }
                 }
+                
             })
         }
     }

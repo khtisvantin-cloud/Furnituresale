@@ -23,7 +23,9 @@ Route::get('/health', fn (): JsonResponse => response()->json([
     'timestamp' => now()->toIso8601String(),
 ]));
 
-Route::post('/login', [AuthController::class, 'store'])->middleware('throttle:5,1');
+Route::post('/login', [AuthController::class, 'store'])->middleware('throttle:10,1');
+Route::post('/login/two-factor', [AuthController::class, 'verifyTwoFactor'])->middleware('throttle:10,1');
+Route::post('/login/two-factor/resend', [AuthController::class, 'resendTwoFactor'])->middleware('throttle:5,1');
 
 // Authenticated endpoints (Web, Postman, Android via Sanctum Bearer Token)
 Route::middleware(['auth:sanctum'])->group(function (): void {

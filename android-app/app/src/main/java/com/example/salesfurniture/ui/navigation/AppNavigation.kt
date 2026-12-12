@@ -3,6 +3,7 @@ package com.example.salesfurniture.ui.navigation
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -20,6 +21,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -30,6 +32,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import coil.compose.AsyncImage
+import com.example.salesfurniture.R
 import com.example.salesfurniture.ui.account.AccountScreen
 import com.example.salesfurniture.ui.account.AccountViewModel
 import com.example.salesfurniture.ui.inventory.InventoryScreen
@@ -132,15 +135,25 @@ private fun MainAuthenticatedContent(
                             Column(
                                 modifier = Modifier
                                     .statusBarsPadding()
-                                    .padding(vertical = 12.dp),
+                                    .padding(vertical = 12.dp, horizontal = 6.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                Icon(Icons.Default.Person, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                                Image(
+                                    painter = painterResource(id = R.drawable.brand_logo),
+                                    contentDescription = "Furniture Store Logo",
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier
+                                        .width(64.dp)
+                                        .height(30.dp)
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
                                 Text(
                                     text = user?.name ?: "User",
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 11.sp
+                                    fontSize = 11.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
                                     text = user?.role?.uppercase() ?: "CASHIER",
@@ -158,11 +171,7 @@ private fun MainAuthenticatedContent(
                                 selected = currentRoute == screen.route,
                                 onClick = {
                                     if (currentRoute != screen.route) {
-                                        navController.navigate(screen.route) {
-                                            popUpTo(Screen.Pos.route) { saveState = true }
-                                            launchSingleTop = true
-                                            restoreState = true
-                                        }
+                                        navigateToTab(navController, screen.route)
                                     }
                                 },
                                 icon = { Icon(screen.icon, contentDescription = screen.title) },
@@ -212,87 +221,105 @@ private fun MainAuthenticatedContent(
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
+                                    // Brand Logo on the Left
+                                    Image(
+                                        painter = painterResource(id = R.drawable.brand_logo),
+                                        contentDescription = "Furniture Store Logo",
+                                        contentScale = ContentScale.Fit,
+                                        modifier = Modifier
+                                            .height(46.dp)
+                                            .widthIn(max = 148.dp)
+                                    )
+
+                                    // Account + Logout on the Right
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(12.dp))
-                                            .clickable {
-                                                if (currentRoute != Screen.Account.route) {
-                                                    navController.navigate(Screen.Account.route) {
-                                                        launchSingleTop = true
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            modifier = Modifier
+                                                .clip(RoundedCornerShape(12.dp))
+                                                .clickable {
+                                                    if (currentRoute != Screen.Account.route) {
+                                                        navController.navigate(Screen.Account.route) {
+                                                            launchSingleTop = true
+                                                        }
                                                     }
                                                 }
-                                            }
-                                            .padding(end = 8.dp, top = 2.dp, bottom = 2.dp)
-                                    ) {
-                                        val initials = (user?.name ?: "U")
-                                            .trim()
-                                            .split(" ")
-                                            .filter { it.isNotEmpty() }
-                                            .take(2)
-                                            .joinToString("") { it.take(1).uppercase() }
-                                            .ifEmpty { "U" }
-
-                                        Box(
-                                            modifier = Modifier
-                                                .size(38.dp)
-                                                .clip(CircleShape)
-                                                .background(WarmBronze),
-                                            contentAlignment = Alignment.Center
+                                                .padding(horizontal = 6.dp, vertical = 2.dp)
                                         ) {
-                                            Text(
-                                                text = initials,
-                                                color = Color.White,
-                                                fontWeight = FontWeight.Bold,
-                                                fontSize = 14.sp
-                                            )
-                                            if (!user?.avatarUrl.isNullOrBlank()) {
-                                                AsyncImage(
-                                                    model = user?.avatarUrl,
-                                                    contentDescription = "Profile",
-                                                    contentScale = ContentScale.Crop,
-                                                    modifier = Modifier.fillMaxSize()
-                                                )
-                                            }
-                                        }
-                                        Spacer(modifier = Modifier.width(12.dp))
-                                        Column {
-                                            Text(
-                                                text = user?.name ?: "User",
-                                                fontWeight = FontWeight.Bold,
-                                                style = MaterialTheme.typography.titleSmall,
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            )
-                                            Spacer(modifier = Modifier.height(2.dp))
-                                            Surface(
-                                                color = MaterialTheme.colorScheme.primaryContainer,
-                                                shape = RoundedCornerShape(6.dp)
+                                            val initials = (user?.name ?: "U")
+                                                .trim()
+                                                .split(" ")
+                                                .filter { it.isNotEmpty() }
+                                                .take(2)
+                                                .joinToString("") { it.take(1).uppercase() }
+                                                .ifEmpty { "U" }
+
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(36.dp)
+                                                    .clip(CircleShape)
+                                                    .background(WarmBronze),
+                                                contentAlignment = Alignment.Center
                                             ) {
                                                 Text(
-                                                    text = (user?.role ?: "CASHIER").uppercase(),
-                                                    style = MaterialTheme.typography.labelSmall,
-                                                    color = WarmBronze,
+                                                    text = initials,
+                                                    color = Color.White,
                                                     fontWeight = FontWeight.Bold,
-                                                    fontSize = 10.sp,
-                                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                    fontSize = 13.sp
                                                 )
+                                                if (!user?.avatarUrl.isNullOrBlank()) {
+                                                    AsyncImage(
+                                                        model = user?.avatarUrl,
+                                                        contentDescription = "Profile",
+                                                        contentScale = ContentScale.Crop,
+                                                        modifier = Modifier.fillMaxSize()
+                                                    )
+                                                }
+                                            }
+                                            Spacer(modifier = Modifier.width(8.dp))
+                                            Column(horizontalAlignment = Alignment.Start) {
+                                                Text(
+                                                    text = user?.name ?: "User",
+                                                    fontWeight = FontWeight.Bold,
+                                                    style = MaterialTheme.typography.titleSmall,
+                                                    color = MaterialTheme.colorScheme.onSurface,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                                Spacer(modifier = Modifier.height(2.dp))
+                                                Surface(
+                                                    color = MaterialTheme.colorScheme.primaryContainer,
+                                                    shape = RoundedCornerShape(6.dp)
+                                                ) {
+                                                    Text(
+                                                        text = (user?.role ?: "CASHIER").uppercase(),
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = WarmBronze,
+                                                        fontWeight = FontWeight.Bold,
+                                                        fontSize = 9.sp,
+                                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                                    )
+                                                }
                                             }
                                         }
-                                    }
 
-                                    Surface(
-                                        onClick = { loginViewModel.logout() },
-                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                                        shape = CircleShape,
-                                        modifier = Modifier.size(36.dp)
-                                    ) {
-                                        Box(contentAlignment = Alignment.Center) {
-                                            Icon(
-                                                imageVector = Icons.AutoMirrored.Filled.ExitToApp,
-                                                contentDescription = "Logout",
-                                                tint = MutedText,
-                                                modifier = Modifier.size(18.dp)
-                                            )
+                                        Surface(
+                                            onClick = { loginViewModel.logout() },
+                                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                                            shape = CircleShape,
+                                            modifier = Modifier.size(36.dp)
+                                        ) {
+                                            Box(contentAlignment = Alignment.Center) {
+                                                Icon(
+                                                    imageVector = Icons.AutoMirrored.Filled.ExitToApp,
+                                                    contentDescription = "Logout",
+                                                    tint = MutedText,
+                                                    modifier = Modifier.size(18.dp)
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -330,11 +357,7 @@ private fun MainAuthenticatedContent(
                                                 indication = null
                                             ) {
                                                 if (!selected) {
-                                                    navController.navigate(screen.route) {
-                                                        popUpTo(Screen.Pos.route) { saveState = true }
-                                                        launchSingleTop = true
-                                                        restoreState = true
-                                                    }
+                                                    navigateToTab(navController, screen.route)
                                                 }
                                             },
                                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -412,7 +435,7 @@ fun NavHostContent(
             PosScreen(
                 viewModel = posViewModel,
                 onNavigateToShift = {
-                    navController.navigate(Screen.Shift.route)
+                    navigateToTab(navController, Screen.Shift.route)
                 }
             )
         }
@@ -432,7 +455,7 @@ fun NavHostContent(
             SalesReportScreen(
                 viewModel = reportsViewModel,
                 onNavigateToInventory = {
-                    navController.navigate(Screen.Inventory.route)
+                    navigateToTab(navController, Screen.Inventory.route)
                 }
             )
         }
@@ -443,6 +466,24 @@ fun NavHostContent(
                 onProfileUpdated = onProfileUpdated,
                 onLogout = onLogout
             )
+        }
+    }
+}
+
+private fun navigateToTab(
+    navController: androidx.navigation.NavHostController,
+    route: String
+) {
+    if (route == Screen.Pos.route) {
+        navController.navigate(Screen.Pos.route) {
+            popUpTo(Screen.Pos.route) { inclusive = false }
+            launchSingleTop = true
+        }
+    } else {
+        navController.navigate(route) {
+            popUpTo(Screen.Pos.route) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
         }
     }
 }
