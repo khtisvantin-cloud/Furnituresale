@@ -38,6 +38,12 @@ public interface ApiService {
     @POST("login")
     Call<LoginResponse> login(@Body LoginRequest request);
 
+    @POST("login/two-factor")
+    Call<LoginResponse> verifyTwoFactor(@Body TwoFactorVerifyRequest request);
+
+    @POST("login/two-factor/resend")
+    Call<LoginResponse> resendTwoFactor(@Body TwoFactorResendRequest request);
+
     @POST("logout")
     Call<Void> logout();
 
@@ -147,8 +153,38 @@ public interface ApiService {
         }
     }
 
+    class TwoFactorVerifyRequest {
+        @SerializedName("challenge_token")
+        public String challengeToken;
+        public String code;
+
+        public TwoFactorVerifyRequest(String challengeToken, String code) {
+            this.challengeToken = challengeToken;
+            this.code = code;
+        }
+    }
+
+    class TwoFactorResendRequest {
+        @SerializedName("challenge_token")
+        public String challengeToken;
+
+        public TwoFactorResendRequest(String challengeToken) {
+            this.challengeToken = challengeToken;
+        }
+    }
+
     class LoginResponse {
         public boolean success;
+        @SerializedName("requires_two_factor")
+        public boolean requiresTwoFactor;
+        @SerializedName("challenge_token")
+        public String challengeToken;
+        @SerializedName("masked_email")
+        public String maskedEmail;
+        @SerializedName("debug_code")
+        public String debugCode;
+        @SerializedName("has_totp")
+        public boolean hasTotp;
         public String message;
         public String token;
         @SerializedName("token_type")
