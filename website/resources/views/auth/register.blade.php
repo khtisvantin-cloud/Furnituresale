@@ -11,7 +11,7 @@
     @include('partials.favicons')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -32,7 +32,7 @@
             min-height: 100vh;
             color: var(--ink);
             background: var(--paper);
-            font-family: "Inter", "Kantumruy Pro", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-family: "Plus Jakarta Sans", "Noto Sans Khmer", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             line-height: 1.5;
         }
 
@@ -98,24 +98,13 @@
             padding: 48px;
         }
 
-        .brand-mark {
-            display: inline-flex;
-            width: 44px;
-            height: 44px;
-            flex: 0 0 44px;
-            align-items: center;
-            justify-content: center;
-            color: #233a2e;
-            background: var(--cream);
-            border-radius: 14px;
-            font-size: 19px;
-            box-shadow: 0 6px 18px rgb(0 0 0 / 16%);
-        }
-
-        .brand-name {
-            font-size: 15px;
-            font-weight: 650;
-            letter-spacing: .02em;
+        .brand-logo-img {
+            display: block;
+            width: 260px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 18px rgb(0 0 0 / 28%));
         }
 
         .brand-copy {
@@ -134,7 +123,7 @@
         .brand-copy h2 {
             max-width: 410px;
             margin: 18px 0;
-            font-family: Georgia, "Times New Roman", "Kantumruy Pro", serif;
+            font-family: Georgia, "Times New Roman", "Noto Sans Khmer", serif;
             font-size: clamp(36px, 3.6vw, 52px);
             font-weight: 400;
             letter-spacing: -.03em;
@@ -143,7 +132,7 @@
         }
 
         html[lang="km"] .brand-copy h2 {
-            font-family: "Kantumruy Pro", sans-serif;
+            font-family: "Noto Sans Khmer", sans-serif;
             font-size: clamp(28px, 3vw, 38px);
             font-weight: 600;
             letter-spacing: 0;
@@ -262,7 +251,7 @@
 
         .form-heading {
             margin-bottom: 8px;
-            font-family: Georgia, "Times New Roman", "Kantumruy Pro", serif;
+            font-family: Georgia, "Times New Roman", "Noto Sans Khmer", serif;
             font-size: 34px;
             font-weight: 400;
             letter-spacing: -.03em;
@@ -270,7 +259,7 @@
         }
 
         html[lang="km"] .form-heading {
-            font-family: "Kantumruy Pro", sans-serif;
+            font-family: "Noto Sans Khmer", sans-serif;
             font-size: 26px;
             font-weight: 700;
             letter-spacing: 0;
@@ -473,6 +462,7 @@
             .login-shell { padding: 0; background: #fff; }
             .login-frame { min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
             .brand-content { padding: 22px 20px; }
+            .brand-logo-img { width: 196px; }
             .brand-copy p, .showroom-card { display: none; }
             .brand-copy h2 { font-size: 24px; margin: 6px 0 0; }
             .form-panel { padding: 24px 20px 34px; justify-content: flex-start; }
@@ -485,9 +475,9 @@
         <div class="login-frame row g-0">
             <aside class="brand-panel col-lg-5" aria-label="{{ __('auth_ui.brand_name') }}">
                 <div class="brand-content">
-                    <a href="{{ route('landing') }}" class="d-inline-flex align-items-center gap-3 text-white text-decoration-none">
-                        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-couch"></i></span>
-                        <span class="brand-name">{{ __('auth_ui.brand_name') }}</span>
+                    <a href="{{ route('login') }}" class="d-inline-flex align-items-center text-white text-decoration-none">
+                        <img src="{{ asset('images/brand-logo-light.png') }}?v=2" alt="{{ __('auth_ui.brand_name') }}" class="brand-logo-img">
+                        <span class="visually-hidden">{{ __('auth_ui.brand_name') }}</span>
                     </a>
 
                     <div class="brand-copy">
@@ -719,12 +709,6 @@
                             <span class="text-muted small">{{ __('auth_ui.already_have_account') }}</span>
                             <a href="{{ route('login', ['role' => $isAdminRegister ? 'admin' : 'cashier']) }}" class="back-link fw-semibold ms-1" style="color: var(--forest);">
                                 {{ $isAdminRegister ? __('auth_ui.sign_in_as_admin') : __('auth_ui.sign_in_as_cashier') }}
-                            </a>
-                        </div>
-
-                        <div class="text-center mt-2">
-                            <a href="{{ route('landing') }}" class="back-link">
-                                <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i> {{ __('auth_ui.back_to_home') }}
                             </a>
                         </div>
                     </form>

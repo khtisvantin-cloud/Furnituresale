@@ -14,6 +14,9 @@ return [
     'brand_description' => 'One calm, clear workspace for your showroom, sales, and inventory — all in one place.',
     'showroom_card_small' => 'Your store, at a glance',
     'showroom_card_strong' => 'Sales · Inventory · Customers',
+    'brand_pill_pos' => 'Fast POS & 80mm Receipt',
+    'brand_pill_stock' => 'Live Stock Alerts',
+    'brand_pill_2fa' => '2FA Security',
     'brand_footnote' => 'A better way to run your showroom.',
 
     // Login page
@@ -42,6 +45,10 @@ return [
     'register_admin_link' => 'Register an admin account',
     'back_to_home' => 'Back to home',
     'secure_note' => 'Your store account is protected and secure',
+    'caps_lock_warning' => 'Caps Lock is on — check your password case.',
+    'demo_quick_fill_label' => 'Local quick fill:',
+    'demo_fill_admin' => 'Admin email',
+    'demo_fill_cashier' => 'Cashier email',
 
     // Cashier & Admin Registration page
     'page_title_register' => 'Register cashier account',

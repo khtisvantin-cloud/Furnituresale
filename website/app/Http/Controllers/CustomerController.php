@@ -226,6 +226,7 @@ class CustomerController extends Controller
         return [
             'customers' => $query->orderBy('name')->paginate(10)->withQueryString(),
             'kpiSummary' => $this->customerKpiSummary($filtered['balanceDueSql']),
+            'customerRevenueSummary' => $this->customerRevenueSummary($filtered['totalSpentSql'], $filtered['hasCustomerType']),
             'search' => $filtered['search'],
             'selectedType' => $filtered['selectedType'],
             'selectedPaymentStatus' => $filtered['selectedPaymentStatus'],
@@ -270,7 +271,34 @@ class CustomerController extends Controller
 
     /**
      * @return array{
+     *     total_revenue: float,
+     *     vip_customers_count: int
+     * }
+     */
+    private function customerRevenueSummary(string $totalSpentSql, bool $hasCustomerType): array
+    {
+        $spentSubquery = Customer::query()
+            ->selectRaw("({$totalSpentSql}) as total_spent");
+
+        $totalRevenue = (float) (DB::query()
+            ->fromSub($spentSubquery, 'customer_spending')
+            ->selectRaw('COALESCE(SUM(total_spent), 0) as total_revenue')
+            ->value('total_revenue') ?? 0);
+
+        $vipCustomersCount = $hasCustomerType
+            ? Customer::query()->where('customer_type', Customer::TYPE_VIP)->count()
+            : 0;
+
+        return [
+            'total_revenue' => $totalRevenue,
+            'vip_customers_count' => $vipCustomersCount,
+        ];
+    }
+
+    /**
+     * @return array{
      *     query: Builder<Customer>,
+     *     totalSpentSql: string,
      *     balanceDueSql: string,
      *     search: string,
      *     selectedType: string,
@@ -321,6 +349,7 @@ class CustomerController extends Controller
 
         return [
             'query' => $query,
+            'totalSpentSql' => $financialSql['total_spent'],
             'balanceDueSql' => $financialSql['balance_due'],
             'search' => $search,
             'selectedType' => $selectedType,

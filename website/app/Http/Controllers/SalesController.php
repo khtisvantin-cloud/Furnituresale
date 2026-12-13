@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Customer;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
@@ -38,6 +39,7 @@ class SalesController extends Controller
     {
         $filters = $request->validate([
             'product_id' => ['nullable', 'integer', 'exists:products,id'],
+            'customer_id' => ['nullable', 'integer', 'exists:customers,id'],
         ]);
         $productTable = (new Product)->getTable();
         $products = Product::query()
@@ -48,10 +50,18 @@ class SalesController extends Controller
         $selectedProductId = isset($filters['product_id'])
             ? $products->firstWhere('id', (int) $filters['product_id'])?->id
             : null;
+        $customers = Schema::hasTable('customers')
+            ? Customer::query()->orderBy('name')->get(['id', 'name', 'phone', 'address'])
+            : collect();
+        $selectedCustomer = isset($filters['customer_id'])
+            ? $customers->firstWhere('id', (int) $filters['customer_id'])
+            : null;
 
         return view('sales.create', [
             'products' => $products,
             'selectedProductId' => $selectedProductId,
+            'customers' => $customers,
+            'selectedCustomer' => $selectedCustomer,
             'hasBarcodeColumn' => Schema::hasColumn($productTable, 'barcode'),
             'hasSkuColumn' => Schema::hasColumn($productTable, 'sku'),
             'hasDiscountColumn' => Schema::hasColumn($productTable, 'discount_percent'),

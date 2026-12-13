@@ -33,7 +33,7 @@ class AuthController extends Controller
 
         $request->session()->put('locale', $locale);
 
-        return back(fallback: route('landing'))
+        return back(fallback: route('login'))
             ->withCookie(cookie('furniture_locale', $locale, 60 * 24 * 365));
     }
 
@@ -94,7 +94,7 @@ class AuthController extends Controller
         );
 
         if ($status === Password::PasswordReset) {
-            return redirect()->route('landing')
+            return redirect()->route('login')
                 ->with('success', __('auth_ui.password_reset_success'));
         }
 
@@ -110,10 +110,32 @@ class AuthController extends Controller
                 return redirect()->route('two-factor.challenge');
             }
 
-            return redirect()->route('landing');
+            $role = User::ROLE_ADMIN;
         }
 
-        return view('auth.login', ['role' => $role]);
+        $localDemoAccounts = [];
+        if (app()->isLocal()) {
+            try {
+                if (Schema::hasTable('users')) {
+                    $adminEmail = User::query()->where('role', User::ROLE_ADMIN)->orderBy('id')->value('email');
+                    $cashierEmail = User::query()->where('role', User::ROLE_CASHIER)->orderBy('id')->value('email');
+
+                    if (filled($adminEmail)) {
+                        $localDemoAccounts[User::ROLE_ADMIN] = (string) $adminEmail;
+                    }
+                    if (filled($cashierEmail)) {
+                        $localDemoAccounts[User::ROLE_CASHIER] = (string) $cashierEmail;
+                    }
+                }
+            } catch (\Throwable) {
+                $localDemoAccounts = [];
+            }
+        }
+
+        return view('auth.login', [
+            'role' => $role,
+            'localDemoAccounts' => $localDemoAccounts,
+        ]);
     }
 
     public function showRegisterForm(): View
@@ -423,6 +445,10 @@ class AuthController extends Controller
             $columns[] = 'avatar';
         }
 
+        if (Schema::hasColumn((new User)->getTable(), 'phone')) {
+            $columns[] = 'phone';
+        }
+
         return view('staff.index', [
             'users' => User::query()
                 ->select($columns)
@@ -564,7 +590,7 @@ class AuthController extends Controller
             $request->session()->put('locale', $locale);
         }
 
-        return redirect()->route('landing')
+        return redirect()->route('login')
             ->with('success', __('auth_ui.logout_success'));
     }
 

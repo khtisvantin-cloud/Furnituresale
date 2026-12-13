@@ -23,14 +23,14 @@ class AuthControllerTest extends TestCase
 
     public function test_guest_is_redirected_to_login_for_protected_pages(): void
     {
-        $this->get(route('login'))
-            ->assertRedirect(route('landing'));
-
         $this->get(route('landing'))
+            ->assertRedirect(route('login'));
+
+        $this->get(route('login'))
             ->assertOk()
-            ->assertSee('Choose your account type')
             ->assertSee('Admin')
-            ->assertSee('Cashier');
+            ->assertSee('Cashier')
+            ->assertDontSee('Back to home');
 
         $this->get(route('login', ['role' => User::ROLE_CASHIER]))
             ->assertOk()
@@ -67,7 +67,7 @@ class AuthControllerTest extends TestCase
         $this->assertAuthenticatedAs($user);
 
         $this->post(route('logout'))
-            ->assertRedirect(route('landing'));
+            ->assertRedirect(route('login'));
 
         $this->assertGuest();
     }
@@ -273,7 +273,7 @@ class AuthControllerTest extends TestCase
             'email' => $user->email,
             'password' => 'a-new-secure-password',
             'password_confirmation' => 'a-new-secure-password',
-        ])->assertRedirect(route('landing'))
+        ])->assertRedirect(route('login'))
             ->assertSessionHas('success', 'Your password has been reset. You can now sign in.');
 
         $user->refresh();
@@ -515,7 +515,7 @@ class AuthControllerTest extends TestCase
         $recoveryCodes = session('fresh_recovery_codes');
         $this->assertCount(8, $recoveryCodes);
 
-        $this->post(route('logout'))->assertRedirect(route('landing'));
+        $this->post(route('logout'))->assertRedirect(route('login'));
 
         // Sign in using single-use recovery code
         $firstRecoveryCode = $recoveryCodes[0];
@@ -766,23 +766,46 @@ class AuthControllerTest extends TestCase
 
     public function test_brand_favicon_assets_exist_and_are_linked_across_pages(): void
     {
-        $this->assertFileExists(public_path('favicon.svg'));
-        $this->assertFileExists(public_path('favicon.ico'));
-        $this->assertFileExists(public_path('apple-touch-icon.png'));
-        $this->assertGreaterThan(0, filesize(public_path('favicon.svg')));
-        $this->assertGreaterThan(0, filesize(public_path('favicon.ico')));
-        $this->assertGreaterThan(0, filesize(public_path('apple-touch-icon.png')));
+        foreach ([
+            'favicon.svg',
+            'favicon.ico',
+            'apple-touch-icon.png',
+            'images/brand-logo.png',
+            'images/brand-logo-light.png',
+            'images/brand-logo-banner.png',
+            'images/brand-mark.png',
+        ] as $assetPath) {
+            $this->assertFileExists(public_path($assetPath));
+            $this->assertGreaterThan(0, filesize(public_path($assetPath)));
+        }
 
-        $this->get(route('landing'))
+        $this->get(route('login'))
             ->assertOk()
             ->assertSee('favicon.svg', false)
             ->assertSee('favicon.ico', false)
-            ->assertSee('apple-touch-icon.png', false);
+            ->assertSee('apple-touch-icon.png', false)
+            ->assertSee('images/brand-logo-light.png', false)
+            ->assertDontSee('sidebar-brand-mark', false);
 
         $this->get(route('login', ['role' => User::ROLE_CASHIER]))
             ->assertOk()
             ->assertSee('favicon.svg', false)
-            ->assertSee('favicon.ico', false);
+            ->assertSee('favicon.ico', false)
+            ->assertSee('images/brand-logo-light.png', false);
+
+        $this->get(route('register'))
+            ->assertOk()
+            ->assertSee('images/brand-logo-light.png', false);
+
+        $this->get(route('register.admin'))
+            ->assertOk()
+            ->assertSee('images/brand-logo-light.png', false);
+
+        $this->get(route('password.request'))
+            ->assertOk()
+            ->assertSee('images/brand-logo.png', false);
+
+        $this->assertSame('images/brand-logo.png', config('store.logo'));
 
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
 
@@ -791,6 +814,73 @@ class AuthControllerTest extends TestCase
             ->assertOk()
             ->assertSee('favicon.svg', false)
             ->assertSee('favicon.ico', false)
-            ->assertSee('apple-touch-icon.png', false);
+            ->assertSee('apple-touch-icon.png', false)
+            ->assertSee('images/brand-logo-light.png', false)
+            ->assertSee('images/brand-mark.png', false);
+    }
+
+    public function test_user_update_or_create_automatically_populates_created_at(): void
+    {
+        $user = User::updateOrCreate(
+            ['email' => 'cashier@furniture.com'],
+            [
+                'name' => 'Cashier Test',
+                'password' => Hash::make('password123'),
+                'role' => User::ROLE_CASHIER,
+            ]
+        );
+
+        $this->assertNotEmpty($user->created_at);
+        $this->assertTrue(Hash::check('password123', $user->password));
+        $this->assertDatabaseHas('users', [
+            'email' => 'cashier@furniture.com',
+            'name' => 'Cashier Test',
+            'role' => User::ROLE_CASHIER,
+        ]);
+    }
+
+    public function test_login_page_renders_feature_pills_caps_lock_hint_and_local_only_demo_bar(): void
+    {
+        User::factory()->create([
+            'email' => 'admin.demo@furniture.test',
+            'role' => User::ROLE_ADMIN,
+        ]);
+        User::factory()->create([
+            'email' => 'cashier.demo@furniture.test',
+            'role' => User::ROLE_CASHIER,
+        ]);
+
+        // Outside local environment (e.g. testing / production), demo quick-fill bar is hidden
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('Fast POS & 80mm Receipt')
+            ->assertSee('Live Stock Alerts')
+            ->assertSee('2FA Security')
+            ->assertSee('id="email-field-wrap"', false)
+            ->assertSee('id="caps-lock-warning"', false)
+            ->assertDontSee('id="local-demo-bar"', false)
+            ->assertDontSee('admin.demo@furniture.test');
+
+        // Khmer translations on login page
+        $this->withSession(['locale' => 'km'])
+            ->get(route('login'))
+            ->assertOk()
+            ->assertSee('លក់រហ័ស & វិក្កយបត្រ 80mm')
+            ->assertSee('ជូនដំណឹងស្តុកផ្ទាល់')
+            ->assertSee('កំពុងបើក Caps Lock');
+
+        // In local environment, demo quick-fill bar appears with actual local emails
+        $originalEnv = app()->environment();
+        app()->detectEnvironment(fn (): string => 'local');
+        try {
+            $this->withSession(['locale' => 'en'])
+                ->get(route('login'))
+                ->assertOk()
+                ->assertSee('id="local-demo-bar"', false)
+                ->assertSee('data-demo-email="admin.demo@furniture.test"', false)
+                ->assertSee('data-demo-email="cashier.demo@furniture.test"', false);
+        } finally {
+            app()->detectEnvironment(fn (): string => (string) $originalEnv);
+        }
     }
 }

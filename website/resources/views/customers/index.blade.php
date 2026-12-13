@@ -28,9 +28,9 @@
         color: #ffffff;
         border: 1.5px solid #1e4433;
         border-radius: 10px;
-        padding: 11px 18px;
+        padding: 9px 16px;
         font-weight: 600;
-        font-size: 14px;
+        font-size: 13.5px;
         transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
     }
 
@@ -68,10 +68,10 @@
         background: #f8f2e4;
         color: #1e4433;
         border: 1px solid #dec99c;
-        border-radius: 9px;
+        border-radius: 10px;
         font-weight: 600;
-        font-size: 12.5px;
-        padding: 6px 13px;
+        font-size: 13px;
+        padding: 8px 14px;
         transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     }
 
@@ -90,6 +90,27 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        text-decoration: none;
+    }
+
+    .btn-customer-icon {
+        width: 31px;
+        height: 31px;
+        padding: 0;
+    }
+
+    .btn-customer-sale {
+        background: #eaf4ee;
+        color: #155d38;
+        border: 1px solid #c3dfd0;
+        height: 31px;
+        padding: 0 10px;
+    }
+
+    .btn-customer-sale:hover {
+        background: #1e4433;
+        border-color: #1e4433;
+        color: #f9eed4;
     }
 
     .btn-customer-history {
@@ -114,6 +135,91 @@
         background: #b42318;
         border-color: #b42318;
         color: #ffffff;
+    }
+
+    .customer-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: .02em;
+        flex-shrink: 0;
+        position: relative;
+        user-select: none;
+    }
+
+    .customer-avatar-regular {
+        background: linear-gradient(135deg, #eaf3ed 0%, #dcebe2 100%);
+        color: #1e4433;
+        border: 1px solid #c7ddd0;
+    }
+
+    .customer-avatar-vip {
+        background: linear-gradient(135deg, #fdf3dc 0%, #f6e2b3 100%);
+        color: #8a5609;
+        border: 1px solid #e4c176;
+    }
+
+    .customer-avatar-corporate {
+        background: linear-gradient(135deg, #edf1f7 0%, #dde6f2 100%);
+        color: #254061;
+        border: 1px solid #c8d5e6;
+    }
+
+    .customer-avatar-crown {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        background: #d9a05b;
+        color: #ffffff;
+        font-size: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1.5px solid #ffffff;
+        box-shadow: 0 2px 5px rgb(138 86 9 / 25%);
+    }
+
+    .btn-copy-phone {
+        border: none;
+        background: transparent;
+        color: #8a948e;
+        padding: 2px 5px;
+        border-radius: 6px;
+        font-size: 11.5px;
+        line-height: 1;
+        transition: background-color .15s ease, color .15s ease;
+    }
+
+    .btn-copy-phone:hover {
+        background: #f0ebe1;
+        color: #1e4433;
+    }
+
+    .btn-copy-phone.is-copied {
+        background: #e6f4ec;
+        color: #157347;
+    }
+
+    .customer-orders-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 24px;
+        padding: 0 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        background: #e9efe9;
+        color: #1e4433;
     }
 
     .customer-form .form-label {
@@ -149,8 +255,45 @@
     .customer-toolbar {
         background: #faf7f1;
         border: 1px solid #ece5d8;
-        border-radius: 12px;
-        padding: 14px;
+        border-radius: 13px;
+        padding: 14px 16px;
+    }
+
+    .customer-quick-pills {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+        border-bottom: 1px dashed #e6decb;
+    }
+
+    .customer-filter-pill {
+        border: 1px solid #e1d8c5;
+        background: #ffffff;
+        color: #46544c;
+        border-radius: 999px;
+        padding: 5px 13px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all .15s ease;
+    }
+
+    .customer-filter-pill:hover {
+        border-color: #1e4433;
+        color: #1e4433;
+        background: #f5efe2;
+    }
+
+    .customer-filter-pill.is-active {
+        background: #1e4433;
+        border-color: #1e4433;
+        color: #f9eed4;
+        box-shadow: 0 3px 10px rgb(30 68 51 / 18%);
     }
 
     .badge-customer-vip {
@@ -233,8 +376,15 @@
         color: #5c6860;
         background: #faf8f4;
         border-bottom: 1px solid #ebe4d8;
-        padding-top: 11px;
-        padding-bottom: 11px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        white-space: nowrap;
+    }
+
+    .customer-directory-table tbody td {
+        padding-top: 13px;
+        padding-bottom: 13px;
+        border-bottom-color: #f2ece2;
     }
 
     .customer-pagination-links .pagination {
@@ -269,7 +419,7 @@
         background: #ffffff;
         border: 1px solid #e7e1d6;
         border-radius: 16px;
-        padding: 20px 22px;
+        padding: 19px 20px;
         box-shadow: 0 4px 18px rgb(24 36 28 / 5%);
         transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
         height: 100%;
@@ -282,13 +432,13 @@
     }
 
     .customer-kpi-icon {
-        width: 46px;
-        height: 46px;
+        width: 45px;
+        height: 45px;
         border-radius: 13px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 18px;
+        font-size: 17px;
         flex-shrink: 0;
     }
 
@@ -300,11 +450,44 @@
     }
 
     .customer-kpi-value {
-        font-size: 26px;
+        font-size: 24px;
         font-weight: 800;
         letter-spacing: -.02em;
         color: #17221b;
         line-height: 1.15;
+    }
+
+    .customer-drawer {
+        width: 450px !important;
+        max-width: 100vw;
+        border-left: 1px solid #e5decb !important;
+        box-shadow: -12px 0 36px rgb(20 34 26 / 14%);
+    }
+
+    .customer-drawer-header {
+        background: linear-gradient(135deg, #1e4433 0%, #163326 100%);
+        color: #ffffff;
+        padding: 20px 24px;
+        border-bottom: 1px solid rgb(255 255 255 / 10%);
+    }
+
+    .customer-drawer-header .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+        opacity: .85;
+    }
+
+    .customer-drawer-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: rgb(217 160 91 / 22%);
+        border: 1px solid rgb(233 214 171 / 35%);
+        color: #f3d7a0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0;
     }
 
     @media (max-width: 991.98px) {
@@ -331,10 +514,19 @@
     $outstandingCustomersCount = (int) ($kpiSummary['outstanding_customers_count'] ?? 0);
     $totalBalanceDue = (float) ($kpiSummary['total_balance_due'] ?? 0);
     $hasOutstandingBalance = $totalBalanceDue > 0.004;
+
+    $totalCustomerRevenue = (float) ($customerRevenueSummary['total_revenue'] ?? 0);
+    $vipCustomersCount = (int) ($customerRevenueSummary['vip_customers_count'] ?? 0);
+
+    $activeTypeFilter = (string) ($selectedType ?? '');
+    $activePaymentFilter = (string) ($selectedPaymentStatus ?? '');
+    $isEditingCustomer = isset($customer);
+    $shouldAutoOpenDrawer = $isEditingCustomer || $errors->any();
 @endphp
 
+{{-- 4 Symmetric KPI Cards --}}
 <div class="row g-3 mb-4">
-    <div class="col-md-4">
+    <div class="col-sm-6 col-xl-3">
         <div class="customer-kpi-card d-flex align-items-center gap-3">
             <div class="customer-kpi-icon" style="background: #e9f1ec; color: #1e4433;" aria-hidden="true">
                 <i class="fa-solid fa-users"></i>
@@ -347,7 +539,7 @@
         </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-sm-6 col-xl-3">
         <div class="customer-kpi-card d-flex align-items-center gap-3">
             <div class="customer-kpi-icon" style="background: #f6ecd7; color: #9a670f;" aria-hidden="true">
                 <i class="fa-solid fa-user-plus"></i>
@@ -360,7 +552,22 @@
         </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="customer-kpi-card d-flex align-items-center gap-3">
+            <div class="customer-kpi-icon" style="background: #e7f5ee; color: #157347;" aria-hidden="true">
+                <i class="fa-solid fa-sack-dollar"></i>
+            </div>
+            <div class="min-w-0">
+                <div class="customer-kpi-label">{{ __('dashboard.kpi_total_customer_revenue') }}</div>
+                <div class="customer-kpi-value mt-1" style="color: #155d38;">${{ number_format($totalCustomerRevenue, 2) }}</div>
+                <div class="small text-muted mt-1">
+                    <i class="fa-solid fa-crown me-1" style="color: #c88a2e;" aria-hidden="true"></i>{{ __('dashboard.kpi_vip_customers_sub', ['count' => number_format($vipCustomersCount)]) }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
         <div class="customer-kpi-card d-flex align-items-center gap-3">
             <div class="customer-kpi-icon" style="background: {{ $hasOutstandingBalance ? '#fef2f2' : '#eef6f1' }}; color: {{ $hasOutstandingBalance ? '#b42318' : '#1e6a45' }};" aria-hidden="true">
                 <i class="fa-solid fa-file-invoice-dollar"></i>
@@ -381,196 +588,86 @@
     </div>
 </div>
 
-<div class="row g-4 align-items-start">
-    <div class="col-xl-4 col-lg-5">
+{{-- Full-Width Customer Directory --}}
+<div class="row">
+    <div class="col-12">
         <section class="card customer-card border-0">
-            <div class="card-header customer-card-header d-flex justify-content-between align-items-center gap-2">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="d-inline-flex align-items-center justify-content-center rounded-3"
-                          style="width: 34px; height: 34px; background: #f4ead6; color: #1e4433;"
+            <div class="card-header customer-card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+                          style="width: 40px; height: 40px; background: #f4ead6; color: #1e4433;"
                           aria-hidden="true">
-                        <i class="fa-solid {{ isset($customer) ? 'fa-user-pen' : 'fa-user-plus' }}"></i>
+                        <i class="fa-solid fa-address-book"></i>
                     </span>
-                    <h2 class="h5 mb-0 fw-bold">{{ isset($customer) ? __('dashboard.edit_customer') : __('dashboard.add_customer') }}</h2>
+                    <div>
+                        <div class="d-flex align-items-center flex-wrap gap-2">
+                            <h2 class="h5 mb-0 fw-bold">{{ __('dashboard.customer_directory') }}</h2>
+                            <span id="customerTotalBadge" class="badge rounded-pill bg-light text-secondary border px-3 py-1">
+                                {{ __('dashboard.items_count', ['count' => number_format($customers->total())]) }}
+                            </span>
+                        </div>
+                        <span class="small text-muted">{{ __('dashboard.customer_directory_subtitle') }}</span>
+                    </div>
                 </div>
-                @isset($customer)
-                    <a href="{{ route('customers.index') }}" class="btn btn-sm btn-outline-secondary">{{ __('dashboard.cancel') }}</a>
-                @endisset
-            </div>
 
-            <div class="card-body customer-card-body">
-                <form id="customerForm"
-                      class="customer-form"
-                      action="{{ isset($customer) ? route('customers.update', $customer) : route('customers.store') }}"
-                      method="POST"
-                      novalidate>
-                    @csrf
-                    @isset($customer)
-                        @method('PUT')
-                    @endisset
-
-                    <div class="d-flex justify-content-end mb-2">
-                        <span class="small text-muted">
-                            <span class="text-danger fw-bold" aria-hidden="true">*</span> {{ __('dashboard.required_fields_note') }}
-                        </span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="name" class="form-label">
-                            {{ __('dashboard.customer_name') }}<span class="text-danger ms-1" aria-hidden="true">*</span>
-                        </label>
-                        <input id="name"
-                               name="name"
-                               value="{{ old('name', $customer->name ?? '') }}"
-                               maxlength="255"
-                               autocomplete="name"
-                               class="form-control @error('name') is-invalid @enderror"
-                               required>
-                        <div class="invalid-feedback">
-                            @error('name')
-                                {{ $message }}
-                            @else
-                                {{ __('dashboard.customer_name_required') }}
-                            @enderror
-                        </div>
-                    </div>
-
-                    <div class="row g-3 mb-3">
-                        <div class="col-sm-6">
-                            <label for="phone" class="form-label">
-                                {{ __('dashboard.customer_phone') }}<span class="text-danger ms-1" aria-hidden="true">*</span>
-                            </label>
-                            <input id="phone"
-                                   name="phone"
-                                   type="tel"
-                                   value="{{ old('phone', $customer->phone ?? '') }}"
-                                   maxlength="50"
-                                   autocomplete="tel"
-                                   class="form-control @error('phone') is-invalid @enderror"
-                                   required>
-                            <div class="invalid-feedback">
-                                @error('phone')
-                                    {{ $message }}
-                                @else
-                                    {{ __('dashboard.customer_phone_required') }}
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="col-sm-6">
-                            <label for="email" class="form-label">{{ __('dashboard.customer_email') }}</label>
-                            <input id="email"
-                                   name="email"
-                                   type="email"
-                                   value="{{ old('email', $customer->email ?? '') }}"
-                                   maxlength="255"
-                                   autocomplete="email"
-                                   class="form-control @error('email') is-invalid @enderror">
-                            @error('email')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                    </div>
-
-                    @if ($hasCustomerType ?? false)
-                        <div class="mb-3">
-                            <label for="customer_type" class="form-label">{{ __('dashboard.customer_type') }}</label>
-                            @php
-                                $selectedFormType = old('customer_type', $customer->customer_type ?? \App\Models\Customer::TYPE_REGULAR);
-                            @endphp
-                            <select id="customer_type"
-                                    name="customer_type"
-                                    class="form-select @error('customer_type') is-invalid @enderror">
-                                @foreach (($customerTypes ?? \App\Models\Customer::TYPES) as $typeOption)
-                                    <option value="{{ $typeOption }}" @selected($selectedFormType === $typeOption)>
-                                        {{ __('dashboard.customer_type_'.$typeOption) }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('customer_type')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                    @endif
-
-                    @if ($hasMapOrTelegram ?? false)
-                        <div class="mb-3">
-                            <label for="map_or_telegram_link" class="form-label">{{ __('dashboard.customer_map_telegram') }}</label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-white text-muted" style="border-color: #ddd7cb; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">
-                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                                </span>
-                                <input id="map_or_telegram_link"
-                                       name="map_or_telegram_link"
-                                       type="text"
-                                       value="{{ old('map_or_telegram_link', $customer->map_or_telegram_link ?? '') }}"
-                                       maxlength="500"
-                                       placeholder="{{ __('dashboard.customer_map_telegram_placeholder') }}"
-                                       class="form-control @error('map_or_telegram_link') is-invalid @enderror"
-                                       style="border-top-left-radius: 0; border-bottom-left-radius: 0;">
-                                @error('map_or_telegram_link')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="form-text small">{{ __('dashboard.customer_map_telegram_help') }}</div>
-                        </div>
-                    @endif
-
-                    <div class="mb-3">
-                        <label for="address" class="form-label">{{ __('dashboard.customer_address') }}</label>
-                        <textarea id="address"
-                                  name="address"
-                                  rows="2"
-                                  maxlength="2000"
-                                  class="form-control @error('address') is-invalid @enderror">{{ old('address', $customer->address ?? '') }}</textarea>
-                        @error('address')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="notes" class="form-label">{{ __('dashboard.customer_notes') }}</label>
-                        <textarea id="notes"
-                                  name="notes"
-                                  rows="2"
-                                  maxlength="2000"
-                                  class="form-control @error('notes') is-invalid @enderror">{{ old('notes', $customer->notes ?? '') }}</textarea>
-                        @error('notes')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <button type="submit" class="btn btn-forest-brand w-100 d-inline-flex align-items-center justify-content-center gap-2">
-                        <i class="fa-solid {{ isset($customer) ? 'fa-floppy-disk' : 'fa-user-plus' }}" aria-hidden="true"></i>
-                        <span>{{ isset($customer) ? __('dashboard.save_changes') : __('dashboard.save_customer_btn') }}</span>
-                    </button>
-                </form>
-            </div>
-        </section>
-    </div>
-
-    <div class="col-xl-8 col-lg-7">
-        <section class="card customer-card border-0">
-            <div class="card-header customer-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <div>
-                    <h2 class="h5 mb-0 fw-bold">{{ __('dashboard.customer_directory') }}</h2>
-                    <span class="small text-muted">{{ __('dashboard.customer_directory_subtitle') }}</span>
-                </div>
-                <div class="d-flex align-items-center gap-2">
-                    <span id="customerTotalBadge" class="badge rounded-pill bg-light text-secondary border px-3 py-2">
-                        {{ __('dashboard.items_count', ['count' => number_format($customers->total())]) }}
-                    </span>
+                <div class="d-flex align-items-center flex-wrap gap-2">
                     <a id="exportCustomersBtn"
                        href="{{ route('customers.export', $exportParams) }}"
                        class="btn btn-export-brand d-inline-flex align-items-center gap-2">
                         <i class="fa-solid fa-file-csv" aria-hidden="true"></i>
                         <span>{{ __('dashboard.customer_export_csv') }}</span>
                     </a>
+
+                    <button type="button"
+                            id="openAddCustomerDrawerBtn"
+                            class="btn btn-forest-brand d-inline-flex align-items-center gap-2"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#customerFormDrawer"
+                            aria-controls="customerFormDrawer">
+                        <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                        <span>{{ __('dashboard.add_customer') }}</span>
+                    </button>
                 </div>
             </div>
 
             <div class="card-body customer-card-body">
                 <form id="customerFilterForm" action="{{ route('customers.index') }}" method="GET" class="customer-toolbar mb-4">
+                    <div class="customer-quick-pills" role="group" aria-label="{{ __('dashboard.filter') }}">
+                        <button type="button"
+                                class="customer-filter-pill js-quick-customer-pill {{ $activeTypeFilter === '' && $activePaymentFilter === '' ? 'is-active' : '' }}"
+                                data-quick-type=""
+                                data-quick-payment="">
+                            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                            <span>{{ __('dashboard.customer_quick_all') }}</span>
+                        </button>
+
+                        @if ($hasCustomerType ?? false)
+                            <button type="button"
+                                    class="customer-filter-pill js-quick-customer-pill {{ $activeTypeFilter === \App\Models\Customer::TYPE_VIP && $activePaymentFilter === '' ? 'is-active' : '' }}"
+                                    data-quick-type="{{ \App\Models\Customer::TYPE_VIP }}"
+                                    data-quick-payment="">
+                                <i class="fa-solid fa-crown" style="color: #c88a2e;" aria-hidden="true"></i>
+                                <span>{{ __('dashboard.customer_type_vip') }}</span>
+                            </button>
+
+                            <button type="button"
+                                    class="customer-filter-pill js-quick-customer-pill {{ $activeTypeFilter === \App\Models\Customer::TYPE_CORPORATE && $activePaymentFilter === '' ? 'is-active' : '' }}"
+                                    data-quick-type="{{ \App\Models\Customer::TYPE_CORPORATE }}"
+                                    data-quick-payment="">
+                                <i class="fa-solid fa-building" aria-hidden="true"></i>
+                                <span>{{ __('dashboard.customer_type_corporate') }}</span>
+                            </button>
+                        @endif
+
+                        <button type="button"
+                                class="customer-filter-pill js-quick-customer-pill {{ $activePaymentFilter === \App\Http\Controllers\CustomerController::PAYMENT_STATUS_HAS_BALANCE_DUE ? 'is-active' : '' }}"
+                                data-quick-type=""
+                                data-quick-payment="{{ \App\Http\Controllers\CustomerController::PAYMENT_STATUS_HAS_BALANCE_DUE }}">
+                            <i class="fa-solid fa-circle-exclamation text-danger" aria-hidden="true"></i>
+                            <span>{{ __('dashboard.customer_payment_due') }}</span>
+                        </button>
+                    </div>
+
                     <div class="row g-2 align-items-center">
                         <div class="col-xl-5 col-md-12">
                             <label for="customerSearch" class="visually-hidden">{{ __('dashboard.customer_search_placeholder') }}</label>
@@ -632,6 +729,185 @@
                 </div>
             </div>
         </section>
+    </div>
+</div>
+
+{{-- Slide-Over Offcanvas Drawer for Add / Edit Customer --}}
+<div class="offcanvas offcanvas-end customer-drawer"
+     tabindex="-1"
+     id="customerFormDrawer"
+     aria-labelledby="customerDrawerTitle">
+    <div class="offcanvas-header customer-drawer-header">
+        <div class="d-flex align-items-center gap-3 min-w-0">
+            <span class="customer-drawer-icon" aria-hidden="true">
+                <i id="customerDrawerIcon" class="fa-solid {{ $isEditingCustomer ? 'fa-user-pen' : 'fa-user-plus' }}"></i>
+            </span>
+            <div class="min-w-0">
+                <h2 class="h5 mb-0 fw-bold text-white" id="customerDrawerTitle">
+                    {{ $isEditingCustomer ? __('dashboard.edit_customer') : __('dashboard.add_customer') }}
+                </h2>
+                <div class="small text-white-50 text-truncate">{{ __('dashboard.customer_drawer_subtitle') }}</div>
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="{{ __('dashboard.close') }}"></button>
+    </div>
+
+    <div class="offcanvas-body p-4" style="background: #fdfcf9;">
+        <form id="customerForm"
+              class="customer-form"
+              action="{{ $isEditingCustomer ? route('customers.update', $customer) : route('customers.store') }}"
+              data-store-url="{{ route('customers.store') }}"
+              method="POST"
+              novalidate>
+            @csrf
+            <input type="hidden" id="customerFormMethod" name="_method" value="PUT" @disabled(! $isEditingCustomer)>
+
+            <div class="d-flex justify-content-end mb-2">
+                <span class="small text-muted">
+                    <span class="text-danger fw-bold" aria-hidden="true">*</span> {{ __('dashboard.required_fields_note') }}
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label for="name" class="form-label">
+                    {{ __('dashboard.customer_name') }}<span class="text-danger ms-1" aria-hidden="true">*</span>
+                </label>
+                <input id="name"
+                       name="name"
+                       value="{{ old('name', $customer->name ?? '') }}"
+                       maxlength="255"
+                       autocomplete="name"
+                       class="form-control @error('name') is-invalid @enderror"
+                       required>
+                <div class="invalid-feedback">
+                    @error('name')
+                        {{ $message }}
+                    @else
+                        {{ __('dashboard.customer_name_required') }}
+                    @enderror
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                    <label for="phone" class="form-label">
+                        {{ __('dashboard.customer_phone') }}<span class="text-danger ms-1" aria-hidden="true">*</span>
+                    </label>
+                    <input id="phone"
+                           name="phone"
+                           type="tel"
+                           value="{{ old('phone', $customer->phone ?? '') }}"
+                           maxlength="50"
+                           autocomplete="tel"
+                           class="form-control @error('phone') is-invalid @enderror"
+                           required>
+                    <div class="invalid-feedback">
+                        @error('phone')
+                            {{ $message }}
+                        @else
+                            {{ __('dashboard.customer_phone_required') }}
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <label for="email" class="form-label">{{ __('dashboard.customer_email') }}</label>
+                    <input id="email"
+                           name="email"
+                           type="email"
+                           value="{{ old('email', $customer->email ?? '') }}"
+                           maxlength="255"
+                           autocomplete="email"
+                           class="form-control @error('email') is-invalid @enderror">
+                    @error('email')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+
+            @if ($hasCustomerType ?? false)
+                <div class="mb-3">
+                    <label for="customer_type" class="form-label">{{ __('dashboard.customer_type') }}</label>
+                    @php
+                        $selectedFormType = old('customer_type', $customer->customer_type ?? \App\Models\Customer::TYPE_REGULAR);
+                    @endphp
+                    <select id="customer_type"
+                            name="customer_type"
+                            class="form-select @error('customer_type') is-invalid @enderror">
+                        @foreach (($customerTypes ?? \App\Models\Customer::TYPES) as $typeOption)
+                            <option value="{{ $typeOption }}" @selected($selectedFormType === $typeOption)>
+                                {{ __('dashboard.customer_type_'.$typeOption) }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('customer_type')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+            @endif
+
+            @if ($hasMapOrTelegram ?? false)
+                <div class="mb-3">
+                    <label for="map_or_telegram_link" class="form-label">{{ __('dashboard.customer_map_telegram') }}</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white text-muted" style="border-color: #ddd7cb; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        </span>
+                        <input id="map_or_telegram_link"
+                               name="map_or_telegram_link"
+                               type="text"
+                               value="{{ old('map_or_telegram_link', $customer->map_or_telegram_link ?? '') }}"
+                               maxlength="500"
+                               placeholder="{{ __('dashboard.customer_map_telegram_placeholder') }}"
+                               class="form-control @error('map_or_telegram_link') is-invalid @enderror"
+                               style="border-top-left-radius: 0; border-bottom-left-radius: 0;">
+                        @error('map_or_telegram_link')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="form-text small">{{ __('dashboard.customer_map_telegram_help') }}</div>
+                </div>
+            @endif
+
+            <div class="mb-3">
+                <label for="address" class="form-label">{{ __('dashboard.customer_address') }}</label>
+                <textarea id="address"
+                          name="address"
+                          rows="2"
+                          maxlength="2000"
+                          class="form-control @error('address') is-invalid @enderror">{{ old('address', $customer->address ?? '') }}</textarea>
+                @error('address')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-4">
+                <label for="notes" class="form-label">{{ __('dashboard.customer_notes') }}</label>
+                <textarea id="notes"
+                          name="notes"
+                          rows="2"
+                          maxlength="2000"
+                          class="form-control @error('notes') is-invalid @enderror">{{ old('notes', $customer->notes ?? '') }}</textarea>
+                @error('notes')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="d-flex align-items-center gap-2 pt-2 border-top">
+                <button type="button"
+                        class="btn btn-outline-secondary flex-shrink-0"
+                        style="border-radius: 10px; padding: 9px 16px;"
+                        data-bs-dismiss="offcanvas">
+                    {{ __('dashboard.cancel') }}
+                </button>
+                <button type="submit"
+                        id="customerFormSubmitBtn"
+                        class="btn btn-forest-brand flex-grow-1 d-inline-flex align-items-center justify-content-center gap-2">
+                    <i id="customerFormSubmitIcon" class="fa-solid {{ $isEditingCustomer ? 'fa-floppy-disk' : 'fa-user-plus' }}" aria-hidden="true"></i>
+                    <span id="customerFormSubmitText">{{ $isEditingCustomer ? __('dashboard.save_changes') : __('dashboard.save_customer_btn') }}</span>
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 
@@ -746,12 +1022,90 @@
 @push('scripts')
 <script>
 (() => {
+    const drawerEl = document.getElementById('customerFormDrawer');
+    const openAddDrawerBtn = document.getElementById('openAddCustomerDrawerBtn');
     const customerForm = document.getElementById('customerForm');
-    if (customerForm) {
-        const nameInput = document.getElementById('name');
-        const phoneInput = document.getElementById('phone');
-        const emailInput = document.getElementById('email');
+    const methodInput = document.getElementById('customerFormMethod');
+    const drawerTitle = document.getElementById('customerDrawerTitle');
+    const drawerIcon = document.getElementById('customerDrawerIcon');
+    const submitIcon = document.getElementById('customerFormSubmitIcon');
+    const submitText = document.getElementById('customerFormSubmitText');
 
+    const nameInput = document.getElementById('name');
+    const phoneInput = document.getElementById('phone');
+    const emailInput = document.getElementById('email');
+    const customerTypeInput = document.getElementById('customer_type');
+    const mapLinkInput = document.getElementById('map_or_telegram_link');
+    const addressInput = document.getElementById('address');
+    const notesInput = document.getElementById('notes');
+
+    const labels = {
+        addTitle: @json(__('dashboard.add_customer')),
+        editTitle: @json(__('dashboard.edit_customer')),
+        addSubmit: @json(__('dashboard.save_customer_btn')),
+        editSubmit: @json(__('dashboard.save_changes')),
+        defaultType: @json(\App\Models\Customer::TYPE_REGULAR),
+        copied: @json(__('dashboard.customer_phone_copied')),
+        copyPhone: @json(__('dashboard.customer_copy_phone')),
+    };
+
+    const clearValidationStates = () => {
+        customerForm?.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+    };
+
+    const configureDrawerForCreate = () => {
+        if (!customerForm) return;
+        customerForm.setAttribute('action', customerForm.dataset.storeUrl || customerForm.action);
+        if (methodInput) methodInput.disabled = true;
+        if (drawerTitle) drawerTitle.textContent = labels.addTitle;
+        if (drawerIcon) drawerIcon.className = 'fa-solid fa-user-plus';
+        if (submitIcon) submitIcon.className = 'fa-solid fa-user-plus';
+        if (submitText) submitText.textContent = labels.addSubmit;
+
+        if (nameInput) nameInput.value = '';
+        if (phoneInput) phoneInput.value = '';
+        if (emailInput) emailInput.value = '';
+        if (customerTypeInput) customerTypeInput.value = labels.defaultType;
+        if (mapLinkInput) mapLinkInput.value = '';
+        if (addressInput) addressInput.value = '';
+        if (notesInput) notesInput.value = '';
+        clearValidationStates();
+    };
+
+    const configureDrawerForEdit = (button) => {
+        if (!customerForm || !button) return;
+        customerForm.setAttribute('action', button.dataset.updateUrl || customerForm.action);
+        if (methodInput) methodInput.disabled = false;
+        if (drawerTitle) drawerTitle.textContent = labels.editTitle;
+        if (drawerIcon) drawerIcon.className = 'fa-solid fa-user-pen';
+        if (submitIcon) submitIcon.className = 'fa-solid fa-floppy-disk';
+        if (submitText) submitText.textContent = labels.editSubmit;
+
+        if (nameInput) nameInput.value = button.dataset.customerName || '';
+        if (phoneInput) phoneInput.value = button.dataset.customerPhone || '';
+        if (emailInput) emailInput.value = button.dataset.customerEmail || '';
+        if (customerTypeInput) customerTypeInput.value = button.dataset.customerType || labels.defaultType;
+        if (mapLinkInput) mapLinkInput.value = button.dataset.customerLink || '';
+        if (addressInput) addressInput.value = button.dataset.customerAddress || '';
+        if (notesInput) notesInput.value = button.dataset.customerNotes || '';
+        clearValidationStates();
+    };
+
+    openAddDrawerBtn?.addEventListener('click', () => {
+        configureDrawerForCreate();
+    });
+
+    if (drawerEl) {
+        drawerEl.addEventListener('shown.bs.offcanvas', () => {
+            nameInput?.focus();
+        });
+
+        if (@json($shouldAutoOpenDrawer)) {
+            bootstrap.Offcanvas.getOrCreateInstance(drawerEl).show();
+        }
+    }
+
+    if (customerForm) {
         const validateRequiredField = (input) => {
             if (!input) return true;
             const valid = input.value.trim().length > 0;
@@ -794,6 +1148,7 @@
     const searchInput = document.getElementById('customerSearch');
     const typeSelect = document.getElementById('customerTypeFilter');
     const paymentSelect = document.getElementById('paymentStatusFilter');
+    const quickPills = Array.from(document.querySelectorAll('.js-quick-customer-pill'));
     const directoryContainer = document.getElementById('customerDirectoryContainer');
     const totalBadge = document.getElementById('customerTotalBadge');
     const exportBtn = document.getElementById('exportCustomersBtn');
@@ -812,6 +1167,19 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
 
+    const syncQuickPills = () => {
+        const currentType = typeSelect?.value || '';
+        const currentPayment = paymentSelect?.value || '';
+        quickPills.forEach((pill) => {
+            const pillType = pill.dataset.quickType || '';
+            const pillPayment = pill.dataset.quickPayment || '';
+            const matches = pillPayment !== ''
+                ? (currentPayment === pillPayment && currentType === '')
+                : (currentType === pillType && currentPayment === '');
+            pill.classList.toggle('is-active', matches);
+        });
+    };
+
     const buildQueryUrl = (pageUrl = null) => {
         const url = new URL(pageUrl || filterForm.action, window.location.origin);
         if (!pageUrl) {
@@ -828,6 +1196,8 @@
 
     const fetchDirectory = async (pageUrl = null) => {
         if (!directoryContainer || !filterForm) return;
+
+        syncQuickPills();
 
         if (activeController) {
             activeController.abort();
@@ -872,6 +1242,14 @@
         }
     };
 
+    quickPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+            if (typeSelect) typeSelect.value = pill.dataset.quickType || '';
+            if (paymentSelect) paymentSelect.value = pill.dataset.quickPayment || '';
+            fetchDirectory();
+        });
+    });
+
     if (filterForm) {
         filterForm.addEventListener('submit', (event) => {
             event.preventDefault();
@@ -904,9 +1282,40 @@
         });
     }
 
-    // Event delegation for pagination, View History, and Delete buttons
+    // Event delegation for pagination, Copy Phone, Edit Drawer, View History, and Delete buttons
     if (directoryContainer) {
         directoryContainer.addEventListener('click', async (event) => {
+            const copyBtn = event.target.closest('.js-copy-phone');
+            if (copyBtn) {
+                event.preventDefault();
+                const phoneText = copyBtn.dataset.copyPhone || '';
+                if (phoneText && navigator.clipboard?.writeText) {
+                    try {
+                        await navigator.clipboard.writeText(phoneText);
+                        const icon = copyBtn.querySelector('i');
+                        copyBtn.classList.add('is-copied');
+                        copyBtn.setAttribute('title', labels.copied);
+                        if (icon) icon.className = 'fa-solid fa-check';
+                        setTimeout(() => {
+                            copyBtn.classList.remove('is-copied');
+                            copyBtn.setAttribute('title', labels.copyPhone);
+                            if (icon) icon.className = 'fa-regular fa-copy';
+                        }, 1500);
+                    } catch (_) {
+                        // Ignore clipboard permission errors
+                    }
+                }
+                return;
+            }
+
+            const editBtn = event.target.closest('.js-edit-customer');
+            if (editBtn && drawerEl && window.bootstrap?.Offcanvas) {
+                event.preventDefault();
+                configureDrawerForEdit(editBtn);
+                bootstrap.Offcanvas.getOrCreateInstance(drawerEl).show();
+                return;
+            }
+
             const pageLink = event.target.closest('.customer-pagination-links a.page-link');
             if (pageLink && pageLink.href) {
                 event.preventDefault();

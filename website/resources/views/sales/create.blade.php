@@ -184,10 +184,28 @@
             <section class="card border-0 shadow-sm">
                 <div class="card-header bg-white py-3"><h2 class="h5 mb-0 fw-bold">Customer &amp; Payment</h2></div>
                 <div class="card-body">
+                    @if (($customers ?? collect())->isNotEmpty())
+                        @php
+                            $selectedCustomerId = (string) old('customer_id', $selectedCustomer?->id ?? '');
+                        @endphp
+                        <div class="mb-3">
+                            <label for="customer_id" class="form-label">Saved customer (optional)</label>
+                            <select id="customer_id" name="customer_id" class="form-select">
+                                <option value="">Walk-in / Enter name manually</option>
+                                @foreach ($customers as $customerOption)
+                                    <option value="{{ $customerOption->id }}"
+                                            data-customer-name="{{ $customerOption->name }}"
+                                            @selected($selectedCustomerId === (string) $customerOption->id)>
+                                        {{ $customerOption->name }}{{ $customerOption->phone ? ' ('.$customerOption->phone.')' : '' }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    @endif
                     <div class="mb-3">
                         <label for="customer_name" class="form-label">Customer name (optional)</label>
                         <input id="customer_name" name="customer_name" type="text" maxlength="255"
-                               value="{{ old('customer_name', '') }}" placeholder="Walk-in customer" class="form-control">
+                               value="{{ old('customer_name', ($selectedCustomer ?? null)?->name ?? '') }}" placeholder="Walk-in customer" class="form-control">
                     </div>
                     <div class="mb-3">
                         <label for="payment_method" class="form-label">Payment method</label>
@@ -519,6 +537,16 @@
             search.value = '';
             search.dispatchEvent(new Event('input', { bubbles: true }));
         });
+
+        const customerSelect = document.getElementById('customer_id');
+        const customerNameInput = document.getElementById('customer_name');
+        if (customerSelect && customerNameInput) {
+            customerSelect.addEventListener('change', function () {
+                const selectedOption = customerSelect.options[customerSelect.selectedIndex];
+                const chosenName = selectedOption?.dataset?.customerName || '';
+                customerNameInput.value = chosenName;
+            });
+        }
 
         amountPaidInput.addEventListener('input', function () {
             paymentAmountManuallyChanged = true;

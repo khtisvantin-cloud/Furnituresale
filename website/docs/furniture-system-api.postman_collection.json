@@ -1,0 +1,395 @@
+{
+  "info": {
+    "_postman_id": "9f2a4b6c-1234-4a56-9876-furnitureapi01",
+    "name": "Furniture Sale Management System API",
+    "description": "Complete Sanctum Bearer-token REST API collection for the Furniture Sale Management System (Web, Postman, Mobile). Run 'Auth -> Login' first to auto-populate {{token}}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Health & Auth",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/health"
+          }
+        },
+        {
+          "name": "Login (Auto-saves {{token}})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.token) { pm.collectionVariables.set('token', res.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\",\n  \"device_name\": \"postman\"\n}"
+            },
+            "url": "{{base_url}}/login"
+          }
+        },
+        {
+          "name": "Get Current User (/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Dashboard",
+      "item": [
+        {
+          "name": "Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/dashboard/summary"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Inventory & Purchasing",
+      "item": [
+        {
+          "name": "List Categories",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/categories"
+          }
+        },
+        {
+          "name": "Create Category (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dining Room\",\n  \"description\": \"Dining tables and chairs\"\n}"
+            },
+            "url": "{{base_url}}/categories"
+          }
+        },
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/products?search=&low_stock=0"
+          }
+        },
+        {
+          "name": "Create Product (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Solid Oak Dining Table\",\n  \"category_id\": 1,\n  \"sku\": \"FS-TBL-900\",\n  \"barcode\": \"885100000900\",\n  \"price\": 550.00,\n  \"discount_percent\": 10,\n  \"stock\": 12,\n  \"reorder_level\": 4,\n  \"description\": \"6-seater solid oak dining table\"\n}"
+            },
+            "url": "{{base_url}}/products"
+          }
+        },
+        {
+          "name": "List Suppliers (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/suppliers"
+          }
+        },
+        {
+          "name": "Create Supplier (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Phnom Penh Timber Co.\",\n  \"contact_name\": \"Vannak\",\n  \"phone\": \"012345678\",\n  \"email\": \"sales@timber.kh\",\n  \"address\": \"Phnom Penh\"\n}"
+            },
+            "url": "{{base_url}}/suppliers"
+          }
+        },
+        {
+          "name": "List Purchases (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/purchases"
+          }
+        },
+        {
+          "name": "Create Purchase & Restock (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplier_id\": 1,\n  \"reference\": \"PO-2026-001\",\n  \"notes\": \"Restock shipment\",\n  \"items\": [\n    { \"product_id\": 1, \"quantity\": 10, \"unit_cost\": 320.00 }\n  ]\n}"
+            },
+            "url": "{{base_url}}/purchases"
+          }
+        },
+        {
+          "name": "List Stock Movements (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/stock-movements"
+          }
+        },
+        {
+          "name": "Adjust Stock Manually (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1,\n  \"quantity_delta\": -1,\n  \"reason\": \"Display floor unit\"\n}"
+            },
+            "url": "{{base_url}}/stock-movements/adjust"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Core Sales, Customers & Returns",
+      "item": [
+        {
+          "name": "List Customers",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/customers"
+          }
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              
+              "raw": "{\n  \"name\": \"Sokha Meas\",\n  \"phone\": \"099112233\",\n  \"email\": \"sokha@example.com\",\n  \"customer_type\": \"regular\",\n  \"address\": \"Phnom Penh\"\n}"
+            },
+            "url": "{{base_url}}/customers"
+          }
+        },
+        {
+          "name": "List Orders",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/orders"
+          }
+        },
+        {
+          "name": "Create Order (POS Sale)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"payment_method\": \"cash\",\n  \"amount_paid\": 100.00,\n  \"items\": [\n    { \"product_id\": 1, \"quantity\": 1 }\n  ]\n}"
+            },
+            "url": "{{base_url}}/orders"
+          }
+        },
+        {
+          "name": "Add Payment to Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 50.00,\n  \"payment_method\": \"cash\",\n  \"reference\": \"BAL-001\"\n}"
+            },
+            "url": "{{base_url}}/orders/1/payments"
+          }
+        },
+        {
+          "name": "Create Return for Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Customer requested exchange\",\n  \"refund_method\": \"cash\",\n  \"items\": [\n    { \"order_item_id\": 1, \"quantity\": 1, \"restock_quantity\": 1 }\n  ]\n}"
+            },
+            "url": "{{base_url}}/orders/1/returns"
+          }
+        },
+        {
+          "name": "List Order Payments",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/order-payments"
+          }
+        },
+        {
+          "name": "List Order Returns",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/order-returns"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Staff & Cashier Shifts",
+      "item": [
+        {
+          "name": "List Cashier Shifts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/cashier-shifts"
+          }
+        },
+        {
+          "name": "Get Current Open Shift",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/cashier-shifts/current"
+          }
+        },
+        {
+          "name": "Open Cashier Shift",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"opening_cash\": 100.00\n}"
+            },
+            "url": "{{base_url}}/cashier-shifts/open"
+          }
+        },
+        {
+          "name": "Close Cashier Shift",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"counted_cash\": 100.00,\n  \"discrepancy_note\": \"\"\n}"
+            },
+            "url": "{{base_url}}/cashier-shifts/1/close"
+          }
+        },
+        {
+          "name": "List Users (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/users"
+          }
+        },
+        {
+          "name": "Create Staff User (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Cashier\",\n  \"email\": \"cashier2@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"cashier\"\n}"
+            },
+            "url": "{{base_url}}/users"
+          }
+        }
+      ]
+    }
+  ]
+}

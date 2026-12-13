@@ -91,6 +91,32 @@ class ShowroomController extends Controller
             );
         }
 
+        $defaultThreshold = Product::DEFAULT_REORDER_LEVEL;
+        $thresholdSql = $hasReorderLevel
+            ? "COALESCE(reorder_level, {$defaultThreshold})"
+            : (string) $defaultThreshold;
+
+        $stockRow = Product::query()
+            ->selectRaw('COUNT(*) as total_products')
+            ->selectRaw('COALESCE(SUM(stock), 0) as total_units')
+            ->selectRaw("COALESCE(SUM(CASE WHEN stock > {$thresholdSql} THEN 1 ELSE 0 END), 0) as in_stock_count")
+            ->selectRaw("COALESCE(SUM(CASE WHEN stock > 0 AND stock <= {$thresholdSql} THEN 1 ELSE 0 END), 0) as low_stock_only_count")
+            ->selectRaw('COALESCE(SUM(CASE WHEN stock <= 0 THEN 1 ELSE 0 END), 0) as out_of_stock_count')
+            ->first();
+
+        $stockBreakdown = [
+            'in_stock' => (int) ($stockRow->in_stock_count ?? 0),
+            'low_stock' => (int) ($stockRow->low_stock_only_count ?? 0),
+            'out_of_stock' => (int) ($stockRow->out_of_stock_count ?? 0),
+        ];
+
+        $categoryStockBreakdown = Category::query()
+            ->withCount('products')
+            ->withSum('products', 'stock')
+            ->orderByDesc('products_sum_stock')
+            ->limit(5)
+            ->get();
+
         return view('showroom.index', [
             'products' => $products,
             'search' => $search,
@@ -100,11 +126,13 @@ class ShowroomController extends Controller
             'hasBarcodeColumn' => $hasBarcodeColumn,
             'hasSkuColumn' => $hasSkuColumn,
             'hasDiscountColumn' => $hasDiscountColumn,
-            'totalProducts' => Product::count(),
+            'totalProducts' => (int) ($stockRow->total_products ?? 0),
             'totalCategories' => Category::count(),
-            'inventoryUnits' => Product::sum('stock'),
+            'inventoryUnits' => (int) ($stockRow->total_units ?? 0),
             'lowStockCount' => Product::lowStock()->count(),
             'lowStockProducts' => Product::lowStock()->orderBy('stock')->limit(4)->get(),
+            'stockBreakdown' => $stockBreakdown,
+            'categoryStockBreakdown' => $categoryStockBreakdown,
             'salesTrend' => $this->buildSevenDaySalesTrend(),
         ]);
     }
@@ -208,7 +236,7 @@ class ShowroomController extends Controller
             'hasDiscountColumn' => $hasDiscountColumn,
             'lowStockCount' => Product::lowStock()->count(),
             'lowStockProducts' => Product::lowStock()->orderBy('stock')->limit(5)->get(),
-            'salesTrend' => $this->buildSevenDaySalesTrend($cashier->id),
+            'salesTrend' => $this->buildSevenDaySalesTrend(),
         ]);
     }
 
@@ -381,18 +409,20 @@ class ShowroomController extends Controller
             $this->deleteStoredImage($oldImage);
         }
 
-        return redirect()->route('showroom.index')->with('success', 'បានកែប្រែទំនិញដោយជោគជ័យ!');
+        return redirect()->route('showroom.show', $product->id)->with('success', 'បានកែប្រែទំនិញដោយជោគជ័យ!');
     }
 
     public function inventory(Request $request): View
     {
         $filters = $request->validate([
             'search' => ['nullable', 'string', 'max:255'],
+            'category_id' => ['nullable', 'integer', 'exists:categories,id'],
             'stock_status' => ['nullable', Rule::in(['in_stock', 'low_stock', 'out_of_stock'])],
             'per_page' => ['nullable', 'integer', Rule::in([10, 20, 50])],
         ]);
 
         $search = trim($filters['search'] ?? '');
+        $categoryId = isset($filters['category_id']) ? (int) $filters['category_id'] : null;
         $stockStatus = $filters['stock_status'] ?? '';
         $perPage = (int) ($filters['per_page'] ?? 20);
         $hasReorderLevel = $this->hasReorderLevelColumn();
@@ -401,6 +431,9 @@ class ShowroomController extends Controller
         $hasDiscountColumn = $this->hasDiscountColumn();
 
         $query = Product::with('category');
+        if ($categoryId !== null) {
+            $query->where('category_id', $categoryId);
+        }
         $this->applySearchAndStatusFilters(
             $query,
             $search,
@@ -410,8 +443,35 @@ class ShowroomController extends Controller
             $hasReorderLevel
         );
 
+        $defaultThreshold = Product::DEFAULT_REORDER_LEVEL;
+        $thresholdSql = $hasReorderLevel
+            ? "COALESCE(reorder_level, {$defaultThreshold})"
+            : (string) $defaultThreshold;
+
+        $kpiRow = Product::query()
+            ->selectRaw('COUNT(*) as total_products')
+            ->selectRaw('COALESCE(SUM(stock), 0) as total_units')
+            ->selectRaw("COALESCE(SUM(CASE WHEN stock > {$thresholdSql} THEN 1 ELSE 0 END), 0) as in_stock_count")
+            ->selectRaw("COALESCE(SUM(CASE WHEN stock > 0 AND stock <= {$thresholdSql} THEN 1 ELSE 0 END), 0) as low_stock_count")
+            ->selectRaw('COALESCE(SUM(CASE WHEN stock <= 0 THEN 1 ELSE 0 END), 0) as out_of_stock_count')
+            ->first();
+
+        $inventoryKpis = [
+            'total_products' => (int) ($kpiRow->total_products ?? 0),
+            'total_units' => (int) ($kpiRow->total_units ?? 0),
+            'in_stock_count' => (int) ($kpiRow->in_stock_count ?? 0),
+            'low_stock_count' => (int) ($kpiRow->low_stock_count ?? 0),
+            'out_of_stock_count' => (int) ($kpiRow->out_of_stock_count ?? 0),
+        ];
+
+        $categories = Schema::hasTable('categories')
+            ? Category::query()->orderBy('name')->get(['id', 'name'])
+            : collect();
+
         return view('showroom.inventory', [
             'products' => $query->orderBy('stock')->paginate($perPage)->withQueryString(),
+            'categories' => $categories,
+            'inventoryKpis' => $inventoryKpis,
             'search' => $search,
             'filters' => $filters,
             'hasReorderLevel' => $hasReorderLevel,

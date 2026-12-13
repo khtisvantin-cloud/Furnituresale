@@ -14,6 +14,9 @@ return [
     'brand_description' => 'ប្រព័ន្ធការងារដ៏ច្បាស់លាស់ និងងាយស្រួល សម្រាប់គ្រប់គ្រងបន្ទប់តាំងបង្ហាញ ការលក់ និងស្តុកទំនិញក្នុងកន្លែងតែមួយ។',
     'showroom_card_small' => 'ទិដ្ឋភាពទូទៅនៃហាងរបស់អ្នក',
     'showroom_card_strong' => 'ការលក់ · ស្តុកទំនិញ · អតិថិជន',
+    'brand_pill_pos' => 'លក់រហ័ស & វិក្កយបត្រ 80mm',
+    'brand_pill_stock' => 'ជូនដំណឹងស្តុកផ្ទាល់',
+    'brand_pill_2fa' => 'សុវត្ថិភាព 2FA',
     'brand_footnote' => 'មធ្យោបាយដ៏ប្រសើរក្នុងការគ្រប់គ្រងហាងគ្រឿងសង្ហារិមរបស់អ្នក។',
 
     // Login page
@@ -42,6 +45,10 @@ return [
     'register_admin_link' => 'ចុះឈ្មោះគណនីអ្នកគ្រប់គ្រង',
     'back_to_home' => 'ត្រឡប់ទៅទំព័រដើម',
     'secure_note' => 'គណនីហាងរបស់អ្នកត្រូវបានការពារដោយសុវត្ថិភាព',
+    'caps_lock_warning' => 'កំពុងបើក Caps Lock — សូមពិនិត្យអក្សរធំ/តូចនៃពាក្យសម្ងាត់។',
+    'demo_quick_fill_label' => 'បំពេញរហ័ស (Local):',
+    'demo_fill_admin' => 'អ៊ីមែល Admin',
+    'demo_fill_cashier' => 'អ៊ីមែល Cashier',
 
     // Cashier & Admin Registration page
     'page_title_register' => 'ចុះឈ្មោះគណនីបេឡាធិការ',

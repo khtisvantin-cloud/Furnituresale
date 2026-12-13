@@ -59,6 +59,23 @@ class StockMovement extends Model
         ];
     }
 
+    /**
+     * Movement type labels in the active application locale.
+     *
+     * @return array<string, string>
+     */
+    public static function translatedTypeLabels(): array
+    {
+        $labels = [];
+        foreach (self::TYPE_LABELS as $type => $fallback) {
+            $key = 'dashboard.movement_type_'.$type;
+            $translated = __($key);
+            $labels[$type] = $translated === $key ? $fallback : $translated;
+        }
+
+        return $labels;
+    }
+
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);

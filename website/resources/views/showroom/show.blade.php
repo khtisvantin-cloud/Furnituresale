@@ -2,6 +2,41 @@
 
 @section('page-title', __('dashboard.title_product_details'))
 
+@push('styles')
+<style>
+    .product-detail-image-frame {
+        display: flex;
+        min-height: clamp(360px, 58vh, 540px);
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: 12px;
+        background: #f4f1ea;
+        border: 1px solid #e8e1d5;
+        border-radius: 18px;
+    }
+
+    .product-detail-image {
+        display: block;
+        width: 100%;
+        max-height: min(68vh, 560px);
+        object-fit: contain;
+        border: 0 !important;
+        box-shadow: 0 12px 28px rgb(23 39 32 / 12%);
+    }
+
+    @media (max-width: 767.98px) {
+        .product-detail-image-frame {
+            min-height: 320px;
+        }
+
+        .product-detail-image {
+            max-height: 54vh;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="container-fluid px-0">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
@@ -26,26 +61,25 @@
     </div>
 
     <div class="row g-4">
-        <div class="col-lg-5">
+        <div class="col-lg-6">
             <div class="card border-0 h-100">
-                <div class="card-body p-4 d-flex flex-column align-items-center justify-content-center">
+                <div class="card-body p-4 d-flex flex-column">
                     @php($imageUrl = $product->imageUrl())
                     @if ($imageUrl)
                         <img src="{{ $imageUrl }}"
                              alt="{{ $product->name }}"
-                             class="rounded-4 border w-100"
-                             style="max-height: 340px; object-fit: cover;"
+                             class="product-detail-image rounded-4"
                              onerror="this.classList.add('d-none'); document.getElementById('detail-img-fallback')?.classList.remove('d-none'); document.getElementById('detail-img-fallback')?.classList.add('d-flex');">
                         <div id="detail-img-fallback"
-                             class="d-none rounded-4 border w-100 flex-column align-items-center justify-content-center py-5"
-                             style="min-height: 280px; background: #f4f1ea; color: #244b3a;"
+                             class="product-detail-image-frame d-none flex-column"
+                             style="color: #244b3a;"
                              aria-label="No image">
                             <i class="fa-solid fa-couch fa-4x mb-2" aria-hidden="true"></i>
                             <span class="small text-muted">{{ __('dashboard.no_image_available') }}</span>
                         </div>
                     @else
-                        <div class="d-flex rounded-4 border w-100 flex-column align-items-center justify-content-center py-5"
-                             style="min-height: 280px; background: #f4f1ea; color: #244b3a;"
+                        <div class="product-detail-image-frame flex-column"
+                             style="color: #244b3a;"
                              aria-label="No image">
                             <i class="fa-solid fa-couch fa-4x mb-2" aria-hidden="true"></i>
                             <span class="small text-muted">{{ __('dashboard.no_image_available') }}</span>
@@ -55,7 +89,7 @@
             </div>
         </div>
 
-        <div class="col-lg-7">
+        <div class="col-lg-6">
             <section class="card border-0 h-100">
                 <div class="card-body p-4">
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">

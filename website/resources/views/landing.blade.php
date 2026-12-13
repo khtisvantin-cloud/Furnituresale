@@ -8,7 +8,7 @@
     @include('partials.favicons')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -30,7 +30,7 @@
                 radial-gradient(ellipse at 18% 12%, rgb(36 75 58 / 8%), transparent 45%),
                 radial-gradient(ellipse at 85% 88%, rgb(232 217 188 / 38%), transparent 45%),
                 var(--paper);
-            font-family: "Inter", "Kantumruy Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-family: "Plus Jakarta Sans", "Noto Sans Khmer", ui-sans-serif, system-ui, -apple-system, sans-serif;
         }
 
         .landing-card {
@@ -50,27 +50,23 @@
                 linear-gradient(145deg, #294a39 0%, #1d362b 58%, #172720 100%);
         }
 
-        .brand-mark {
-            display: inline-flex;
-            width: 48px;
-            height: 48px;
-            align-items: center;
-            justify-content: center;
-            color: #233a2e;
-            background: var(--cream);
-            border-radius: 14px;
-            font-size: 20px;
+        .brand-logo-img {
+            display: block;
+            width: 220px;
+            max-width: 58vw;
+            height: auto;
+            object-fit: contain;
         }
 
         .landing-banner h1 {
             margin: 18px 0 6px;
-            font-family: Georgia, "Times New Roman", "Kantumruy Pro", serif;
+            font-family: Georgia, "Times New Roman", "Noto Sans Khmer", serif;
             font-size: clamp(28px, 4vw, 36px);
             font-weight: 400;
         }
 
         html[lang="km"] .landing-banner h1 {
-            font-family: "Kantumruy Pro", sans-serif;
+            font-family: "Noto Sans Khmer", sans-serif;
             font-size: 26px;
             font-weight: 700;
         }
@@ -171,9 +167,9 @@
         <section class="landing-card w-100" aria-labelledby="landing-heading">
             <div class="landing-banner">
                 <div class="d-flex align-items-center justify-content-between gap-2">
-                    <div class="d-inline-flex align-items-center gap-3">
-                        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-couch"></i></span>
-                        <span class="fw-semibold">{{ __('auth_ui.brand_name') }}</span>
+                    <div class="d-inline-flex align-items-center">
+                        <img src="{{ asset('images/brand-logo-light.png') }}?v=2" alt="{{ __('auth_ui.brand_name') }}" class="brand-logo-img">
+                        <span class="visually-hidden">{{ __('auth_ui.brand_name') }}</span>
                     </div>
                     <nav class="lang-switch" aria-label="{{ __('auth_ui.language_switcher_label') }}">
                         <a href="{{ route('locale.switch', 'en') }}"

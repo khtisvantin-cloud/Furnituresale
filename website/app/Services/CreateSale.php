@@ -10,8 +10,11 @@ use App\Models\OrderPayment;
 use App\Models\Product;
 use App\Models\StockMovement;
 use App\Models\User;
+use App\Notifications\CashierSaleNotification;
 use App\Support\Money;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
 class CreateSale
@@ -30,7 +33,9 @@ class CreateSale
      */
     public function handle(User $cashier, array $data): Order
     {
-        return DB::transaction(function () use ($cashier, $data): Order {
+        $itemsCount = 0;
+        $order = DB::transaction(function () use ($cashier, $data, &$itemsCount): Order {
+            $activeShift = null;
             if ($cashier->hasRole(User::ROLE_CASHIER)) {
                 $activeShift = CashierShift::query()
                     ->where('user_id', $cashier->id)
@@ -93,6 +98,7 @@ class CreateSale
 
             $order = Order::create([
                 'user_id' => $cashier->id,
+                'cashier_shift_id' => $activeShift?->id,
                 'customer_id' => $customer?->id,
                 'customer_name' => $customerName,
                 'total_amount' => Money::fromCents($totalCents),
@@ -131,6 +137,7 @@ class CreateSale
             if ($paidCents > 0) {
                 OrderPayment::create([
                     'order_id' => $order->id,
+                    'cashier_shift_id' => $activeShift?->id,
                     'received_by' => $cashier->id,
                     'amount' => Money::fromCents($paidCents),
                     'payment_method' => $data['payment_method'],
@@ -138,7 +145,21 @@ class CreateSale
                 ]);
             }
 
+            $itemsCount = array_sum(array_column($lines, 'quantity'));
+
             return $order;
         });
+
+        if ($cashier->hasRole(User::ROLE_CASHIER) && Schema::hasTable('notifications')) {
+            $admins = User::query()
+                ->where('role', User::ROLE_ADMIN)
+                ->get();
+
+            if ($admins->isNotEmpty()) {
+                Notification::send($admins, new CashierSaleNotification($order, $cashier, $itemsCount));
+            }
+        }
+
+        return $order;
     }
 }

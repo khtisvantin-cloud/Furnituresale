@@ -183,7 +183,12 @@
                                             <span>{{ $user->name }}</span>
                                         </div>
                                     </td>
-                                    <td>{{ $user->email }}</td>
+                                    <td>
+                                        <div>{{ $user->email }}</div>
+                                        @if (!empty($user->phone))
+                                            <div class="small text-muted"><i class="fa-solid fa-phone me-1" style="font-size: 10px;" aria-hidden="true"></i>{{ $user->phone }}</div>
+                                        @endif
+                                    </td>
                                     <td>
                                         <span class="badge {{ $user->role === 'admin' ? 'bg-primary' : 'bg-secondary' }}"
                                               @if ($user->role === 'admin') style="background:#244b3a !important;" @endif>
