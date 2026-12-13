@@ -121,9 +121,9 @@
     <div class="card-body p-3">
         <div class="text-center mb-2">
             @if (config('store.logo'))
-                <div class="mb-1">
+                <div class="mb-2">
                     <img src="{{ asset(config('store.logo')) }}" alt="{{ config('store.name') }}"
-                         class="receipt-logo" style="max-width: 120px; max-height: 56px; object-fit: contain;">
+                         class="receipt-logo" style="width: 190px; max-width: 100%; max-height: 84px; object-fit: contain;">
                 </div>
             @endif
             <h2 class="h5 fw-bold mb-0" style="color: #17221b;">{{ config('store.name', 'FurnitureStore') }}</h2>

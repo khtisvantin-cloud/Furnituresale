@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\Category;
 use App\Models\Order;
 use App\Models\OrderReturn;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -283,5 +285,36 @@ class ReportControllerTest extends TestCase
                 $table->decimal('amount_paid', 10, 2)->default(0);
             });
         }
+    }
+
+    public function test_inventory_and_sales_reports_render_donut_charts_and_khmer_translations(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $category = Category::create(['name' => 'Sofa']);
+        Product::create([
+            'category_id' => $category->id,
+            'name' => 'Teak Lounge Sofa',
+            'price' => '450.00',
+            'stock' => 4,
+            'reorder_level' => 5,
+        ]);
+
+        $this->actingAs($admin)
+            ->withSession(['locale' => 'km'])
+            ->get(route('reports.index'))
+            ->assertOk()
+            ->assertSee('របាយការណ៍ស្តុកគ្រឿងសង្ហារិម')
+            ->assertSee('ការបែងចែកស្តុកតាមប្រភេទទំនិញ')
+            ->assertSee('ទាញយក Excel')
+            ->assertSee('invCategoryDistributionCard', false);
+
+        $this->actingAs($admin)
+            ->withSession(['locale' => 'km'])
+            ->get(route('reports.sales'))
+            ->assertOk()
+            ->assertSee('របាយការណ៍លក់')
+            ->assertSee('ថ្ងៃនេះ')
+            ->assertSee('៧ ថ្ងៃចុងក្រោយ')
+            ->assertSee('ទិដ្ឋភាពទូទៅនៃការលក់');
     }
 }

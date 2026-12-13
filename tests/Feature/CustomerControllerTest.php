@@ -405,6 +405,7 @@ class CustomerControllerTest extends TestCase
         $newPaidCustomer = Customer::create([
             'name' => 'New Paid Client',
             'phone' => '010-333-333',
+            'customer_type' => Customer::TYPE_VIP,
         ]);
 
         Order::create([
@@ -448,15 +449,51 @@ class CustomerControllerTest extends TestCase
             ->assertOk()
             ->assertSee('Total Customers')
             ->assertSee('New Customers This Month')
+            ->assertSee('Total Customer Revenue')
             ->assertSee('Customers with Outstanding Balance')
+            ->assertSee('$1,050.00')
             ->assertSee('$550.00')
+            ->assertSee('customerFormDrawer', false)
+            ->assertSee('customer-avatar', false)
+            ->assertSee('js-copy-phone', false)
+            ->assertSee('js-quick-customer-pill', false)
             ->assertViewHas('kpiSummary', [
                 'total_customers' => 3,
                 'new_this_month' => 2,
                 'outstanding_customers_count' => 2,
                 'total_balance_due' => 550.0,
+            ])
+            ->assertViewHas('customerRevenueSummary', [
+                'total_revenue' => 1050.0,
+                'vip_customers_count' => 1,
             ]);
 
         $this->assertNotNull($response);
+    }
+
+    public function test_customer_row_new_sale_link_preselects_customer_on_pos_page(): void
+    {
+        $cashier = User::factory()->create(['role' => User::ROLE_CASHIER]);
+
+        $customer = Customer::create([
+            'name' => 'Sophal Showroom VIP',
+            'phone' => '081-475-594',
+            'customer_type' => Customer::TYPE_VIP,
+            'address' => 'Siem Reap',
+        ]);
+
+        $posUrl = route('sales.create', ['customer_id' => $customer->id]);
+
+        $this->actingAs($cashier)
+            ->get(route('customers.index'))
+            ->assertOk()
+            ->assertSee($posUrl, false);
+
+        $this->actingAs($cashier)
+            ->get($posUrl)
+            ->assertOk()
+            ->assertViewHas('selectedCustomer', fn (?Customer $selected): bool => $selected?->id === $customer->id)
+            ->assertSee('name="customer_id"', false)
+            ->assertSee('value="Sophal Showroom VIP"', false);
     }
 }

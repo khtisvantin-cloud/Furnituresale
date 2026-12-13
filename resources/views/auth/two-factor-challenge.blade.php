@@ -67,16 +67,13 @@
             padding: 48px;
         }
 
-        .brand-mark {
-            display: inline-flex;
-            width: 44px;
-            height: 44px;
-            align-items: center;
-            justify-content: center;
-            color: #233a2e;
-            background: var(--cream);
-            border-radius: 14px;
-            font-size: 19px;
+        .brand-logo-img {
+            display: block;
+            width: 260px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 18px rgb(0 0 0 / 28%));
         }
 
         .brand-eyebrow {
@@ -272,6 +269,7 @@
             .login-shell { padding: 0; background: #fff; }
             .login-frame { min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
             .brand-content { padding: 22px 20px; }
+            .brand-logo-img { width: 196px; }
             .brand-copy p, .security-card { display: none; }
             .brand-copy h2 { font-size: 24px; margin: 6px 0 0; }
             .form-panel { padding: 24px 20px 36px; justify-content: flex-start; }
@@ -283,9 +281,9 @@
         <div class="login-frame row g-0">
             <aside class="brand-panel col-lg-5" aria-label="{{ __('auth_ui.brand_name') }}">
                 <div class="brand-content">
-                    <a href="{{ route('landing') }}" class="d-inline-flex align-items-center gap-3 text-white text-decoration-none">
-                        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-couch"></i></span>
-                        <span class="fw-semibold">{{ __('auth_ui.brand_name') }}</span>
+                    <a href="{{ route('login') }}" class="d-inline-flex align-items-center text-white text-decoration-none">
+                        <img src="{{ asset('images/brand-logo-light.png') }}?v=2" alt="{{ __('auth_ui.brand_name') }}" class="brand-logo-img">
+                        <span class="visually-hidden">{{ __('auth_ui.brand_name') }}</span>
                     </a>
 
                     <div class="brand-copy">

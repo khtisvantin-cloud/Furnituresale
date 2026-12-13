@@ -50,16 +50,12 @@
                 linear-gradient(145deg, #294a39 0%, #1d362b 58%, #172720 100%);
         }
 
-        .brand-mark {
-            display: inline-flex;
-            width: 48px;
-            height: 48px;
-            align-items: center;
-            justify-content: center;
-            color: #233a2e;
-            background: var(--cream);
-            border-radius: 14px;
-            font-size: 20px;
+        .brand-logo-img {
+            display: block;
+            width: 220px;
+            max-width: 58vw;
+            height: auto;
+            object-fit: contain;
         }
 
         .landing-banner h1 {
@@ -171,9 +167,9 @@
         <section class="landing-card w-100" aria-labelledby="landing-heading">
             <div class="landing-banner">
                 <div class="d-flex align-items-center justify-content-between gap-2">
-                    <div class="d-inline-flex align-items-center gap-3">
-                        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-couch"></i></span>
-                        <span class="fw-semibold">{{ __('auth_ui.brand_name') }}</span>
+                    <div class="d-inline-flex align-items-center">
+                        <img src="{{ asset('images/brand-logo-light.png') }}?v=2" alt="{{ __('auth_ui.brand_name') }}" class="brand-logo-img">
+                        <span class="visually-hidden">{{ __('auth_ui.brand_name') }}</span>
                     </div>
                     <nav class="lang-switch" aria-label="{{ __('auth_ui.language_switcher_label') }}">
                         <a href="{{ route('locale.switch', 'en') }}"

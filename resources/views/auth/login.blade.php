@@ -16,14 +16,15 @@
             color-scheme: light;
             --ink: #1d2923;
             --muted: #6c7770;
-            --forest: #244b3a;
-            --forest-hover: #1c3b2c;
-            --forest-dark: #172720;
-            --cream: #e8d9bc;
+            --forest: #1e4433;
+            --forest-hover: #163527;
+            --forest-dark: #14281f;
+            --gold: #d9a05b;
+            --cream: #e9d6ab;
             --cream-soft: #f7f1e3;
-            --cream-accent: #d7c8aa;
+            --cream-accent: #e0c896;
             --sage: #dce8df;
-            --paper: #f7f8f5;
+            --paper: #fdfcf9;
         }
 
         body {
@@ -32,6 +33,7 @@
             background: var(--paper);
             font-family: "Plus Jakarta Sans", "Noto Sans Khmer", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
 
         html[lang="km"] body {
@@ -47,10 +49,9 @@
             width: 100%;
             min-height: 100vh;
             overflow: hidden;
-            background: #fff;
+            background: var(--paper);
             border: 0;
             border-radius: 0;
-            box-shadow: none;
         }
 
         .brand-panel {
@@ -58,16 +59,7 @@
             overflow: hidden;
             color: #fff;
             isolation: isolate;
-            background: #172720;
-        }
-
-        .brand-panel::after {
-            position: absolute;
-            content: "";
-            border: 1px solid rgb(232 217 188 / 12%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 0;
+            background: var(--forest-dark);
         }
 
         .brand-panel::before {
@@ -76,7 +68,8 @@
             inset: -4%;
             content: "";
             background-image:
-                linear-gradient(145deg, rgb(21 43 33 / 75%), rgb(13 31 24 / 84%)),
+                radial-gradient(circle at 18% 82%, rgb(217 160 91 / 18%), transparent 52%),
+                linear-gradient(150deg, rgb(22 48 36 / 78%), rgb(13 29 22 / 88%)),
                 url("{{ asset('images/1794729342_images (6).jpg') }}");
             background-position: center;
             background-size: cover;
@@ -84,15 +77,21 @@
         }
 
         .brand-panel::after {
-            width: 330px;
-            height: 330px;
-            right: -160px;
-            top: 160px;
+            position: absolute;
+            content: "";
+            width: 340px;
+            height: 340px;
+            right: -155px;
+            top: 140px;
+            border: 1px solid rgb(233 214 171 / 14%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
         }
 
         @keyframes room-photo-drift {
             from { transform: scale(1); }
-            to { transform: scale(1.09) translate3d(-1.2%, 1%, 0); }
+            to { transform: scale(1.08) translate3d(-1.2%, 1%, 0); }
         }
 
         .brand-content {
@@ -106,29 +105,18 @@
             padding: 48px;
         }
 
-        .brand-mark {
-            display: inline-flex;
-            width: 44px;
-            height: 44px;
-            flex: 0 0 44px;
-            align-items: center;
-            justify-content: center;
-            color: #233a2e;
-            background: var(--cream);
-            border-radius: 14px;
-            font-size: 19px;
-            box-shadow: 0 6px 18px rgb(0 0 0 / 16%);
-        }
-
-        .brand-name {
-            font-size: 16px;
-            font-weight: 650;
-            letter-spacing: .02em;
+        .brand-logo-img {
+            display: block;
+            width: 260px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 18px rgb(0 0 0 / 28%));
         }
 
         .brand-copy {
-            max-width: 430px;
-            padding: 56px 0 44px;
+            max-width: 440px;
+            padding: 44px 0 36px;
             animation: brand-copy-arrive .8s cubic-bezier(.2, .75, .25, 1) both;
         }
 
@@ -138,18 +126,29 @@
         }
 
         .brand-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             color: var(--cream-accent);
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             letter-spacing: .16em;
             text-transform: uppercase;
         }
 
+        .brand-eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 2px;
+            border-radius: 999px;
+            background: var(--gold);
+        }
+
         .brand-copy h2 {
-            max-width: 410px;
+            max-width: 420px;
             margin: 18px 0;
             font-family: Georgia, "Times New Roman", "Noto Sans Khmer", serif;
-            font-size: clamp(36px, 3.6vw, 54px);
+            font-size: clamp(36px, 3.5vw, 52px);
             font-weight: 400;
             letter-spacing: -.03em;
             line-height: 1.12;
@@ -158,29 +157,30 @@
 
         html[lang="km"] .brand-copy h2 {
             font-family: "Noto Sans Khmer", sans-serif;
-            font-size: clamp(30px, 3.2vw, 42px);
-            font-weight: 600;
+            font-size: clamp(29px, 3.1vw, 40px);
+            font-weight: 700;
             letter-spacing: 0;
-            line-height: 1.38;
+            line-height: 1.4;
         }
 
         .brand-copy p {
-            max-width: 375px;
-            color: rgb(255 255 255 / 76%);
-            font-size: 16px;
+            max-width: 390px;
+            color: rgb(255 255 255 / 78%);
+            font-size: 15.5px;
             line-height: 1.75;
+            margin-bottom: 22px;
         }
 
         .showroom-card {
             display: flex;
-            max-width: 375px;
+            max-width: 395px;
             align-items: center;
-            gap: 16px;
-            padding: 17px 19px;
-            background: rgb(255 255 255 / 9%);
-            border: 1px solid rgb(232 217 188 / 20%);
+            gap: 15px;
+            padding: 16px 18px;
+            background: rgb(255 255 255 / 10%);
+            border: 1px solid rgb(233 214 171 / 24%);
             border-radius: 16px;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
         }
 
         .showroom-icon {
@@ -189,26 +189,54 @@
             height: 42px;
             flex: 0 0 42px;
             place-items: center;
-            color: #ecd9b8;
-            background: rgb(232 217 188 / 14%);
+            color: #f3d7a0;
+            background: rgb(217 160 91 / 20%);
+            border: 1px solid rgb(233 214 171 / 25%);
             border-radius: 12px;
         }
 
         .showroom-card small {
             display: block;
-            margin-bottom: 3px;
-            color: rgb(255 255 255 / 64%);
+            margin-bottom: 2px;
+            color: rgb(255 255 255 / 66%);
             font-size: 12px;
         }
 
         .showroom-card strong {
             font-size: 14px;
             font-weight: 600;
-            color: #f9f3e7;
+            color: #fbf5e9;
+        }
+
+        .brand-feature-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 410px;
+            margin-top: 14px;
+        }
+
+        .brand-feature-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgb(17 38 28 / 55%);
+            border: 1px solid rgb(233 214 171 / 22%);
+            backdrop-filter: blur(8px);
+            color: rgb(255 255 255 / 88%);
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .brand-feature-pill i {
+            color: var(--gold);
+            font-size: 11px;
         }
 
         .brand-footnote {
-            color: rgb(232 217 188 / 65%);
+            color: rgb(233 214 171 / 68%);
             font-size: 12px;
             letter-spacing: .04em;
         }
@@ -218,15 +246,23 @@
             min-height: 100vh;
             flex-direction: column;
             justify-content: center;
-            padding: 44px 56px;
-            background: #fff;
+            padding: 36px 48px;
+            background:
+                radial-gradient(circle at 92% 8%, rgb(233 214 171 / 26%) 0%, transparent 42%),
+                radial-gradient(circle at 8% 92%, rgb(30 68 51 / 5%) 0%, transparent 40%),
+                #fdfcf9;
+        }
+
+        .login-form-wrap {
+            width: min(100%, 456px);
+            margin: 0 auto;
         }
 
         .panel-topbar {
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .lang-switch {
@@ -234,9 +270,10 @@
             align-items: center;
             gap: 2px;
             padding: 3px;
-            background: #f2f5f2;
-            border: 1px solid #e3e9e4;
+            background: #ffffff;
+            border: 1px solid #e6dfd1;
             border-radius: 999px;
+            box-shadow: 0 2px 8px rgb(24 36 28 / 4%);
         }
 
         .lang-pill {
@@ -259,16 +296,19 @@
         .lang-pill.active {
             color: #fff;
             background: var(--forest);
-            box-shadow: 0 2px 6px rgb(36 75 58 / 22%);
+            box-shadow: 0 2px 6px rgb(30 68 51 / 22%);
         }
 
-        .login-form-wrap {
-            width: min(100%, 410px);
-            margin: 0 auto;
+        .login-card-surface {
+            background: #ffffff;
+            border: 1px solid #ebe4d6;
+            border-radius: 22px;
+            padding: 34px 36px 30px;
+            box-shadow: 0 16px 42px rgb(24 38 30 / 6%);
         }
 
         .form-eyebrow {
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             color: var(--forest);
             font-size: 11px;
             font-weight: 700;
@@ -279,7 +319,7 @@
         .form-heading {
             margin-bottom: 8px;
             font-family: Georgia, "Times New Roman", "Noto Sans Khmer", serif;
-            font-size: 36px;
+            font-size: 34px;
             font-weight: 400;
             letter-spacing: -.03em;
             color: var(--ink);
@@ -287,27 +327,27 @@
 
         html[lang="km"] .form-heading {
             font-family: "Noto Sans Khmer", sans-serif;
-            font-size: 28px;
+            font-size: 26px;
             font-weight: 700;
             letter-spacing: 0;
         }
 
         .form-intro {
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             color: var(--muted);
-            font-size: 14px;
+            font-size: 13.8px;
             line-height: 1.65;
         }
 
         .role-switch {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 5px;
+            gap: 6px;
             margin-bottom: 10px;
             padding: 5px;
-            background: #f0f3f0;
-            border: 1px solid #e4eae4;
-            border-radius: 12px;
+            background: #f4f1ea;
+            border: 1px solid #e7e0d2;
+            border-radius: 13px;
         }
 
         .role-option {
@@ -315,15 +355,16 @@
             min-height: 42px;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 7px;
             padding: 9px 12px;
-            color: #5e6b62;
+            color: #5d6961;
+            border: 1px solid transparent;
             border-radius: 9px;
             font-size: 13px;
             font-weight: 600;
             text-align: center;
             text-decoration: none;
-            transition: color .18s ease, background-color .18s ease, box-shadow .18s ease;
+            transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
         }
 
         .role-option:hover {
@@ -337,18 +378,23 @@
 
         .role-option.active {
             color: var(--forest);
-            background: #fff;
-            box-shadow: 0 2px 6px rgb(23 39 32 / 10%);
+            background: #ffffff;
+            border-color: rgb(217 160 91 / 45%);
+            box-shadow: 0 3px 10px rgb(23 39 32 / 8%);
+        }
+
+        .role-option.active i {
+            color: #b87c2a;
         }
 
         .role-hint {
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             padding: 9px 13px;
             background: var(--cream-soft);
-            border: 1px solid rgb(215 200 170 / 55%);
+            border: 1px solid rgb(217 160 91 / 34%);
             border-radius: 10px;
             color: #493f2c;
             font-size: 12px;
@@ -356,6 +402,45 @@
 
         .role-hint i {
             color: var(--forest);
+        }
+
+        .demo-fill-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+            padding: 8px 11px;
+            border-radius: 10px;
+            background: #f4f8f5;
+            border: 1px dashed #c6d9cd;
+            font-size: 11.5px;
+        }
+
+        .demo-fill-label {
+            color: #496052;
+            font-weight: 600;
+            margin-right: 2px;
+        }
+
+        .demo-fill-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid #c9dcd0;
+            background: #ffffff;
+            color: var(--forest);
+            font-size: 11.5px;
+            font-weight: 600;
+            transition: all .15s ease;
+        }
+
+        .demo-fill-pill:hover {
+            background: var(--forest);
+            border-color: var(--forest);
+            color: #f9eed4;
         }
 
         .notice-banner {
@@ -383,60 +468,65 @@
             font-weight: 600;
         }
 
-        .form-control {
-            min-height: 50px;
-            padding: 12px 14px;
-            border-color: #dce3dd;
-            border-radius: 10px;
-            color: var(--ink);
-            font-size: 14.5px;
-            transition: border-color .18s ease, box-shadow .18s ease;
-        }
-
-        .form-control::placeholder {
-            color: #9ba59e;
-        }
-
-        .form-control:focus {
-            border-color: #5b876a;
-            box-shadow: 0 0 0 4px rgb(36 75 58 / 12%);
-        }
-
-        .form-control.is-invalid {
-            border-color: #dc3545;
-            background-image: none;
-        }
-
-        .form-control.is-invalid:focus {
-            border-color: #dc3545;
-            box-shadow: 0 0 0 4px rgb(220 53 69 / 12%);
-        }
-
+        .input-field-wrap,
         .password-field {
             display: flex;
             min-height: 50px;
             align-items: center;
             overflow: hidden;
             background: #fff;
-            border: 1px solid #dce3dd;
-            border-radius: 10px;
+            border: 1px solid #dce2dc;
+            border-radius: 11px;
             transition: border-color .18s ease, box-shadow .18s ease;
         }
 
+        .input-field-wrap:focus-within,
         .password-field:focus-within {
-            border-color: #5b876a;
-            box-shadow: 0 0 0 4px rgb(36 75 58 / 12%);
+            border-color: var(--forest);
+            box-shadow: 0 0 0 4px rgb(30 68 51 / 11%);
         }
 
+        .input-field-wrap.has-error,
+        .input-field-wrap.has-error:focus-within,
         .password-field.has-error,
         .password-field.has-error:focus-within {
             border-color: #dc3545;
-            box-shadow: 0 0 0 4px rgb(220 53 69 / 12%);
+            box-shadow: 0 0 0 4px rgb(220 53 69 / 11%);
         }
 
-        .password-field .form-control,
-        .password-field .form-control:focus,
-        .password-field .form-control.is-invalid {
+        .field-leading-icon {
+            display: inline-grid;
+            width: 42px;
+            flex: 0 0 42px;
+            place-items: center;
+            color: #87928b;
+            font-size: 14px;
+            pointer-events: none;
+            transition: color .15s ease;
+        }
+
+        .input-field-wrap:focus-within .field-leading-icon,
+        .password-field:focus-within .field-leading-icon {
+            color: var(--forest);
+        }
+
+        .form-control {
+            min-height: 48px;
+            padding: 12px 14px 12px 2px;
+            border: 0;
+            border-radius: 0;
+            color: var(--ink);
+            font-size: 14.5px;
+            background: transparent;
+        }
+
+        .form-control::placeholder {
+            color: #9ba59e;
+        }
+
+        .form-control:focus,
+        .form-control.is-invalid,
+        .form-control.is-invalid:focus {
             min-width: 0;
             border: 0;
             background-image: none;
@@ -446,14 +536,14 @@
 
         .password-toggle {
             display: inline-grid;
-            width: 48px;
-            min-width: 48px;
+            width: 46px;
+            min-width: 46px;
             height: 48px;
             place-items: center;
             color: #6c7770;
             background: transparent;
             border: 0;
-            border-radius: 0 9px 9px 0;
+            border-radius: 0 10px 10px 0;
             transition: color .15s ease, background-color .15s ease;
         }
 
@@ -466,6 +556,20 @@
         .password-toggle:focus-visible {
             outline: 2px solid #5b876a;
             outline-offset: -4px;
+        }
+
+        .caps-lock-hint {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: #fef6e4;
+            border: 1px solid #eed29a;
+            color: #8a5609;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .invalid-feedback {
@@ -487,7 +591,7 @@
 
         .form-check-input:focus {
             border-color: var(--forest);
-            box-shadow: 0 0 0 3px rgb(36 75 58 / 16%);
+            box-shadow: 0 0 0 3px rgb(30 68 51 / 16%);
         }
 
         .form-check-label {
@@ -498,24 +602,24 @@
         }
 
         .btn-login {
-            min-height: 52px;
+            min-height: 50px;
             color: #fff;
             background: var(--forest);
-            border: 1px solid var(--forest);
+            border: 1.5px solid var(--forest);
             border-radius: 11px;
             font-size: 14.5px;
             font-weight: 600;
             letter-spacing: .01em;
-            transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+            transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
         }
 
         .btn-login:hover,
         .btn-login:focus-visible {
-            color: #fff;
+            color: #f9eed4;
             background: var(--forest-hover);
-            border-color: var(--forest-hover);
+            border-color: var(--gold);
             transform: translateY(-1px);
-            box-shadow: 0 10px 22px rgb(23 39 32 / 16%);
+            box-shadow: 0 10px 22px rgb(23 39 32 / 18%);
         }
 
         .btn-login:disabled {
@@ -545,7 +649,7 @@
             align-items: center;
             justify-content: center;
             gap: 7px;
-            margin-top: 30px;
+            margin-top: 22px;
             color: #7d8880;
             font-size: 11.5px;
         }
@@ -556,15 +660,6 @@
 
         /* Tablet layout (768px - 991.98px) */
         @media (max-width: 991.98px) {
-            .login-shell {
-                padding: 0;
-            }
-
-            .login-frame {
-                max-width: none;
-                min-height: 100vh;
-            }
-
             .brand-content {
                 min-height: auto;
                 padding: 32px 36px;
@@ -594,29 +689,24 @@
 
             .form-panel {
                 min-height: auto;
-                padding: 36px 40px 42px;
+                padding: 32px 32px 42px;
             }
         }
 
         /* Mobile layout (< 768px) */
         @media (max-width: 767.98px) {
             .login-shell {
-                padding: 0;
-                background: #fff;
+                background: #fdfcf9;
                 align-items: stretch !important;
-            }
-
-            .login-frame {
-                width: 100%;
-                min-height: 100vh;
-                border: 0;
-                border-radius: 0;
-                box-shadow: none;
             }
 
             .brand-content {
                 padding: 24px 22px 26px;
                 gap: 14px;
+            }
+
+            .brand-logo-img {
+                width: 196px;
             }
 
             .brand-copy {
@@ -629,21 +719,27 @@
             }
 
             .brand-copy p,
-            .showroom-card {
+            .showroom-card,
+            .brand-feature-pills {
                 display: none;
             }
 
             .form-panel {
-                padding: 24px 20px 34px;
+                padding: 20px 16px 32px;
                 justify-content: flex-start;
             }
 
+            .login-card-surface {
+                padding: 24px 20px 22px;
+                border-radius: 18px;
+            }
+
             .panel-topbar {
-                margin-bottom: 16px;
+                margin-bottom: 14px;
             }
 
             .form-heading {
-                font-size: 30px;
+                font-size: 28px;
             }
 
             .form-control {
@@ -669,15 +765,18 @@
     </style>
 </head>
 <body>
-    @php($activeRole = old('role', $role))
+    @php
+        $activeRole = old('role', $role);
+        $demoAccounts = $localDemoAccounts ?? [];
+    @endphp
     <main class="login-shell d-flex align-items-center justify-content-center">
         <div class="login-frame row g-0">
             <aside class="brand-panel col-lg-5" aria-label="{{ __('auth_ui.brand_name') }}">
                 <div class="brand-content">
                     <div class="d-flex align-items-center justify-content-between gap-2">
-                        <a href="{{ route('landing') }}" class="d-inline-flex align-items-center gap-3 text-white text-decoration-none">
-                            <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-couch"></i></span>
-                            <span class="brand-name">{{ __('auth_ui.brand_name') }}</span>
+                        <a href="{{ route('login') }}" class="d-inline-flex align-items-center text-white text-decoration-none">
+                            <img src="{{ asset('images/brand-logo-light.png') }}?v=2" alt="{{ __('auth_ui.brand_name') }}" class="brand-logo-img">
+                            <span class="visually-hidden">{{ __('auth_ui.brand_name') }}</span>
                         </a>
                     </div>
 
@@ -690,6 +789,21 @@
                             <span>
                                 <small>{{ __('auth_ui.showroom_card_small') }}</small>
                                 <strong>{{ __('auth_ui.showroom_card_strong') }}</strong>
+                            </span>
+                        </div>
+
+                        <div class="brand-feature-pills">
+                            <span class="brand-feature-pill">
+                                <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                                <span>{{ __('auth_ui.brand_pill_pos') }}</span>
+                            </span>
+                            <span class="brand-feature-pill">
+                                <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+                                <span>{{ __('auth_ui.brand_pill_stock') }}</span>
+                            </span>
+                            <span class="brand-feature-pill">
+                                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                                <span>{{ __('auth_ui.brand_pill_2fa') }}</span>
                             </span>
                         </div>
                     </div>
@@ -719,180 +833,214 @@
                         </nav>
                     </div>
 
-                    <div class="form-eyebrow">{{ __('auth_ui.form_eyebrow') }}</div>
-                    <h1 id="login-heading" class="form-heading">{{ __('auth_ui.welcome_back') }}</h1>
-                    <p class="form-intro">{{ __('auth_ui.form_intro') }}</p>
+                    <div class="login-card-surface">
+                        <div class="form-eyebrow">{{ __('auth_ui.form_eyebrow') }}</div>
+                        <h1 id="login-heading" class="form-heading">{{ __('auth_ui.welcome_back') }}</h1>
+                        <p class="form-intro">{{ __('auth_ui.form_intro') }}</p>
 
-                    <nav class="role-switch" aria-label="{{ __('auth_ui.choose_account_type') }}">
-                        <a href="{{ route('login', ['role' => 'admin']) }}"
-                           data-role-option="admin"
-                           class="role-option {{ $activeRole === 'admin' ? 'active' : '' }}"
-                           @if ($activeRole === 'admin') aria-current="page" @endif>
-                            <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-                            <span>{{ __('auth_ui.role_admin') }}</span>
-                        </a>
-                        <a href="{{ route('login', ['role' => 'cashier']) }}"
-                           data-role-option="cashier"
-                           class="role-option {{ $activeRole === 'cashier' ? 'active' : '' }}"
-                           @if ($activeRole === 'cashier') aria-current="page" @endif>
-                            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
-                            <span>{{ __('auth_ui.role_cashier') }}</span>
-                        </a>
-                    </nav>
+                        <nav class="role-switch" aria-label="{{ __('auth_ui.choose_account_type') }}">
+                            <a href="{{ route('login', ['role' => 'admin']) }}"
+                               data-role-option="admin"
+                               class="role-option {{ $activeRole === 'admin' ? 'active' : '' }}"
+                               @if ($activeRole === 'admin') aria-current="page" @endif>
+                                <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                                <span>{{ __('auth_ui.role_admin') }}</span>
+                            </a>
+                            <a href="{{ route('login', ['role' => 'cashier']) }}"
+                               data-role-option="cashier"
+                               class="role-option {{ $activeRole === 'cashier' ? 'active' : '' }}"
+                               @if ($activeRole === 'cashier') aria-current="page" @endif>
+                                <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+                                <span>{{ __('auth_ui.role_cashier') }}</span>
+                            </a>
+                        </nav>
 
-                    <div id="role-hint"
-                         class="role-hint"
-                         data-admin-hint="{{ __('auth_ui.role_admin_hint') }}"
-                         data-cashier-hint="{{ __('auth_ui.role_cashier_hint') }}"
-                         aria-live="polite">
-                        <i id="role-hint-icon"
-                           class="fa-solid {{ $activeRole === 'admin' ? 'fa-shield-halved' : 'fa-store' }}"
-                           aria-hidden="true"></i>
-                        <span id="role-hint-text">
-                            {{ $activeRole === 'admin' ? __('auth_ui.role_admin_hint') : __('auth_ui.role_cashier_hint') }}
-                        </span>
-                    </div>
-
-                    @if (session('status') || session('success'))
-                        <div class="alert notice-banner notice-success alert-dismissible fade show mb-4" role="status" aria-live="polite">
-                            <div class="d-flex align-items-start gap-2">
-                                <i class="fa-solid fa-circle-check mt-1" aria-hidden="true"></i>
-                                <span>{{ session('status') ?? session('success') }}</span>
-                            </div>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        <div id="role-hint"
+                             class="role-hint"
+                             data-admin-hint="{{ __('auth_ui.role_admin_hint') }}"
+                             data-cashier-hint="{{ __('auth_ui.role_cashier_hint') }}"
+                             aria-live="polite">
+                            <i id="role-hint-icon"
+                               class="fa-solid {{ $activeRole === 'admin' ? 'fa-shield-halved' : 'fa-store' }}"
+                               aria-hidden="true"></i>
+                            <span id="role-hint-text">
+                                {{ $activeRole === 'admin' ? __('auth_ui.role_admin_hint') : __('auth_ui.role_cashier_hint') }}
+                            </span>
                         </div>
-                    @endif
 
-                    @if (session('error') || $errors->any())
-                        <div class="alert notice-banner notice-error alert-dismissible fade show mb-4" role="alert" aria-live="assertive">
-                            <div class="d-flex align-items-start gap-2">
-                                <i class="fa-solid fa-circle-exclamation mt-1" aria-hidden="true"></i>
-                                <div>
-                                    <strong class="d-block mb-1">{{ __('auth_ui.login_failed_title') }}</strong>
-                                    <span>{{ session('error') ?? $errors->first() }}</span>
+                        @if (! empty($demoAccounts))
+                            <div id="local-demo-bar" class="demo-fill-bar">
+                                <span class="demo-fill-label">
+                                    <i class="fa-solid fa-wand-magic-sparkles me-1" aria-hidden="true"></i>{{ __('auth_ui.demo_quick_fill_label') }}
+                                </span>
+                                @if (! empty($demoAccounts['admin']))
+                                    <button type="button"
+                                            class="demo-fill-pill js-demo-fill"
+                                            data-demo-role="admin"
+                                            data-demo-email="{{ $demoAccounts['admin'] }}">
+                                        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                                        <span>{{ __('auth_ui.demo_fill_admin') }}</span>
+                                    </button>
+                                @endif
+                                @if (! empty($demoAccounts['cashier']))
+                                    <button type="button"
+                                            class="demo-fill-pill js-demo-fill"
+                                            data-demo-role="cashier"
+                                            data-demo-email="{{ $demoAccounts['cashier'] }}">
+                                        <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+                                        <span>{{ __('auth_ui.demo_fill_cashier') }}</span>
+                                    </button>
+                                @endif
+                            </div>
+                        @endif
+
+                        @if (session('status') || session('success'))
+                            <div class="alert notice-banner notice-success alert-dismissible fade show mb-4" role="status" aria-live="polite">
+                                <div class="d-flex align-items-start gap-2">
+                                    <i class="fa-solid fa-circle-check mt-1" aria-hidden="true"></i>
+                                    <span>{{ session('status') ?? session('success') }}</span>
+                                </div>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        @endif
+
+                        @if (session('error') || $errors->any())
+                            <div class="alert notice-banner notice-error alert-dismissible fade show mb-4" role="alert" aria-live="assertive">
+                                <div class="d-flex align-items-start gap-2">
+                                    <i class="fa-solid fa-circle-exclamation mt-1" aria-hidden="true"></i>
+                                    <div>
+                                        <strong class="d-block mb-1">{{ __('auth_ui.login_failed_title') }}</strong>
+                                        <span>{{ session('error') ?? $errors->first() }}</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        @endif
+
+                        <form id="login-form"
+                              action="{{ route('login.store') }}"
+                              method="POST"
+                              data-email-required="{{ __('auth_ui.validation_email_required') }}"
+                              data-email-invalid="{{ __('auth_ui.validation_email_invalid') }}"
+                              data-password-required="{{ __('auth_ui.validation_password_required') }}">
+                            @csrf
+                            <input id="role-input" type="hidden" name="role" value="{{ $activeRole }}">
+                            @error('role')
+                                <div class="text-danger small mb-3" role="alert">{{ $message }}</div>
+                            @enderror
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">{{ __('auth_ui.email_label') }}</label>
+                                <div id="email-field-wrap" class="input-field-wrap @error('email') has-error @enderror">
+                                    <span class="field-leading-icon" aria-hidden="true">
+                                        <i class="fa-regular fa-envelope"></i>
+                                    </span>
+                                    <input
+                                        id="email"
+                                        name="email"
+                                        type="email"
+                                        inputmode="email"
+                                        spellcheck="false"
+                                        value="{{ old('email') }}"
+                                        placeholder="{{ __('auth_ui.email_placeholder') }}"
+                                        required
+                                        autofocus
+                                        autocomplete="username"
+                                        aria-required="true"
+                                        aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
+                                        aria-describedby="email-error"
+                                        class="form-control @error('email') is-invalid @enderror"
+                                    >
+                                </div>
+                                <div id="email-error" class="invalid-feedback @error('email') d-block @enderror" role="alert">
+                                    @error('email'){{ $message }}@enderror
                                 </div>
                             </div>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    @endif
 
-                    <form id="login-form"
-                          action="{{ route('login.store') }}"
-                          method="POST"
-                          data-email-required="{{ __('auth_ui.validation_email_required') }}"
-                          data-email-invalid="{{ __('auth_ui.validation_email_invalid') }}"
-                          data-password-required="{{ __('auth_ui.validation_password_required') }}">
-                        @csrf
-                        <input id="role-input" type="hidden" name="role" value="{{ $activeRole }}">
-                        @error('role')
-                            <div class="text-danger small mb-3" role="alert">{{ $message }}</div>
-                        @enderror
-
-                        <div class="mb-3">
-                            <label for="email" class="form-label">{{ __('auth_ui.email_label') }}</label>
-                            <input
-                                id="email"
-                                name="email"
-                                type="email"
-                                inputmode="email"
-                                spellcheck="false"
-                                value="{{ old('email') }}"
-                                placeholder="{{ __('auth_ui.email_placeholder') }}"
-                                required
-                                autofocus
-                                autocomplete="username"
-                                aria-required="true"
-                                aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
-                                aria-describedby="email-error"
-                                class="form-control @error('email') is-invalid @enderror"
-                            >
-                            <div id="email-error" class="invalid-feedback @error('email') d-block @enderror" role="alert">
-                                @error('email'){{ $message }}@enderror
+                            <div class="mb-3">
+                                <label for="password" class="form-label">{{ __('auth_ui.password_label') }}</label>
+                                <div id="password-field-wrap" class="password-field @error('password') has-error @enderror">
+                                    <span class="field-leading-icon" aria-hidden="true">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </span>
+                                    <input
+                                        id="password"
+                                        name="password"
+                                        type="password"
+                                        placeholder="{{ __('auth_ui.password_placeholder') }}"
+                                        required
+                                        autocomplete="current-password"
+                                        aria-required="true"
+                                        aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
+                                        aria-describedby="password-error"
+                                        class="form-control @error('password') is-invalid @enderror"
+                                    >
+                                    <button
+                                        id="toggle-password"
+                                        type="button"
+                                        class="password-toggle"
+                                        aria-label="{{ __('auth_ui.show_password') }}"
+                                        title="{{ __('auth_ui.show_password') }}"
+                                        aria-controls="password"
+                                        aria-pressed="false"
+                                        data-show-label="{{ __('auth_ui.show_password') }}"
+                                        data-hide-label="{{ __('auth_ui.hide_password') }}"
+                                    >
+                                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <div id="caps-lock-warning" class="caps-lock-hint d-none" role="status" aria-live="polite">
+                                    <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
+                                    <span>{{ __('auth_ui.caps_lock_warning') }}</span>
+                                </div>
+                                <div id="password-error" class="invalid-feedback @error('password') d-block @enderror" role="alert">
+                                    @error('password'){{ $message }}@enderror
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="mb-3">
-                            <label for="password" class="form-label">{{ __('auth_ui.password_label') }}</label>
-                            <div id="password-field-wrap" class="password-field @error('password') has-error @enderror">
-                                <input
-                                    id="password"
-                                    name="password"
-                                    type="password"
-                                    placeholder="{{ __('auth_ui.password_placeholder') }}"
-                                    required
-                                    autocomplete="current-password"
-                                    aria-required="true"
-                                    aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
-                                    aria-describedby="password-error"
-                                    class="form-control @error('password') is-invalid @enderror"
-                                >
-                                <button
-                                    id="toggle-password"
-                                    type="button"
-                                    class="password-toggle"
-                                    aria-label="{{ __('auth_ui.show_password') }}"
-                                    title="{{ __('auth_ui.show_password') }}"
-                                    aria-controls="password"
-                                    aria-pressed="false"
-                                    data-show-label="{{ __('auth_ui.show_password') }}"
-                                    data-hide-label="{{ __('auth_ui.hide_password') }}"
-                                >
-                                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
-                                </button>
+                            <div class="remember-row d-flex align-items-center justify-content-between mb-4">
+                                <div class="form-check">
+                                    <input id="remember"
+                                           name="remember"
+                                           type="checkbox"
+                                           value="1"
+                                           class="form-check-input"
+                                           @checked(old('remember'))>
+                                    <label for="remember" class="form-check-label">{{ __('auth_ui.remember_me') }}</label>
+                                </div>
+                                <a id="forgot-password-link"
+                                   href="{{ route('password.request', ['role' => $activeRole]) }}"
+                                   data-base-href="{{ route('password.request') }}"
+                                   class="back-link fw-medium">{{ __('auth_ui.forgot_password_link') }}</a>
                             </div>
-                            <div id="password-error" class="invalid-feedback @error('password') d-block @enderror" role="alert">
-                                @error('password'){{ $message }}@enderror
+
+                            <button id="login-submit"
+                                    type="submit"
+                                    class="btn btn-login w-100 d-inline-flex align-items-center justify-content-center gap-2"
+                                    data-default-label="{{ __('auth_ui.sign_in_button') }}"
+                                    data-loading-label="{{ __('auth_ui.signing_in_button') }}">
+                                <span id="login-spinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                <span id="login-btn-text">{{ __('auth_ui.sign_in_button') }}</span>
+                                <i id="login-btn-arrow" class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+
+                            <div id="admin-register-cta"
+                                 class="text-center mt-3 pt-3 border-top {{ $activeRole === 'admin' ? '' : 'd-none' }}">
+                                <span class="text-muted small">{{ __('auth_ui.no_admin_account') }}</span>
+                                <a href="{{ route('register.admin') }}" class="back-link fw-semibold ms-1" style="color: var(--forest);">
+                                    <i class="fa-solid fa-user-shield me-1" aria-hidden="true"></i>{{ __('auth_ui.register_admin_link') }}
+                                </a>
                             </div>
-                        </div>
 
-                        <div class="remember-row d-flex align-items-center justify-content-between mb-4">
-                            <div class="form-check">
-                                <input id="remember"
-                                       name="remember"
-                                       type="checkbox"
-                                       value="1"
-                                       class="form-check-input"
-                                       @checked(old('remember'))>
-                                <label for="remember" class="form-check-label">{{ __('auth_ui.remember_me') }}</label>
+                            <div id="cashier-register-cta"
+                                 class="text-center mt-3 pt-3 border-top {{ $activeRole === 'cashier' ? '' : 'd-none' }}">
+                                <span class="text-muted small">{{ __('auth_ui.no_cashier_account') }}</span>
+                                <a href="{{ route('register') }}" class="back-link fw-semibold ms-1" style="color: var(--forest);">
+                                    <i class="fa-solid fa-user-plus me-1" aria-hidden="true"></i>{{ __('auth_ui.register_cashier_link') }}
+                                </a>
                             </div>
-                            <a id="forgot-password-link"
-                               href="{{ route('password.request', ['role' => $activeRole]) }}"
-                               data-base-href="{{ route('password.request') }}"
-                               class="back-link fw-medium">{{ __('auth_ui.forgot_password_link') }}</a>
-                        </div>
-
-                        <button id="login-submit"
-                                type="submit"
-                                class="btn btn-login w-100 d-inline-flex align-items-center justify-content-center gap-2"
-                                data-default-label="{{ __('auth_ui.sign_in_button') }}"
-                                data-loading-label="{{ __('auth_ui.signing_in_button') }}">
-                            <span id="login-spinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
-                            <span id="login-btn-text">{{ __('auth_ui.sign_in_button') }}</span>
-                            <i id="login-btn-arrow" class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </button>
-
-                        <div id="admin-register-cta"
-                             class="text-center mt-3 pt-3 border-top {{ $activeRole === 'admin' ? '' : 'd-none' }}">
-                            <span class="text-muted small">{{ __('auth_ui.no_admin_account') }}</span>
-                            <a href="{{ route('register.admin') }}" class="back-link fw-semibold ms-1" style="color: var(--forest);">
-                                <i class="fa-solid fa-user-shield me-1" aria-hidden="true"></i>{{ __('auth_ui.register_admin_link') }}
-                            </a>
-                        </div>
-
-                        <div id="cashier-register-cta"
-                             class="text-center mt-3 pt-3 border-top {{ $activeRole === 'cashier' ? '' : 'd-none' }}">
-                            <span class="text-muted small">{{ __('auth_ui.no_cashier_account') }}</span>
-                            <a href="{{ route('register') }}" class="back-link fw-semibold ms-1" style="color: var(--forest);">
-                                <i class="fa-solid fa-user-plus me-1" aria-hidden="true"></i>{{ __('auth_ui.register_cashier_link') }}
-                            </a>
-                        </div>
-
-                        <div class="text-center mt-3">
-                            <a href="{{ route('landing') }}" class="back-link">
-                                <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i> {{ __('auth_ui.back_to_home') }}
-                            </a>
-                        </div>
-                    </form>
+                        </form>
+                    </div>
 
                     <div class="secure-note">
                         <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
@@ -908,11 +1056,13 @@
         (() => {
             const form = document.getElementById('login-form');
             const emailInput = document.getElementById('email');
+            const emailFieldWrap = document.getElementById('email-field-wrap');
             const emailError = document.getElementById('email-error');
             const passwordInput = document.getElementById('password');
             const passwordFieldWrap = document.getElementById('password-field-wrap');
             const passwordError = document.getElementById('password-error');
             const passwordToggle = document.getElementById('toggle-password');
+            const capsLockWarning = document.getElementById('caps-lock-warning');
             const roleInput = document.getElementById('role-input');
             const roleOptions = document.querySelectorAll('[data-role-option]');
             const roleHint = document.getElementById('role-hint');
@@ -930,7 +1080,7 @@
                 form.noValidate = true;
             }
 
-            // Show / Hide Password
+            // Show / Hide Password & Caps Lock Detection
             if (passwordInput && passwordToggle) {
                 passwordToggle.addEventListener('click', () => {
                     const isVisible = passwordInput.type === 'text';
@@ -948,62 +1098,23 @@
                 });
             }
 
-            // Interactive Role Switcher (preserves typed credentials & works progressively)
-            roleOptions.forEach((option) => {
-                option.addEventListener('click', (event) => {
-                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            if (passwordInput && capsLockWarning) {
+                const syncCapsLock = (event) => {
+                    if (typeof event.getModifierState !== 'function') {
                         return;
                     }
-                    event.preventDefault();
-                    const selectedRole = option.dataset.roleOption;
-                    if (!selectedRole || !roleInput) {
-                        return;
-                    }
+                    capsLockWarning.classList.toggle('d-none', !event.getModifierState('CapsLock'));
+                };
+                passwordInput.addEventListener('keydown', syncCapsLock);
+                passwordInput.addEventListener('keyup', syncCapsLock);
+                passwordInput.addEventListener('blur', () => capsLockWarning.classList.add('d-none'));
+            }
 
-                    roleInput.value = selectedRole;
-                    roleOptions.forEach((item) => {
-                        const isActive = item.dataset.roleOption === selectedRole;
-                        item.classList.toggle('active', isActive);
-                        if (isActive) {
-                            item.setAttribute('aria-current', 'page');
-                        } else {
-                            item.removeAttribute('aria-current');
-                        }
-                    });
-
-                    if (roleHint && roleHintText && roleHintIcon) {
-                        const isAdmin = selectedRole === 'admin';
-                        roleHintText.textContent = isAdmin
-                            ? roleHint.dataset.adminHint
-                            : roleHint.dataset.cashierHint;
-                        roleHintIcon.className = isAdmin
-                            ? 'fa-solid fa-shield-halved'
-                            : 'fa-solid fa-store';
-                    }
-
-                    if (forgotLink && forgotLink.dataset.baseHref) {
-                        const forgotUrl = new URL(forgotLink.dataset.baseHref, window.location.origin);
-                        forgotUrl.searchParams.set('role', selectedRole);
-                        forgotLink.href = forgotUrl.toString();
-                    }
-
-                    if (adminRegisterCta) {
-                        adminRegisterCta.classList.toggle('d-none', selectedRole !== 'admin');
-                    }
-
-                    if (cashierRegisterCta) {
-                        cashierRegisterCta.classList.toggle('d-none', selectedRole !== 'cashier');
-                    }
-
-                    const nextUrl = new URL(option.href, window.location.origin);
-                    window.history.replaceState({}, '', nextUrl);
-                });
-            });
-
-            // Inline Email & Password Validation
+            // Inline Email & Password Validation (never scold on premature blur of untouched empty autofocus input)
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
             let emailTouched = false;
             let passwordTouched = false;
+            let submitAttempted = false;
 
             const setFieldError = (input, errorNode, message, wrapper = null) => {
                 const hasError = message !== '';
@@ -1023,12 +1134,12 @@
                 }
                 const value = emailInput.value.trim();
                 if (value === '') {
-                    return setFieldError(emailInput, emailError, form.dataset.emailRequired || '');
+                    return setFieldError(emailInput, emailError, form.dataset.emailRequired || '', emailFieldWrap);
                 }
                 if (!emailPattern.test(value)) {
-                    return setFieldError(emailInput, emailError, form.dataset.emailInvalid || '');
+                    return setFieldError(emailInput, emailError, form.dataset.emailInvalid || '', emailFieldWrap);
                 }
-                return setFieldError(emailInput, emailError, '');
+                return setFieldError(emailInput, emailError, '', emailFieldWrap);
             };
 
             const validatePassword = () => {
@@ -1041,10 +1152,87 @@
                 return setFieldError(passwordInput, passwordError, '', passwordFieldWrap);
             };
 
+            const applyRoleSelection = (selectedRole, targetHref = null) => {
+                if (!selectedRole || !roleInput) {
+                    return;
+                }
+                roleInput.value = selectedRole;
+                roleOptions.forEach((item) => {
+                    const isActive = item.dataset.roleOption === selectedRole;
+                    item.classList.toggle('active', isActive);
+                    if (isActive) {
+                        item.setAttribute('aria-current', 'page');
+                    } else {
+                        item.removeAttribute('aria-current');
+                    }
+                });
+
+                if (roleHint && roleHintText && roleHintIcon) {
+                    const isAdmin = selectedRole === 'admin';
+                    roleHintText.textContent = isAdmin
+                        ? roleHint.dataset.adminHint
+                        : roleHint.dataset.cashierHint;
+                    roleHintIcon.className = isAdmin
+                        ? 'fa-solid fa-shield-halved'
+                        : 'fa-solid fa-store';
+                }
+
+                if (forgotLink && forgotLink.dataset.baseHref) {
+                    const forgotUrl = new URL(forgotLink.dataset.baseHref, window.location.origin);
+                    forgotUrl.searchParams.set('role', selectedRole);
+                    forgotLink.href = forgotUrl.toString();
+                }
+
+                if (adminRegisterCta) {
+                    adminRegisterCta.classList.toggle('d-none', selectedRole !== 'admin');
+                }
+
+                if (cashierRegisterCta) {
+                    cashierRegisterCta.classList.toggle('d-none', selectedRole !== 'cashier');
+                }
+
+                if (targetHref) {
+                    const nextUrl = new URL(targetHref, window.location.origin);
+                    window.history.replaceState({}, '', nextUrl);
+                }
+            };
+
+            // Interactive Role Switcher
+            roleOptions.forEach((option) => {
+                option.addEventListener('click', (event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                        return;
+                    }
+                    event.preventDefault();
+                    applyRoleSelection(option.dataset.roleOption, option.href);
+                });
+            });
+
+            // Local Development Quick Demo Account Fill
+            document.querySelectorAll('.js-demo-fill').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const demoRole = btn.dataset.demoRole || 'admin';
+                    const demoEmail = btn.dataset.demoEmail || '';
+                    const matchingOption = document.querySelector(`[data-role-option="${demoRole}"]`);
+                    applyRoleSelection(demoRole, matchingOption?.href || null);
+
+                    if (emailInput && demoEmail !== '') {
+                        emailInput.value = demoEmail;
+                        if (emailError) {
+                            setFieldError(emailInput, emailError, '', emailFieldWrap);
+                        }
+                        passwordInput?.focus();
+                    }
+                });
+            });
+
             if (emailInput) {
                 emailInput.addEventListener('blur', () => {
-                    emailTouched = true;
-                    validateEmail();
+                    const hasTypedValue = emailInput.value.trim() !== '';
+                    if (hasTypedValue || submitAttempted || emailInput.classList.contains('is-invalid')) {
+                        emailTouched = true;
+                        validateEmail();
+                    }
                 });
                 emailInput.addEventListener('input', () => {
                     if (emailTouched || emailInput.classList.contains('is-invalid')) {
@@ -1055,8 +1243,10 @@
 
             if (passwordInput) {
                 passwordInput.addEventListener('blur', () => {
-                    passwordTouched = true;
-                    validatePassword();
+                    if (submitAttempted || passwordInput.classList.contains('is-invalid')) {
+                        passwordTouched = true;
+                        validatePassword();
+                    }
                 });
                 passwordInput.addEventListener('input', () => {
                     if (passwordTouched || passwordInput.classList.contains('is-invalid')) {
@@ -1082,6 +1272,7 @@
 
             if (form) {
                 form.addEventListener('submit', (event) => {
+                    submitAttempted = true;
                     emailTouched = true;
                     passwordTouched = true;
                     const isEmailValid = validateEmail();

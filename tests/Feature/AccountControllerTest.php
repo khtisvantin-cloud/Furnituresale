@@ -78,6 +78,7 @@ class AccountControllerTest extends TestCase
             ->put(route('account.update'), [
                 'name' => '  Updated Cashier  ',
                 'email' => '  UPDATED.Cashier@Example.COM ',
+                'phone' => '  012 345 678  ',
                 'role' => User::ROLE_ADMIN, // Must be ignored
                 'avatar' => $firstPhoto,
             ])
@@ -88,6 +89,7 @@ class AccountControllerTest extends TestCase
 
         $this->assertSame('Updated Cashier', $cashier->name);
         $this->assertSame('updated.cashier@example.com', $cashier->email);
+        $this->assertSame('012 345 678', $cashier->phone);
         $this->assertSame(User::ROLE_CASHIER, $cashier->role);
         $this->assertNotNull($cashier->avatar);
         $this->assertStringStartsWith('avatars/', $cashier->avatar);
@@ -97,6 +99,9 @@ class AccountControllerTest extends TestCase
 
         $this->get(route('account.edit'))
             ->assertOk()
+            ->assertSee('012 345 678')
+            ->assertSee('avatarDropzone', false)
+            ->assertSee('pwStrengthBox', false)
             ->assertSee($cashier->avatarUrl(), false);
 
         $this->get(route('showroom.index'))
@@ -107,6 +112,7 @@ class AccountControllerTest extends TestCase
         $this->actingAs($admin)
             ->get(route('staff.index'))
             ->assertOk()
+            ->assertSee('012 345 678')
             ->assertSee($cashier->avatarUrl(), false);
 
         $this->actingAs($cashier);

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,9 +19,24 @@ class AccountController extends Controller
 {
     public function edit(Request $request): View
     {
+        $user = $request->user();
+        $table = $user->getTable();
+        $joinedDate = null;
+
+        if (! empty($user->created_at)) {
+            try {
+                $joinedDate = CarbonImmutable::parse((string) $user->created_at)->format('M Y');
+            } catch (Throwable) {
+                $joinedDate = null;
+            }
+        }
+
         return view('account.edit', [
-            'user' => $request->user(),
-            'hasAvatarColumn' => Schema::hasColumn($request->user()->getTable(), 'avatar'),
+            'user' => $user,
+            'hasAvatarColumn' => Schema::hasColumn($table, 'avatar'),
+            'hasPhoneColumn' => Schema::hasColumn($table, 'phone'),
+            'salesCount' => Schema::hasTable('orders') ? $user->sales()->count() : 0,
+            'joinedDate' => $joinedDate,
         ]);
     }
 
@@ -37,6 +53,7 @@ class AccountController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'phone' => ['nullable', 'string', 'max:50'],
             'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
             'remove_avatar' => ['nullable', 'boolean'],
         ]);
@@ -60,6 +77,11 @@ class AccountController extends Controller
 
         $user->name = trim($data['name']);
         $user->email = $data['email'];
+
+        if (Schema::hasColumn($user->getTable(), 'phone')) {
+            $trimmedPhone = trim((string) ($data['phone'] ?? ''));
+            $user->phone = $trimmedPhone !== '' ? $trimmedPhone : null;
+        }
 
         try {
             $user->save();

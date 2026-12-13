@@ -56,7 +56,10 @@ Route::middleware('guest')->group(function (): void {
         ->name('password.update');
 });
 
-Route::view('/', 'landing')->name('landing');
+Route::get('/', fn () => auth()->check()
+    ? redirect()->route('showroom.index')
+    : redirect()->route('login')
+)->name('landing');
 
 Route::post('/logout', [AuthController::class, 'destroy'])->middleware('auth')->name('logout');
 
@@ -78,6 +81,8 @@ Route::middleware(['auth', 'two_factor'])->group(function (): void {
             ->name('showroom.show');
         Route::get('/showroom/inventory', [ShowroomController::class, 'inventory'])->name('showroom.inventory');
 
+        Route::get('/showroom/stock-movements/export', [StockMovementController::class, 'export'])
+            ->name('stock-movements.export');
         Route::get('/showroom/stock-movements', [StockMovementController::class, 'index'])
             ->name('stock-movements.index');
         Route::get('/showroom/reports/export', [ReportController::class, 'export'])->name('reports.export');

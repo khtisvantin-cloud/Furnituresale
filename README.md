@@ -1,4 +1,8 @@
-# 🛋️ ប្រព័ន្ធគ្រប់គ្រងការលក់គ្រឿងសង្ហារិម (FurnitureStore Management System)
+<p align="center">
+  <img src="public/images/brand-logo-banner.png" alt="FurnitureStore Logo" width="380">
+</p>
+
+# ប្រព័ន្ធគ្រប់គ្រងការលក់គ្រឿងសង្ហារិម (FurnitureStore Management System)
 
 ![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white)

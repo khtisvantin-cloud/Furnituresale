@@ -62,29 +62,34 @@
             align-items: center;
             flex: 1;
             min-width: 0;
-            gap: 11px;
-            padding: 4px 10px 22px;
+            gap: 10px;
+            padding: 2px 4px 18px;
             text-decoration: none;
             color: #fff;
         }
 
-        .sidebar-brand-mark {
-            display: inline-flex;
-            width: 36px;
-            height: 36px;
-            flex: 0 0 36px;
-            align-items: center;
-            justify-content: center;
-            background: var(--fs-cream);
-            color: #1c362a;
-            border-radius: 10px;
-            font-size: 16px;
+        .sidebar-brand-logo {
+            display: block;
+            width: 186px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            transition: opacity .18s ease, transform .18s ease;
         }
 
-        .sidebar-brand-title {
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: -.01em;
+        .sidebar-brand:hover .sidebar-brand-logo {
+            opacity: .94;
+            transform: translateY(-1px);
+        }
+
+        .sidebar-brand-icon {
+            display: none;
+            width: 40px;
+            height: 40px;
+            flex: 0 0 40px;
+            border-radius: 11px;
+            object-fit: contain;
+            box-shadow: 0 4px 12px rgb(0 0 0 / 18%);
         }
 
         .sidebar-header {
@@ -111,72 +116,210 @@
             background: rgb(255 255 255 / 16%);
         }
 
+        .sidebar-nav {
+            flex: 1 1 auto;
+            padding-bottom: 14px;
+        }
+
+        .sidebar-section-label {
+            display: block;
+            margin: 16px 14px 6px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: rgb(233 214 171 / 55%);
+        }
+
+        .sidebar-section-label:first-child {
+            margin-top: 4px;
+        }
+
         .sidebar .nav-link {
+            position: relative;
             display: flex;
             align-items: center;
             gap: 12px;
-            color: rgb(255 255 255 / 80%);
-            padding: 12px 14px;
+            color: rgb(255 255 255 / 78%);
+            padding: 10px 14px;
             border-radius: 11px;
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 500;
-            transition: background-color .15s ease, color .15s ease;
+            transition: background-color .18s ease, color .18s ease;
         }
 
         .sidebar .nav-link i {
             width: 18px;
             text-align: center;
-            font-size: 18px;
-            opacity: .9;
+            font-size: 16px;
+            opacity: .85;
+            transition: transform .18s ease, color .18s ease, opacity .18s ease;
         }
 
         .sidebar .nav-link:hover {
-            background: rgb(255 255 255 / 9%);
+            background: rgb(255 255 255 / 8%);
             color: #fff;
         }
 
+        .sidebar .nav-link:hover i {
+            transform: translateX(2px);
+            opacity: 1;
+        }
+
         .sidebar .nav-link.active {
-            background: var(--fs-cream);
-            color: #172a20;
+            background: linear-gradient(90deg, rgb(217 160 91 / 22%) 0%, rgb(217 160 91 / 6%) 100%);
+            color: #fff;
             font-weight: 600;
         }
 
+        .sidebar .nav-link.active::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 8px;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: #d9a05b;
+            box-shadow: 0 0 10px rgb(217 160 91 / 55%);
+        }
+
         .sidebar .nav-link.active i {
-            color: #1b3d2e;
+            color: #e9c27f;
             opacity: 1;
+        }
+
+        .sidebar-badge {
+            margin-left: auto;
+            min-width: 22px;
+            height: 20px;
+            padding: 0 7px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 20px;
+            text-align: center;
+        }
+
+        .sidebar-badge-danger {
+            background: #e5484d;
+            color: #fff;
+        }
+
+        .sidebar-badge-warning {
+            background: #e9b04f;
+            color: #2b1d05;
+        }
+
+        .sidebar-sub-group {
+            position: relative;
+            margin-left: 23px;
+            padding-left: 12px;
+            border-left: 1px solid rgb(233 214 171 / 20%);
         }
 
         .sidebar .nav-sublink {
-            padding-left: 44px;
-            font-size: 14.5px;
+            font-size: 13.5px;
+            padding: 8px 12px;
         }
 
-        .sidebar-showcase {
-            position: relative;
-            display: block;
-            min-height: 132px;
-            flex: 0 0 auto;
-            overflow: hidden;
+        .sidebar .nav-sublink i {
+            font-size: 13px;
+        }
+
+        .sidebar-user-card {
             margin-top: auto;
-            border: 1px solid rgb(232 217 188 / 35%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
             border-radius: 14px;
-            background: #244b3a;
-            box-shadow: 0 8px 22px rgb(0 0 0 / 18%);
+            background: rgb(255 255 255 / 6%);
+            border: 1px solid rgb(233 214 171 / 18%);
         }
 
-        .sidebar-showcase img {
-            display: block;
-            width: 100%;
-            height: 132px;
-            object-fit: cover;
-            object-position: center 55%;
-            opacity: .92;
-            transition: transform .35s ease, opacity .35s ease;
+        .sidebar-user-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 10px;
         }
 
-        .sidebar-showcase:hover img {
-            transform: scale(1.045);
+        .sidebar-user-link:hover .sidebar-user-name {
+            color: #e9c27f;
+        }
+
+        .sidebar-user-avatar {
+            position: relative;
+            display: inline-flex;
+            flex: 0 0 36px;
+            width: 36px;
+            height: 36px;
+        }
+
+        .sidebar-user-avatar .profile-online-dot {
+            border-color: #163326;
+        }
+
+        .sidebar-user-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color .15s ease;
+        }
+
+        .sidebar-user-role {
+            font-size: 11.5px;
+            color: rgb(233 214 171 / 75%);
+        }
+
+        .sidebar-logout-btn {
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            border: 1px solid rgb(255 255 255 / 12%);
+            background: rgb(255 255 255 / 6%);
+            color: rgb(255 255 255 / 80%);
+            transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+        }
+
+        .sidebar-logout-btn:hover,
+        .sidebar-logout-btn:focus-visible {
+            background: #e5484d;
+            border-color: #e5484d;
+            color: #fff;
+        }
+
+        .sidebar-tooltip {
+            position: fixed;
+            z-index: 1090;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: #11261c;
+            color: #fff;
+            font-size: 12.5px;
+            font-weight: 600;
+            white-space: nowrap;
+            pointer-events: none;
+            box-shadow: 0 8px 20px rgb(0 0 0 / 25%);
+            border: 1px solid rgb(233 214 171 / 25%);
+            opacity: 0;
+            transform: translateX(-4px);
+            transition: opacity .12s ease, transform .12s ease;
+        }
+
+        .sidebar-tooltip.show {
             opacity: 1;
+            transform: translateX(0);
         }
 
         @media (min-width: 992px) {
@@ -199,34 +342,63 @@
             padding: 4px 0 6px;
         }
 
+        .app-shell.sidebar-collapsed .sidebar-brand-logo,
         .app-shell.sidebar-collapsed .sidebar-brand-title,
-        .app-shell.sidebar-collapsed .sidebar .nav-link span {
+        .app-shell.sidebar-collapsed .sidebar .nav-link span,
+        .app-shell.sidebar-collapsed .sidebar-user-meta {
             display: none;
+        }
+
+        .app-shell.sidebar-collapsed .sidebar-brand-icon {
+            display: block;
+        }
+
+        .app-shell.sidebar-collapsed .sidebar-section-label {
+            margin: 12px auto 6px;
+            width: 22px;
+            height: 1px;
+            overflow: hidden;
+            text-indent: -999px;
+            background: rgb(233 214 171 / 25%);
         }
 
         .app-shell.sidebar-collapsed .sidebar .nav-link {
             justify-content: center;
             gap: 0;
-            padding: 12px 0;
+            padding: 11px 0;
         }
 
         .app-shell.sidebar-collapsed .sidebar .nav-link i {
             width: auto;
-            font-size: 20px;
+            font-size: 18px;
         }
 
-        .app-shell.sidebar-collapsed .sidebar .nav-sublink {
+        .app-shell.sidebar-collapsed .sidebar .nav-link .sidebar-badge {
+            display: block;
+            position: absolute;
+            top: 3px;
+            right: 8px;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            font-size: 9.5px;
+            line-height: 17px;
+        }
+
+        .app-shell.sidebar-collapsed .sidebar-sub-group {
+            margin-left: 0;
             padding-left: 0;
+            border-left: 0;
         }
 
-        .app-shell.sidebar-collapsed .sidebar-showcase {
-            min-height: 72px;
-            border-radius: 12px;
+        .app-shell.sidebar-collapsed .sidebar-user-card {
+            flex-direction: column;
+            padding: 8px 4px;
         }
 
-        .app-shell.sidebar-collapsed .sidebar-showcase img {
-            height: 72px;
-            object-position: 48% center;
+        .app-shell.sidebar-collapsed .sidebar-user-link {
+            justify-content: center;
+            flex: 0 0 auto;
         }
         }
 
@@ -833,6 +1005,25 @@
 <body>
     @php
         $currentUser = auth()->user();
+        $sidebarRoleLabel = $currentUser->isAdmin() ? __('dashboard.role_admin') : __('dashboard.role_cashier');
+
+        $sidebarLowStockCount = 0;
+        $sidebarSalesDueCount = 0;
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('products')) {
+                $sidebarLowStockCount = \App\Models\Product::query()->lowStock()->count();
+            }
+            if (\Illuminate\Support\Facades\Schema::hasTable('orders')) {
+                $sidebarSalesDueQuery = \App\Models\Order::query()->whereIn('status', ['partial', 'unpaid']);
+                if ($currentUser->hasRole('cashier')) {
+                    $sidebarSalesDueQuery->where('user_id', $currentUser->id);
+                }
+                $sidebarSalesDueCount = $sidebarSalesDueQuery->count();
+            }
+        } catch (\Throwable $sidebarCountError) {
+            report($sidebarCountError);
+        }
+        $formatSidebarBadge = static fn (int $count): string => $count > 99 ? '99+' : (string) $count;
     @endphp
     <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
@@ -840,15 +1031,17 @@
         <aside id="appSidebar" class="sidebar text-white">
             <div class="sidebar-header">
                 <a href="{{ route('showroom.index') }}" class="sidebar-brand" title="FurnitureStore">
-                    <span class="sidebar-brand-mark" aria-hidden="true"><i class="fa-solid fa-couch"></i></span>
-                    <span class="sidebar-brand-title">FurnitureStore</span>
+                    <img src="{{ asset('images/brand-logo-light.png') }}?v=2" alt="FurnitureStore" class="sidebar-brand-logo">
+                    <img src="{{ asset('images/brand-mark.png') }}?v=2" alt="FurnitureStore" class="sidebar-brand-icon">
+                    <span class="visually-hidden sidebar-brand-title">FurnitureStore</span>
                 </a>
                 <button id="sidebarCollapseBtn" type="button" class="sidebar-collapse-btn" aria-label="Collapse navigation" aria-expanded="true" title="Collapse navigation">
                     <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
                 </button>
             </div>
 
-            <nav class="nav nav-pills flex-column gap-1">
+            <nav class="nav nav-pills flex-column gap-1 sidebar-nav">
+                <span class="sidebar-section-label">{{ __('dashboard.nav_group_main') }}</span>
                 <a href="{{ route('showroom.index') }}" class="nav-link {{ request()->routeIs('showroom.index') || request()->routeIs('showroom.show') ? 'active' : '' }}">
                     <i class="fa-solid fa-compass" aria-hidden="true"></i>
                     <span>{{ __('dashboard.nav_dashboard') }}</span>
@@ -856,14 +1049,28 @@
                 <a href="{{ route('sales.index') }}" class="nav-link {{ request()->routeIs('sales.*') ? 'active' : '' }}">
                     <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
                     <span>{{ __('dashboard.nav_sales') }}</span>
+                    @if ($sidebarSalesDueCount > 0)
+                        <b class="sidebar-badge sidebar-badge-warning" title="{{ __('dashboard.nav_badge_sales_due', ['count' => $sidebarSalesDueCount]) }}">{{ $formatSidebarBadge($sidebarSalesDueCount) }}</b>
+                    @endif
                 </a>
                 <a href="{{ route('customers.index') }}" class="nav-link {{ request()->routeIs('customers.*') ? 'active' : '' }}">
                     <i class="fa-solid fa-user-group" aria-hidden="true"></i>
                     <span>{{ __('dashboard.nav_customers') }}</span>
                 </a>
+                @if ($currentUser->hasRole('cashier'))
+                    <a href="{{ route('cashier.shifts.index') }}" class="nav-link {{ request()->routeIs('cashier.shifts.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+                        <span>{{ __('dashboard.nav_cashier_shift') }}</span>
+                    </a>
+                @endif
+
+                <span class="sidebar-section-label">{{ __('dashboard.nav_group_inventory') }}</span>
                 <a href="{{ route('showroom.inventory') }}" class="nav-link {{ request()->routeIs('showroom.inventory') ? 'active' : '' }}">
                     <i class="fa-solid fa-warehouse" aria-hidden="true"></i>
                     <span>{{ __('dashboard.nav_inventory') }}</span>
+                    @if ($sidebarLowStockCount > 0)
+                        <b class="sidebar-badge sidebar-badge-danger" title="{{ __('dashboard.nav_badge_low_stock', ['count' => $sidebarLowStockCount]) }}">{{ $formatSidebarBadge($sidebarLowStockCount) }}</b>
+                    @endif
                 </a>
                 @if ($currentUser->hasRole('admin', 'cashier'))
                     <a href="{{ route('stock-movements.index') }}" class="nav-link {{ request()->routeIs('stock-movements.*') ? 'active' : '' }}">
@@ -871,17 +1078,13 @@
                         <span>{{ __('dashboard.nav_stock_movements') }}</span>
                     </a>
                 @endif
-                @if ($currentUser->hasRole('cashier'))
-                    <a href="{{ route('cashier.shifts.index') }}" class="nav-link {{ request()->routeIs('cashier.shifts.*') ? 'active' : '' }}">
-                        <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
-                        <span>{{ __('dashboard.nav_cashier_shift') }}</span>
-                    </a>
-                @endif
                 @if ($currentUser->hasRole('admin'))
                     <a href="{{ route('categories.index') }}" class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}">
                         <i class="fa-solid fa-tags" aria-hidden="true"></i>
                         <span>{{ __('dashboard.nav_categories') }}</span>
                     </a>
+
+                    <span class="sidebar-section-label">{{ __('dashboard.nav_group_purchasing') }}</span>
                     <a href="{{ route('suppliers.index') }}" class="nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
                         <i class="fa-solid fa-truck-field" aria-hidden="true"></i>
                         <span>{{ __('dashboard.nav_suppliers') }}</span>
@@ -890,37 +1093,48 @@
                         <i class="fa-solid fa-dolly" aria-hidden="true"></i>
                         <span>{{ __('dashboard.nav_purchases') }}</span>
                     </a>
+                @endif
+
+                @if ($currentUser->hasRole('admin', 'cashier'))
+                    <span class="sidebar-section-label">{{ __('dashboard.nav_group_insights') }}</span>
+                    <a href="{{ route('reports.index') }}" class="nav-link {{ request()->routeIs('reports.index') ? 'active' : '' }}">
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        <span>{{ __('dashboard.nav_reports') }}</span>
+                    </a>
+                    <div class="sidebar-sub-group">
+                        <a href="{{ route('reports.sales') }}" class="nav-link nav-sublink {{ request()->routeIs('reports.sales') ? 'active' : '' }}">
+                            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+                            <span>{{ __('dashboard.nav_sales_report') }}</span>
+                        </a>
+                    </div>
+                @endif
+
+                @if ($currentUser->hasRole('admin'))
+                    <span class="sidebar-section-label">{{ __('dashboard.nav_group_settings') }}</span>
                     <a href="{{ route('staff.index') }}" class="nav-link {{ request()->routeIs('staff.*') ? 'active' : '' }}">
                         <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
                         <span>{{ __('dashboard.nav_staff_2fa') }}</span>
                     </a>
                 @endif
-                @if ($currentUser->hasRole('admin', 'cashier'))
-                    <a href="{{ route('reports.index') }}" class="nav-link {{ request()->routeIs('reports.index') ? 'active' : '' }}">
-                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
-                        <span>{{ __('dashboard.nav_reports') }}</span>
-                    </a>
-                    <a href="{{ route('reports.sales') }}" class="nav-link nav-sublink {{ request()->routeIs('reports.sales') ? 'active' : '' }}">
-                        <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
-                        <span>{{ __('dashboard.nav_sales_report') }}</span>
-                    </a>
-                @endif
-                <a href="{{ route('account.edit') }}" class="nav-link {{ request()->routeIs('account.*') ? 'active' : '' }}">
-                    <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
-                    <span>{{ __('dashboard.nav_account') }}</span>
-                </a>
-
-                <form action="{{ route('logout') }}" method="POST" class="m-0 mt-2">
-                    @csrf
-                    <button type="submit" class="nav-link w-100 text-start border-0 bg-transparent">
-                        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
-                        <span>{{ __('dashboard.nav_logout') }}</span>
-                    </button>
-                </form>
             </nav>
 
-            <div class="sidebar-showcase" aria-hidden="true">
-                <img src="{{ asset('images/1794729342_images (6).jpg') }}" alt="" loading="lazy">
+            <div class="sidebar-user-card">
+                <a href="{{ route('account.edit') }}" class="sidebar-user-link" title="{{ __('dashboard.nav_account') }}" aria-label="{{ __('dashboard.nav_account') }}">
+                    <span class="sidebar-user-avatar">
+                        @include('partials.user-avatar', ['user' => $currentUser, 'size' => 36])
+                        <span class="profile-online-dot" aria-hidden="true"></span>
+                    </span>
+                    <span class="sidebar-user-meta min-w-0 lh-sm">
+                        <span class="sidebar-user-name d-block">{{ $currentUser->name }}</span>
+                        <span class="sidebar-user-role d-block">{{ $sidebarRoleLabel }} · {{ __('dashboard.nav_account') }}</span>
+                    </span>
+                </a>
+                <form action="{{ route('logout') }}" method="POST" class="m-0">
+                    @csrf
+                    <button type="submit" class="sidebar-logout-btn" title="{{ __('dashboard.nav_logout') }}" aria-label="{{ __('dashboard.nav_logout') }}">
+                        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                    </button>
+                </form>
             </div>
         </aside>
 
@@ -950,7 +1164,9 @@
                         @include('partials.notification-bell')
                     @endif
 
-                    @php($localizedRole = $currentUser->isAdmin() ? __('dashboard.role_admin') : __('dashboard.role_cashier'))
+                    @php
+                        $localizedRole = $currentUser->isAdmin() ? __('dashboard.role_admin') : __('dashboard.role_cashier');
+                    @endphp
                     <a href="{{ route('account.edit') }}" class="topbar-profile" title="{{ __('dashboard.title_account') }}">
                         <div class="profile-avatar-wrap">
                             @include('partials.user-avatar', ['user' => $currentUser, 'size' => 38])
@@ -1022,13 +1238,32 @@
                 collapseBtn.innerHTML = `<i class="fa-solid ${collapsed ? 'fa-angles-right' : 'fa-angles-left'}" aria-hidden="true"></i>`;
             };
             const desktopLayout = window.matchMedia('(min-width: 992px)');
-            sidebar?.querySelectorAll('.nav-link').forEach((link) => {
-                const label = link.querySelector('span')?.textContent.trim();
-                if (label) {
-                    link.setAttribute('aria-label', label);
-                    link.setAttribute('title', label);
-                }
+            const sidebarTooltip = document.createElement('div');
+            sidebarTooltip.className = 'sidebar-tooltip';
+            sidebarTooltip.setAttribute('role', 'tooltip');
+            document.body.appendChild(sidebarTooltip);
+            const hideSidebarTooltip = () => sidebarTooltip.classList.remove('show');
+
+            sidebar?.querySelectorAll('.nav-link, .sidebar-user-link, .sidebar-logout-btn').forEach((link) => {
+                const label = link.getAttribute('aria-label') || link.querySelector('span')?.textContent.trim() || '';
+                if (!label) return;
+                link.setAttribute('aria-label', label);
+                link.dataset.tooltip = label;
+                link.removeAttribute('title');
+
+                link.addEventListener('mouseenter', () => {
+                    if (!appShell?.classList.contains('sidebar-collapsed')) return;
+                    const rect = link.getBoundingClientRect();
+                    sidebarTooltip.textContent = link.dataset.tooltip;
+                    sidebarTooltip.style.left = `${rect.right + 10}px`;
+                    sidebarTooltip.style.top = `${rect.top + rect.height / 2 - 14}px`;
+                    sidebarTooltip.classList.add('show');
+                });
+                link.addEventListener('mouseleave', hideSidebarTooltip);
+                link.addEventListener('focus', () => link.dispatchEvent(new Event('mouseenter')));
+                link.addEventListener('blur', hideSidebarTooltip);
             });
+            sidebar?.addEventListener('scroll', hideSidebarTooltip, { passive: true });
             const syncCollapsedState = () => {
                 const collapsed = desktopLayout.matches && localStorage.getItem('furniture-sidebar-collapsed') === 'true';
                 appShell?.classList.toggle('sidebar-collapsed', collapsed);
