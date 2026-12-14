@@ -47,6 +47,6 @@ class PurchaseController extends Controller
         $purchase = $receivePurchase->handle($request->user(), $data);
 
         return redirect()->route('purchases.index')
-            ->with('success', "Purchase #{$purchase->id} received and stock updated.");
+            ->with('success', __('dashboard.pur_received_success', ['id' => $purchase->id]));
     }
 }

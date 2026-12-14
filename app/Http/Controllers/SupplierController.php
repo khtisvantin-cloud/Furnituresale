@@ -42,10 +42,10 @@ class SupplierController extends Controller
 
         if (($data['redirect_to'] ?? null) === 'purchases.create') {
             return redirect()->route('purchases.create', ['supplier_id' => $supplier->id])
-                ->with('success', 'Supplier added successfully.');
+                ->with('success', __('dashboard.sup_added_success'));
         }
 
-        return redirect()->route('suppliers.index')->with('success', 'Supplier saved successfully.');
+        return redirect()->route('suppliers.index')->with('success', __('dashboard.sup_saved_success'));
     }
 
     public function edit(Supplier $supplier): View
@@ -72,6 +72,6 @@ class SupplierController extends Controller
 
         $supplier->update($data);
 
-        return redirect()->route('suppliers.index')->with('success', 'Supplier updated successfully.');
+        return redirect()->route('suppliers.index')->with('success', __('dashboard.sup_updated_success'));
     }
 }

@@ -573,8 +573,15 @@ class AuthController extends Controller
 
         $user->save();
 
+        $roleLabel = $user->role === User::ROLE_ADMIN
+            ? __('dashboard.staff_role_admin')
+            : __('dashboard.staff_role_cashier');
+
         return redirect()->route('staff.index')
-            ->with('success', ucfirst($user->role).' account created for '.$user->email.'.');
+            ->with('success', __('dashboard.staff_created_success', [
+                'role' => $roleLabel,
+                'email' => $user->email,
+            ]));
     }
 
     public function destroy(Request $request): RedirectResponse
