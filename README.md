@@ -2,10 +2,10 @@
   <img src="assets/logo.svg" alt="Furniture Sales System Logo" width="110" height="110" />
 </p>
 
-<h1 align="center">🛋️ ប្រព័ន្ធគ្រប់គ្រងការលក់គ្រឿងសង្ហារិម (Furniture Sales & POS System)</h1>
+<h1 align="center">🛋️ ប្រព័ន្ធគ្រប់គ្រងការលក់គ្រឿងសង្ហារឹម</h1>
 
 <p align="center">
-  <strong>ប្រព័ន្ធគ្រប់គ្រងហាងលក់គ្រឿងសង្ហារិមពេញលេញ — គេហទំព័រ Laravel & REST API រួមជាមួយកម្មវិធី Android POS</strong>
+  <strong>ប្រព័ន្ធគ្រប់គ្រងហាងលក់គ្រឿងសង្ហារឺមពេញលេញ — គេហទំព័រ Laravel & REST API រួមជាមួយកម្មវិធី Android POS</strong>
 </p>
 
 <p align="center">
