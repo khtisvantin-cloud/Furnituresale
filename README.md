@@ -57,6 +57,43 @@
 
 ---
 
+## 🏗️ ស្ថាបត្យកម្មប្រព័ន្ធ (System Architecture)
+
+ប្រព័ន្ធប្រើស្ថាបត្យកម្ម Laravel បែងចែកផ្លូវ Web និង REST API។ Web ផ្ញើទំព័រ Blade ត្រឡប់ទៅអ្នកប្រើ ខណៈ API ផ្ញើ JSON ហើយប្រើ Laravel Sanctum សម្រាប់ការផ្ទៀងផ្ទាត់ token។ Controller ទទួល និងផ្ទៀងផ្ទាត់សំណើ រួចប្រើ Service សម្រាប់ដំណើរការអាជីវកម្មសំខាន់ៗ ដូចជាការលក់ ការទូទាត់ ការសងទំនិញ និងចលនាស្តុក។ Model ភ្ជាប់ទៅ MySQL ដើម្បីអាន និងរក្សាទុកទិន្នន័យ។
+
+```mermaid
+flowchart TB
+    User[អ្នកប្រើ: Admin / Cashier]
+    Client[Browser: Blade UI]
+    App[Laravel Application]
+    WebRoutes[Web Routes]
+    ApiClient[Mobile App / Postman]
+    ApiRoutes[REST API Routes]
+    WebMiddleware[Web Middleware: Auth, Role, 2FA, Locale]
+    ApiMiddleware[API Middleware: Sanctum, Abilities, Role]
+    WebControllers[Web Controllers]
+    ApiControllers[API Controllers]
+    Services[Business Services: Sales, Payments, Returns, Stock, Purchases]
+    Models[Eloquent Models]
+    Database[(MySQL Database)]
+    Views[Blade Views / HTML]
+    Json[JSON Response]
+
+    User --> Client
+    Client --> App --> WebRoutes
+    WebRoutes --> WebMiddleware --> WebControllers
+    WebControllers --> Services
+    ApiClient --> App --> ApiRoutes
+    ApiRoutes --> ApiMiddleware --> ApiControllers
+    ApiControllers --> Services
+    Services --> Models --> Database
+    Database --> Models
+    Models --> WebControllers
+    Models --> ApiControllers
+    WebControllers --> Views --> Client
+    ApiControllers --> Json --> ApiClient
+```
+
 ## 🗄️ រចនាសម្ព័ន្ធមូលដ្ឋានទិន្នន័យ (Database ERD)
 
 ```mermaid

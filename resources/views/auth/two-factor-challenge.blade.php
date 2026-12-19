@@ -86,9 +86,10 @@
 
         .brand-copy h2 {
             margin: 18px 0;
-            font-family: Georgia, "Times New Roman", "Noto Sans Khmer", serif;
-            font-size: clamp(32px, 3.4vw, 48px);
-            font-weight: 400;
+            font-family: "Plus Jakarta Sans", "Noto Sans Khmer", sans-serif;
+            font-size: clamp(32px, 3.4vw, 46px);
+            font-weight: 700;
+            letter-spacing: -.025em;
             line-height: 1.15;
         }
 
@@ -188,9 +189,10 @@
 
         .form-heading {
             margin-bottom: 10px;
-            font-family: Georgia, "Times New Roman", "Noto Sans Khmer", serif;
-            font-size: 34px;
-            font-weight: 400;
+            font-family: "Plus Jakarta Sans", "Noto Sans Khmer", sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -.025em;
         }
 
         html[lang="km"] .form-heading {

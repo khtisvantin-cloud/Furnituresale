@@ -73,10 +73,10 @@
 
         .auth-title {
             margin-top: 28px;
-            font-family: Georgia, "Times New Roman", "Noto Sans Khmer", serif;
-            font-size: 33px;
-            font-weight: 400;
-            letter-spacing: -.03em;
+            font-family: "Plus Jakarta Sans", "Noto Sans Khmer", sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -.025em;
         }
 
         html[lang="km"] .auth-title {
