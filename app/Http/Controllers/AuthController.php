@@ -11,6 +11,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Password;
@@ -334,6 +335,9 @@ class AuthController extends Controller
         $state = Str::random(40);
         $request->session()->put('google_oauth_state', $state);
         $request->session()->put('google_oauth_role', $selectedRole);
+        Cache::put('google_oauth:'.$state, [
+            'role' => $selectedRole,
+        ], now()->addMinutes(10));
 
         $redirectUri = $this->googleRedirectUri();
 
@@ -353,15 +357,34 @@ class AuthController extends Controller
     public function handleGoogleCallback(Request $request): RedirectResponse
     {
         $expectedState = (string) $request->session()->pull('google_oauth_state', '');
-        $selectedRole = (string) $request->session()->pull('google_oauth_role', User::ROLE_ADMIN);
+        $sessionRole = (string) $request->session()->pull('google_oauth_role', '');
+        $state = (string) $request->query('state', '');
+        $code = (string) $request->query('code', '');
+
+        $cachedPayload = $state !== '' ? Cache::pull('google_oauth:'.$state) : null;
+        $selectedRole = is_array($cachedPayload)
+            ? (string) ($cachedPayload['role'] ?? User::ROLE_ADMIN)
+            : ($sessionRole !== '' ? $sessionRole : User::ROLE_ADMIN);
+
         if (! in_array($selectedRole, [User::ROLE_ADMIN, User::ROLE_CASHIER], true)) {
             $selectedRole = User::ROLE_ADMIN;
         }
 
-        $state = (string) $request->query('state', '');
-        $code = (string) $request->query('code', '');
+        $stateValid = $state !== '' && (
+            ($expectedState !== '' && hash_equals($expectedState, $state))
+            || is_array($cachedPayload)
+        );
 
-        if ($request->filled('error') || $code === '' || $expectedState === '' || ! hash_equals($expectedState, $state)) {
+        if ($request->filled('error') || $code === '' || ! $stateValid) {
+            logger()->warning('Google OAuth callback rejected', [
+                'error' => $request->query('error'),
+                'error_description' => $request->query('error_description'),
+                'has_code' => $code !== '',
+                'has_session_state' => $expectedState !== '',
+                'has_cache_state' => is_array($cachedPayload),
+                'host' => $request->getHost(),
+            ]);
+
             return redirect()->route('login', ['role' => $selectedRole])
                 ->with('error', __('auth_ui.google_auth_cancelled'));
         }
@@ -375,7 +398,8 @@ class AuthController extends Controller
         }
 
         try {
-            $tokenResponse = Http::asForm()
+            $tokenResponse = $this->googleHttpClient()
+                ->asForm()
                 ->timeout(15)
                 ->post('https://oauth2.googleapis.com/token', [
                     'client_id' => $clientId,
@@ -386,21 +410,34 @@ class AuthController extends Controller
                 ]);
 
             if (! $tokenResponse->successful()) {
+                logger()->error('Google OAuth token exchange failed', [
+                    'status' => $tokenResponse->status(),
+                    'body' => $tokenResponse->body(),
+                ]);
+
                 return redirect()->route('login', ['role' => $selectedRole])
                     ->with('error', __('auth_ui.google_auth_failed'));
             }
 
             $accessToken = (string) $tokenResponse->json('access_token', '');
             if ($accessToken === '') {
+                logger()->error('Google OAuth token response missing access_token');
+
                 return redirect()->route('login', ['role' => $selectedRole])
                     ->with('error', __('auth_ui.google_auth_failed'));
             }
 
-            $profileResponse = Http::withToken($accessToken)
+            $profileResponse = $this->googleHttpClient()
+                ->withToken($accessToken)
                 ->timeout(15)
                 ->get('https://www.googleapis.com/oauth2/v3/userinfo');
 
             if (! $profileResponse->successful()) {
+                logger()->error('Google OAuth userinfo request failed', [
+                    'status' => $profileResponse->status(),
+                    'body' => $profileResponse->body(),
+                ]);
+
                 return redirect()->route('login', ['role' => $selectedRole])
                     ->with('error', __('auth_ui.google_auth_failed'));
             }
@@ -410,10 +447,19 @@ class AuthController extends Controller
             $emailVerified = (bool) ($profile['email_verified'] ?? false);
 
             if ($email === '' || ! $emailVerified) {
+                logger()->warning('Google OAuth profile missing verified email', [
+                    'has_email' => $email !== '',
+                    'email_verified' => $emailVerified,
+                ]);
+
                 return redirect()->route('login', ['role' => $selectedRole])
                     ->with('error', __('auth_ui.google_auth_failed'));
             }
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            logger()->error('Google OAuth exception', [
+                'message' => $e->getMessage(),
+            ]);
+
             return redirect()->route('login', ['role' => $selectedRole])
                 ->with('error', __('auth_ui.google_auth_failed'));
         }
@@ -445,6 +491,27 @@ class AuthController extends Controller
                 'name' => $user->name,
                 'role' => $this->localizedRoleLabel($user),
             ]));
+    }
+
+    private function googleHttpClient(): \Illuminate\Http\Client\PendingRequest
+    {
+        $caInfo = trim((string) ini_get('curl.cainfo'));
+        $caFile = trim((string) ini_get('openssl.cafile'));
+
+        if (($caInfo !== '' && is_file($caInfo)) || ($caFile !== '' && is_file($caFile))) {
+            return Http::withOptions(['verify' => true]);
+        }
+
+        if (app()->isLocal()) {
+            $localBundle = PHP_BINARY ? dirname(PHP_BINARY).DIRECTORY_SEPARATOR.'extras'.DIRECTORY_SEPARATOR.'ssl'.DIRECTORY_SEPARATOR.'cacert.pem' : '';
+            if ($localBundle !== '' && is_file($localBundle)) {
+                return Http::withOptions(['verify' => $localBundle]);
+            }
+
+            return Http::withOptions(['verify' => false]);
+        }
+
+        return Http::withOptions(['verify' => true]);
     }
 
     private function googleRedirectUri(): string
