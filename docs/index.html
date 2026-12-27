@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FurnitureStore — Showroom &amp; POS Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #17231d;
+            --muted: #6b766f;
+            --forest: #1b4332;
+            --forest-hover: #143325;
+            --gold: #e5b976;
+            --paper: #fbfaf6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            padding: 40px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #fff;
+            background:
+                linear-gradient(95deg, rgb(20 22 18 / 60%) 0%, rgb(24 24 18 / 28%) 55%, rgb(20 20 16 / 10%) 100%),
+                url("./images/login-hero.jpg") center/cover no-repeat;
+        }
+        .logo { width: 176px; height: auto; filter: drop-shadow(0 4px 14px rgb(0 0 0 / 30%)); }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: #f0d3a2;
+        }
+        .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--gold); border-radius: 999px; }
+        h1 { margin: 16px 0; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.15; letter-spacing: -.025em; }
+        .hero p { max-width: 400px; color: rgb(255 255 255 / 84%); line-height: 1.7; font-size: 15.5px; }
+        .footnote { color: rgb(255 255 255 / 72%); font-size: 12px; }
+        .panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 32px;
+            background:
+                radial-gradient(circle at 88% 12%, rgb(243 231 206 / 45%) 0%, transparent 48%),
+                var(--paper);
+        }
+        .card {
+            width: min(100%, 480px);
+            background: #fff;
+            border: 1px solid #efeae0;
+            border-radius: 22px;
+            padding: 38px 36px;
+            box-shadow: 0 20px 50px rgb(24 38 30 / 7%);
+        }
+        .card-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #3f584b;
+            margin-bottom: 8px;
+        }
+        .card h2 { font-size: 28px; margin-bottom: 10px; letter-spacing: -.02em; }
+        .card p { color: var(--muted); font-size: 14px; line-height: 1.65; margin-bottom: 22px; }
+        .features { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; }
+        .features li {
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #f8f2e4;
+            border: 1px solid #eadcc2;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4c4230;
+        }
+        .cta {
+            display: inline-flex;
+            width: 100%;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: var(--forest);
+            color: #fff;
+            font-size: 14.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color .18s ease, transform .18s ease;
+        }
+        .cta:hover { background: var(--forest-hover); transform: translateY(-1px); }
+        @media (max-width: 900px) {
+            body { grid-template-columns: 1fr; }
+            .hero { min-height: 360px; padding: 28px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="hero">
+        <img src="./images/brand-logo-light.png" alt="FurnitureStore" class="logo">
+        <div>
+            <div class="eyebrow">Furniture, thoughtfully managed</div>
+            <h1>Make room for better business.</h1>
+            <p>One calm, clear workspace for your showroom, sales, and inventory — all in one place.</p>
+        </div>
+        <div class="footnote">A better way to run your showroom.</div>
+    </aside>
+    <main class="panel">
+        <section class="card">
+            <div class="card-eyebrow">Store Management</div>
+            <h2>FurnitureStore System</h2>
+            <p>Laravel-powered showroom, POS, inventory, and cashier shift management system.</p>
+            <ul class="features">
+                <li>Fast POS &amp; 80mm Receipt Printing</li>
+                <li>Live Stock Alerts &amp; Purchase Tracking</li>
+                <li>Admin 2FA &amp; Google Sign-In Support</li>
+            </ul>
+            <a class="cta" href="https://github.com/khtisvantin-cloud/Furnituresale">View Repository on GitHub &rarr;</a>
+        </section>
+    </main>
+</body>
+</html>
