@@ -14,17 +14,17 @@
     <style>
         :root {
             color-scheme: light;
-            --ink: #1d2923;
-            --muted: #6c7770;
-            --forest: #1e4433;
-            --forest-hover: #163527;
-            --forest-dark: #14281f;
-            --gold: #d9a05b;
+            --ink: #17231d;
+            --muted: #6b766f;
+            --forest: #1b4332;
+            --forest-hover: #143325;
+            --forest-dark: #14221a;
+            --gold: #e5b976;
             --cream: #e9d6ab;
-            --cream-soft: #f7f1e3;
-            --cream-accent: #e0c896;
+            --cream-soft: #f8f2e4;
+            --cream-accent: #f0d3a2;
             --sage: #dce8df;
-            --paper: #fdfcf9;
+            --paper: #fbfaf6;
         }
 
         body {
@@ -65,12 +65,12 @@
         .brand-panel::before {
             position: absolute;
             z-index: -1;
-            inset: -4%;
+            inset: -3%;
             content: "";
             background-image:
-                radial-gradient(circle at 18% 82%, rgb(217 160 91 / 18%), transparent 52%),
-                linear-gradient(150deg, rgb(22 48 36 / 78%), rgb(13 29 22 / 88%)),
-                url("{{ asset('images/1794729342_images (6).jpg') }}");
+                radial-gradient(circle at 24% 58%, rgb(24 22 16 / 42%) 0%, transparent 62%),
+                linear-gradient(95deg, rgb(20 22 18 / 58%) 0%, rgb(24 24 18 / 30%) 52%, rgb(20 20 16 / 8%) 100%),
+                url("{{ asset('images/login-hero.jpg') }}");
             background-position: center;
             background-size: cover;
             animation: room-photo-drift 28s ease-in-out infinite alternate;
@@ -79,14 +79,34 @@
         .brand-panel::after {
             position: absolute;
             content: "";
-            width: 340px;
-            height: 340px;
-            right: -155px;
-            top: 140px;
-            border: 1px solid rgb(233 214 171 / 14%);
+            width: 310px;
+            height: 310px;
+            right: -115px;
+            top: -15px;
+            border: 1px solid rgb(255 255 255 / 24%);
             border-radius: 50%;
             pointer-events: none;
             z-index: 0;
+        }
+
+        .brand-arc-left {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            left: -135px;
+            top: 205px;
+            border: 1px solid rgb(255 255 255 / 20%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .brand-sparkle {
+            position: absolute;
+            color: rgb(255 255 255 / 55%);
+            pointer-events: none;
+            z-index: 0;
+            line-height: 1;
         }
 
         @keyframes room-photo-drift {
@@ -102,16 +122,16 @@
             min-height: 100vh;
             flex-direction: column;
             justify-content: space-between;
-            padding: 48px;
+            padding: 36px 44px 32px;
         }
 
         .brand-logo-img {
             display: block;
-            width: 260px;
+            width: 176px;
             max-width: 100%;
             height: auto;
             object-fit: contain;
-            filter: drop-shadow(0 6px 18px rgb(0 0 0 / 28%));
+            filter: drop-shadow(0 4px 14px rgb(0 0 0 / 30%));
         }
 
         .brand-copy {
@@ -173,47 +193,47 @@
 
         .showroom-card {
             display: flex;
-            max-width: 395px;
+            max-width: 360px;
             align-items: center;
-            gap: 15px;
-            padding: 16px 18px;
-            background: rgb(255 255 255 / 10%);
-            border: 1px solid rgb(233 214 171 / 24%);
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
+            gap: 14px;
+            padding: 13px 16px;
+            background: rgb(58 50 38 / 46%);
+            border: 1px solid rgb(255 255 255 / 22%);
+            border-radius: 14px;
+            backdrop-filter: blur(12px);
         }
 
         .showroom-icon {
             display: grid;
-            width: 42px;
-            height: 42px;
-            flex: 0 0 42px;
+            width: 38px;
+            height: 38px;
+            flex: 0 0 38px;
             place-items: center;
             color: #f3d7a0;
-            background: rgb(217 160 91 / 20%);
-            border: 1px solid rgb(233 214 171 / 25%);
-            border-radius: 12px;
+            background: rgb(255 255 255 / 12%);
+            border: 1px solid rgb(255 255 255 / 18%);
+            border-radius: 10px;
         }
 
         .showroom-card small {
             display: block;
-            margin-bottom: 2px;
-            color: rgb(255 255 255 / 66%);
-            font-size: 12px;
+            margin-bottom: 1px;
+            color: rgb(255 255 255 / 72%);
+            font-size: 11.5px;
         }
 
         .showroom-card strong {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 600;
-            color: #fbf5e9;
+            color: #ffffff;
         }
 
         .brand-feature-pills {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            max-width: 410px;
-            margin-top: 14px;
+            max-width: 360px;
+            margin-top: 12px;
         }
 
         .brand-feature-pill {
@@ -222,10 +242,10 @@
             gap: 7px;
             padding: 6px 12px;
             border-radius: 999px;
-            background: rgb(17 38 28 / 55%);
-            border: 1px solid rgb(233 214 171 / 22%);
-            backdrop-filter: blur(8px);
-            color: rgb(255 255 255 / 88%);
+            background: rgb(24 30 22 / 62%);
+            border: 1px solid rgb(233 214 171 / 24%);
+            backdrop-filter: blur(10px);
+            color: rgb(255 255 255 / 92%);
             font-size: 11.5px;
             font-weight: 600;
         }
@@ -236,9 +256,9 @@
         }
 
         .brand-footnote {
-            color: rgb(233 214 171 / 68%);
-            font-size: 12px;
-            letter-spacing: .04em;
+            color: rgb(255 255 255 / 74%);
+            font-size: 11.5px;
+            letter-spacing: .01em;
         }
 
         .form-panel {
@@ -246,15 +266,15 @@
             min-height: 100vh;
             flex-direction: column;
             justify-content: center;
-            padding: 36px 48px;
+            padding: 32px 44px;
             background:
-                radial-gradient(circle at 92% 8%, rgb(233 214 171 / 26%) 0%, transparent 42%),
-                radial-gradient(circle at 8% 92%, rgb(30 68 51 / 5%) 0%, transparent 40%),
-                #fdfcf9;
+                radial-gradient(circle at 88% 12%, rgb(243 231 206 / 45%) 0%, transparent 48%),
+                radial-gradient(circle at 12% 90%, rgb(27 67 50 / 4%) 0%, transparent 42%),
+                var(--paper);
         }
 
         .login-form-wrap {
-            width: min(100%, 456px);
+            width: min(100%, 510px);
             margin: 0 auto;
         }
 
@@ -273,16 +293,16 @@
             background: #ffffff;
             border: 1px solid #e6dfd1;
             border-radius: 999px;
-            box-shadow: 0 2px 8px rgb(24 36 28 / 4%);
+            box-shadow: 0 2px 8px rgb(24 36 28 / 5%);
         }
 
         .lang-pill {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 5px 12px;
+            padding: 5px 13px;
             border-radius: 999px;
-            color: #5d6961;
+            color: #5a655e;
             font-size: 12px;
             font-weight: 600;
             text-decoration: none;
@@ -294,32 +314,32 @@
         }
 
         .lang-pill.active {
-            color: #fff;
+            color: #ffffff;
             background: var(--forest);
-            box-shadow: 0 2px 6px rgb(30 68 51 / 22%);
+            box-shadow: 0 2px 6px rgb(27 67 50 / 24%);
         }
 
         .login-card-surface {
             background: #ffffff;
-            border: 1px solid #ebe4d6;
+            border: 1px solid #efeae0;
             border-radius: 22px;
-            padding: 34px 36px 30px;
-            box-shadow: 0 16px 42px rgb(24 38 30 / 6%);
+            padding: 38px 40px 32px;
+            box-shadow: 0 20px 50px rgb(24 38 30 / 7%);
         }
 
         .form-eyebrow {
             margin-bottom: 8px;
-            color: var(--forest);
+            color: #3f584b;
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: .14em;
+            letter-spacing: .12em;
             text-transform: uppercase;
         }
 
         .form-heading {
             margin-bottom: 8px;
             font-family: "Plus Jakarta Sans", "Noto Sans Khmer", sans-serif;
-            font-size: 30px;
+            font-size: 31px;
             font-weight: 700;
             letter-spacing: -.025em;
             color: var(--ink);
@@ -327,7 +347,7 @@
 
         html[lang="km"] .form-heading {
             font-family: "Noto Sans Khmer", sans-serif;
-            font-size: 26px;
+            font-size: 27px;
             font-weight: 700;
             letter-spacing: 0;
         }
@@ -335,19 +355,19 @@
         .form-intro {
             margin-bottom: 22px;
             color: var(--muted);
-            font-size: 13.8px;
+            font-size: 14px;
             line-height: 1.65;
         }
 
         .role-switch {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 6px;
-            margin-bottom: 10px;
+            gap: 5px;
+            margin-bottom: 12px;
             padding: 5px;
-            background: #f4f1ea;
-            border: 1px solid #e7e0d2;
-            border-radius: 13px;
+            background: #f5f1e8;
+            border: 1px solid #ebe4d6;
+            border-radius: 12px;
         }
 
         .role-option {
@@ -356,11 +376,11 @@
             align-items: center;
             justify-content: center;
             gap: 7px;
-            padding: 9px 12px;
-            color: #5d6961;
+            padding: 8px 14px;
+            color: #556159;
             border: 1px solid transparent;
             border-radius: 9px;
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 600;
             text-align: center;
             text-decoration: none;
@@ -377,61 +397,62 @@
         }
 
         .role-option.active {
-            color: var(--forest);
-            background: #ffffff;
-            border-color: rgb(217 160 91 / 45%);
-            box-shadow: 0 3px 10px rgb(23 39 32 / 8%);
+            color: #ffffff;
+            background: var(--forest);
+            border-color: var(--forest);
+            box-shadow: 0 3px 10px rgb(27 67 50 / 22%);
         }
 
         .role-option.active i {
-            color: #b87c2a;
+            color: #ffffff;
         }
 
         .role-hint {
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 18px;
-            padding: 9px 13px;
+            margin-bottom: 20px;
+            padding: 10px 14px;
             background: var(--cream-soft);
-            border: 1px solid rgb(217 160 91 / 34%);
+            border: 1px solid #eadcc2;
             border-radius: 10px;
-            color: #493f2c;
-            font-size: 12px;
+            color: #4c4230;
+            font-size: 12.5px;
         }
 
         .role-hint i {
-            color: var(--forest);
+            color: #4a5548;
         }
 
         .demo-fill-bar {
             display: flex;
             align-items: center;
+            justify-content: center;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 16px;
-            padding: 8px 11px;
-            border-radius: 10px;
-            background: #f4f8f5;
-            border: 1px dashed #c6d9cd;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 2px 0;
             font-size: 11.5px;
         }
 
         .demo-fill-label {
-            color: #496052;
+            color: #4a5850;
             font-weight: 600;
-            margin-right: 2px;
+        }
+
+        .demo-fill-label i {
+            color: #2f3b33;
         }
 
         .demo-fill-pill {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 3px 10px;
-            border-radius: 999px;
-            border: 1px solid #c9dcd0;
+            padding: 4px 10px;
+            border-radius: 8px;
+            border: 1px solid #dde3df;
             background: #ffffff;
-            color: var(--forest);
+            color: #24332b;
             font-size: 11.5px;
             font-weight: 600;
             transition: all .15s ease;
@@ -440,7 +461,7 @@
         .demo-fill-pill:hover {
             background: var(--forest);
             border-color: var(--forest);
-            color: #f9eed4;
+            color: #ffffff;
         }
 
         .notice-banner {
@@ -475,15 +496,15 @@
             align-items: center;
             overflow: hidden;
             background: #fff;
-            border: 1px solid #dce2dc;
+            border: 1px solid #d7ddd9;
             border-radius: 11px;
             transition: border-color .18s ease, box-shadow .18s ease;
         }
 
         .input-field-wrap:focus-within,
         .password-field:focus-within {
-            border-color: var(--forest);
-            box-shadow: 0 0 0 4px rgb(30 68 51 / 11%);
+            border-color: #2b5442;
+            box-shadow: 0 0 0 3px rgb(27 67 50 / 12%);
         }
 
         .input-field-wrap.has-error,
@@ -631,6 +652,46 @@
             cursor: wait;
         }
 
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 16px 0 14px;
+            color: #8a948d;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: lowercase;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: "";
+            flex: 1 1 0;
+            height: 1px;
+            background: #ebe5d9;
+        }
+
+        .btn-google {
+            min-height: 48px;
+            color: #202b25;
+            background: #ffffff;
+            border: 1px solid #d7ddd9;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+        }
+
+        .btn-google:hover,
+        .btn-google:focus-visible {
+            color: #14221a;
+            background: #f8faf8;
+            border-color: #b7c4bc;
+            box-shadow: 0 6px 16px rgb(24 38 30 / 7%);
+            transform: translateY(-1px);
+        }
+
         .back-link {
             color: #59675e;
             font-size: 13px;
@@ -771,7 +832,12 @@
     @endphp
     <main class="login-shell d-flex align-items-center justify-content-center">
         <div class="login-frame row g-0">
-            <aside class="brand-panel col-lg-5" aria-label="{{ __('auth_ui.brand_name') }}">
+            <aside class="brand-panel col-lg-6" aria-label="{{ __('auth_ui.brand_name') }}">
+                <span class="brand-arc-left" aria-hidden="true"></span>
+                <span class="brand-sparkle" style="top: 9%; left: 53%; font-size: 11px;" aria-hidden="true">&#10022;</span>
+                <span class="brand-sparkle" style="top: 17%; left: 58%; font-size: 8px;" aria-hidden="true">&#10022;</span>
+                <span class="brand-sparkle" style="top: 23%; left: 72%; font-size: 10px;" aria-hidden="true">&#10022;</span>
+                <span class="brand-sparkle" style="top: 34%; left: 48%; font-size: 9px;" aria-hidden="true">&#10022;</span>
                 <div class="brand-content">
                     <div class="d-flex align-items-center justify-content-between gap-2">
                         <a href="{{ route('login') }}" class="d-inline-flex align-items-center text-white text-decoration-none">
@@ -812,7 +878,7 @@
                 </div>
             </aside>
 
-            <section class="form-panel col-lg-7" aria-labelledby="login-heading">
+            <section class="form-panel col-lg-6" aria-labelledby="login-heading">
                 <div class="login-form-wrap">
                     <div class="panel-topbar">
                         <nav class="lang-switch" aria-label="{{ __('auth_ui.language_switcher_label') }}">
@@ -867,32 +933,6 @@
                                 {{ $activeRole === 'admin' ? __('auth_ui.role_admin_hint') : __('auth_ui.role_cashier_hint') }}
                             </span>
                         </div>
-
-                        @if (! empty($demoAccounts))
-                            <div id="local-demo-bar" class="demo-fill-bar">
-                                <span class="demo-fill-label">
-                                    <i class="fa-solid fa-wand-magic-sparkles me-1" aria-hidden="true"></i>{{ __('auth_ui.demo_quick_fill_label') }}
-                                </span>
-                                @if (! empty($demoAccounts['admin']))
-                                    <button type="button"
-                                            class="demo-fill-pill js-demo-fill"
-                                            data-demo-role="admin"
-                                            data-demo-email="{{ $demoAccounts['admin'] }}">
-                                        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-                                        <span>{{ __('auth_ui.demo_fill_admin') }}</span>
-                                    </button>
-                                @endif
-                                @if (! empty($demoAccounts['cashier']))
-                                    <button type="button"
-                                            class="demo-fill-pill js-demo-fill"
-                                            data-demo-role="cashier"
-                                            data-demo-email="{{ $demoAccounts['cashier'] }}">
-                                        <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
-                                        <span>{{ __('auth_ui.demo_fill_cashier') }}</span>
-                                    </button>
-                                @endif
-                            </div>
-                        @endif
 
                         @if (session('status') || session('success'))
                             <div class="alert notice-banner notice-success alert-dismissible fade show mb-4" role="status" aria-live="polite">
@@ -1024,6 +1064,49 @@
                                 <i id="login-btn-arrow" class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                             </button>
 
+                            <div class="auth-divider" aria-hidden="true">
+                                <span>{{ __('auth_ui.or_divider') }}</span>
+                            </div>
+
+                            <a id="google-login-link"
+                               href="{{ route('auth.google', ['role' => $activeRole]) }}"
+                               data-base-href="{{ route('auth.google') }}"
+                               class="btn btn-google w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.26-.96 2.32-2.04 3.04l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.42-.18-2.02H12z"/>
+                                    <path fill="#4285F4" d="M12 22c2.75 0 5.06-.91 6.75-2.46l-3.3-2.56c-.91.61-2.08.98-3.45.98-2.65 0-4.9-1.79-5.7-4.2H2.89v2.64C4.57 19.74 8.01 22 12 22z"/>
+                                    <path fill="#FBBC05" d="M6.3 13.76A5.99 5.99 0 0 1 6 12c0-.61.11-1.21.3-1.76V7.6H2.89A9.97 9.97 0 0 0 2 12c0 1.61.39 3.13 1.09 4.4l3.21-2.64z"/>
+                                    <path fill="#34A853" d="M12 6.04c1.5 0 2.84.52 3.9 1.53l2.92-2.92C17.05 2.99 14.74 2 12 2 8.01 2 4.57 4.26 2.89 7.6l3.41 2.64c.8-2.41 3.05-4.2 5.7-4.2z"/>
+                                </svg>
+                                <span>{{ __('auth_ui.google_sign_in') }}</span>
+                            </a>
+
+                            @if (! empty($demoAccounts))
+                                <div id="local-demo-bar" class="demo-fill-bar">
+                                    <span class="demo-fill-label">
+                                        <i class="fa-solid fa-bolt me-1" aria-hidden="true"></i>{{ __('auth_ui.demo_quick_fill_label') }}
+                                    </span>
+                                    @if (! empty($demoAccounts['admin']))
+                                        <button type="button"
+                                                class="demo-fill-pill js-demo-fill"
+                                                data-demo-role="admin"
+                                                data-demo-email="{{ $demoAccounts['admin'] }}">
+                                            <i class="fa-regular fa-address-card" aria-hidden="true"></i>
+                                            <span>{{ __('auth_ui.demo_fill_admin') }}</span>
+                                        </button>
+                                    @endif
+                                    @if (! empty($demoAccounts['cashier']))
+                                        <button type="button"
+                                                class="demo-fill-pill js-demo-fill"
+                                                data-demo-role="cashier"
+                                                data-demo-email="{{ $demoAccounts['cashier'] }}">
+                                            <i class="fa-regular fa-address-card" aria-hidden="true"></i>
+                                            <span>{{ __('auth_ui.demo_fill_cashier') }}</span>
+                                        </button>
+                                    @endif
+                                </div>
+                            @endif
+
                             <div id="admin-register-cta"
                                  class="text-center mt-3 pt-3 border-top {{ $activeRole === 'admin' ? '' : 'd-none' }}">
                                 <span class="text-muted small">{{ __('auth_ui.no_admin_account') }}</span>
@@ -1071,6 +1154,7 @@
             const adminRegisterCta = document.getElementById('admin-register-cta');
             const cashierRegisterCta = document.getElementById('cashier-register-cta');
             const forgotLink = document.getElementById('forgot-password-link');
+            const googleLoginLink = document.getElementById('google-login-link');
             const submitBtn = document.getElementById('login-submit');
             const spinner = document.getElementById('login-spinner');
             const submitText = document.getElementById('login-btn-text');
@@ -1181,6 +1265,12 @@
                     const forgotUrl = new URL(forgotLink.dataset.baseHref, window.location.origin);
                     forgotUrl.searchParams.set('role', selectedRole);
                     forgotLink.href = forgotUrl.toString();
+                }
+
+                if (googleLoginLink && googleLoginLink.dataset.baseHref) {
+                    const googleUrl = new URL(googleLoginLink.dataset.baseHref, window.location.origin);
+                    googleUrl.searchParams.set('role', selectedRole);
+                    googleLoginLink.href = googleUrl.toString();
                 }
 
                 if (adminRegisterCta) {

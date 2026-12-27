@@ -12,6 +12,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
@@ -313,6 +314,150 @@ class AuthController extends Controller
                 'name' => $user->name,
                 'role' => $this->localizedRoleLabel($user),
             ]));
+    }
+
+    public function redirectToGoogle(Request $request): RedirectResponse
+    {
+        $role = $request->query('role');
+        $selectedRole = in_array($role, [User::ROLE_ADMIN, User::ROLE_CASHIER], true)
+            ? $role
+            : User::ROLE_ADMIN;
+
+        $clientId = trim((string) config('services.google.client_id'));
+        $clientSecret = trim((string) config('services.google.client_secret'));
+
+        if ($clientId === '' || $clientSecret === '') {
+            return redirect()->route('login', ['role' => $selectedRole])
+                ->with('error', __('auth_ui.google_not_configured'));
+        }
+
+        $state = Str::random(40);
+        $request->session()->put('google_oauth_state', $state);
+        $request->session()->put('google_oauth_role', $selectedRole);
+
+        $redirectUri = $this->googleRedirectUri();
+
+        $query = http_build_query([
+            'client_id' => $clientId,
+            'redirect_uri' => $redirectUri,
+            'response_type' => 'code',
+            'scope' => 'openid email profile',
+            'state' => $state,
+            'prompt' => 'select_account',
+            'access_type' => 'online',
+        ]);
+
+        return redirect()->away('https://accounts.google.com/o/oauth2/v2/auth?'.$query);
+    }
+
+    public function handleGoogleCallback(Request $request): RedirectResponse
+    {
+        $expectedState = (string) $request->session()->pull('google_oauth_state', '');
+        $selectedRole = (string) $request->session()->pull('google_oauth_role', User::ROLE_ADMIN);
+        if (! in_array($selectedRole, [User::ROLE_ADMIN, User::ROLE_CASHIER], true)) {
+            $selectedRole = User::ROLE_ADMIN;
+        }
+
+        $state = (string) $request->query('state', '');
+        $code = (string) $request->query('code', '');
+
+        if ($request->filled('error') || $code === '' || $expectedState === '' || ! hash_equals($expectedState, $state)) {
+            return redirect()->route('login', ['role' => $selectedRole])
+                ->with('error', __('auth_ui.google_auth_cancelled'));
+        }
+
+        $clientId = trim((string) config('services.google.client_id'));
+        $clientSecret = trim((string) config('services.google.client_secret'));
+
+        if ($clientId === '' || $clientSecret === '') {
+            return redirect()->route('login', ['role' => $selectedRole])
+                ->with('error', __('auth_ui.google_not_configured'));
+        }
+
+        try {
+            $tokenResponse = Http::asForm()
+                ->timeout(15)
+                ->post('https://oauth2.googleapis.com/token', [
+                    'client_id' => $clientId,
+                    'client_secret' => $clientSecret,
+                    'redirect_uri' => $this->googleRedirectUri(),
+                    'grant_type' => 'authorization_code',
+                    'code' => $code,
+                ]);
+
+            if (! $tokenResponse->successful()) {
+                return redirect()->route('login', ['role' => $selectedRole])
+                    ->with('error', __('auth_ui.google_auth_failed'));
+            }
+
+            $accessToken = (string) $tokenResponse->json('access_token', '');
+            if ($accessToken === '') {
+                return redirect()->route('login', ['role' => $selectedRole])
+                    ->with('error', __('auth_ui.google_auth_failed'));
+            }
+
+            $profileResponse = Http::withToken($accessToken)
+                ->timeout(15)
+                ->get('https://www.googleapis.com/oauth2/v3/userinfo');
+
+            if (! $profileResponse->successful()) {
+                return redirect()->route('login', ['role' => $selectedRole])
+                    ->with('error', __('auth_ui.google_auth_failed'));
+            }
+
+            $profile = $profileResponse->json();
+            $email = Str::lower(trim((string) ($profile['email'] ?? '')));
+            $emailVerified = (bool) ($profile['email_verified'] ?? false);
+
+            if ($email === '' || ! $emailVerified) {
+                return redirect()->route('login', ['role' => $selectedRole])
+                    ->with('error', __('auth_ui.google_auth_failed'));
+            }
+        } catch (\Throwable) {
+            return redirect()->route('login', ['role' => $selectedRole])
+                ->with('error', __('auth_ui.google_auth_failed'));
+        }
+
+        $user = User::query()->where('email', $email)->first();
+
+        if (! $user instanceof User || ! $user->hasRole($selectedRole)) {
+            $roleLabel = $selectedRole === User::ROLE_ADMIN
+                ? __('auth_ui.role_admin')
+                : __('auth_ui.role_cashier');
+
+            return redirect()->route('login', ['role' => $selectedRole])
+                ->with('error', __('auth_ui.google_account_not_found', [
+                    'role' => $roleLabel,
+                    'email' => $email,
+                ]));
+        }
+
+        if ($user->requiresTwoFactor()) {
+            return $this->initiateTwoFactorChallenge($request, $user, true);
+        }
+
+        Auth::login($user, true);
+        $request->session()->regenerate();
+        $request->session()->forget('auth.two_factor');
+
+        return redirect()->intended(route('showroom.index'))
+            ->with('success', __('auth_ui.login_success', [
+                'name' => $user->name,
+                'role' => $this->localizedRoleLabel($user),
+            ]));
+    }
+
+    private function googleRedirectUri(): string
+    {
+        $configured = trim((string) config('services.google.redirect'));
+
+        if ($configured === '') {
+            return route('auth.google.callback');
+        }
+
+        return Str::startsWith($configured, ['http://', 'https://'])
+            ? $configured
+            : url($configured);
     }
 
     public function showTwoFactorChallenge(Request $request): View|RedirectResponse
